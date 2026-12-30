@@ -127,7 +127,7 @@ def read_document(path: Path, kind: str) -> str:
 NEAR = {"Avenir Next Heavy Italic": "Poppins ExtraBold Italic", "Avenir Next Condensed Heavy": "Impact", "Avenir Next Heavy": "Poppins ExtraBold", "Avenir Next Demi Bold": "Poppins SemiBold",
         "Avenir Next Medium": "Poppins Medium", "Avenir Next": "Poppins", "Helvetica Neue Light": "Poppins Light", "Helvetica Neue Medium": "Poppins Medium", "Helvetica Neue": "Arial",
         "Bodoni 72": "Cormorant Garamond", "Didot": "Cormorant Garamond", "Baskerville": "Georgia", "Rockwell": "Georgia", "American Typewriter": "Courier New", "Menlo": "Consolas",
-        "Futura": "Poppins", "Gill Sans": "Trebuchet MS", "Optima": "Trebuchet MS", "DIN Condensed": "Impact", "Arial Rounded MT Bold": "Poppins Bold", "Snell Roundhand": "Segoe Script",
+        "Futura-CondensedExtraBold": "Impact", "Futura": "Poppins", "Gill Sans": "Trebuchet MS", "Optima": "Trebuchet MS", "DIN Condensed": "Impact", "Arial Rounded MT Bold": "Poppins Bold", "Snell Roundhand": "Segoe Script",
         "Brush Script MT": "Segoe Script", "Bradley Hand": "Segoe Print", "Marker Felt": "Segoe Print", "Noteworthy": "Segoe Print", "Chalkduster": "Segoe Print", "Copperplate": "Georgia",
         "ITF Devanagari": "Poppins", "Kohinoor Devanagari": "Poppins Light", "Devanagari Sangam MN": "Nirmala UI", "Shree Devanagari 714": "Nirmala UI", "Devanagari MT": "Nirmala UI",
         "Kohinoor Bangla": "Nirmala UI", "Kohinoor Gujarati": "Nirmala UI", "Tamil Sangam MN": "Nirmala UI", "Kohinoor Telugu": "Nirmala UI", "Kannada Sangam MN": "Nirmala UI"}
