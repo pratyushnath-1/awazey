@@ -25,4 +25,11 @@ if xcrun --find swiftc >/dev/null 2>&1; then
   done
 fi
 .venv/bin/python get_models.py "$@" || stop "Not everything was downloaded."
+if [ -f drawing/model/transformer/0.safetensors ]; then
+  echo; echo "Setting up Make an image."
+  # Without its own Python the tool stays hidden, so a half finished one is taken away again.
+  { [ -x drawing/.venv/bin/python ] || uv venv --python 3.12 drawing/.venv; } && uv pip install --python drawing/.venv/bin/python -r tools/drawing.txt \
+    && drawing/.venv/bin/python -c "import mflux.models.z_image.variants.z_image" 2>/dev/null \
+    || { rm -rf drawing/.venv; stop "Make an image could not be set up. Everything else is ready. Check the internet and run the installer again."; }
+fi
 echo; echo "Done. To open Awazey, double-click: Start on Mac.command"; echo

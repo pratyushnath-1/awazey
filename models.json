@@ -320,5 +320,32 @@
     }
    }
   ]
+ },
+ {
+  "key": "images",
+  "name": "Make an image",
+  "only": "darwin",
+  "models": [
+   {
+    "place": "drawing/model",
+    "repo": "mflux-community/z-image-turbo-mflux-q4",
+    "revision": "f427e257d8e6ffa03edd4d9ac554a05809da456c",
+    "files": {
+     "transformer/0.safetensors": 2140225820,
+     "text_encoder/0.safetensors": 2135435241,
+     "transformer/1.safetensors": 1323528823,
+     "vae/0.safetensors": 164654177,
+     "text_encoder/1.safetensors": 127582075,
+     "tokenizer/tokenizer.json": 11422650,
+     "transformer/model.safetensors.index.json": 61606,
+     "text_encoder/model.safetensors.index.json": 51332,
+     "vae/model.safetensors.index.json": 17378,
+     "tokenizer/chat_template.jinja": 4168,
+     "README.md": 2893,
+     ".gitattributes": 1580,
+     "tokenizer/tokenizer_config.json": 692
+    }
+   }
+  ]
  }
 ]

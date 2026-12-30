@@ -12,15 +12,20 @@ ROOT = Path(__file__).resolve().parent
 MODELS = Path(os.environ.get("AWAZEY_MODELS", ROOT / "models"))
 # Without a graphics card the engine manages subtitles well, and little else in a useful time.
 SLOW = {k: "   needs a graphics card" for k in ("voices", "hindi", "writer", "design", "sounds", "upscale")} | {"noise": "   very slow here", "translate": "   slow here"}
-PACKS = json.loads((ROOT / "models.json").read_text("utf-8"))
+PACKS = [p for p in json.loads((ROOT / "models.json").read_text("utf-8")) if p.get("only", sys.platform) == sys.platform]
 KIND = "processor" if os.environ.get("AWAZEY_NO_GRAPHICS") else "graphics"
 for pack in PACKS:
     pack["models"] = [m for m in pack["models"] if m.get("for", KIND) == KIND]
 
 
+def home(model: dict) -> Path:
+    """Most models are in ./models. One that runs in its own environment has its own place."""
+    return ROOT / model["place"] if "place" in model else MODELS / model["folder"]
+
+
 def missing(pack: dict) -> list[tuple]:
     return [(m, name, size) for m in pack["models"] for name, size in m["files"].items()
-            if not (MODELS / m["folder"] / name).exists() or (MODELS / m["folder"] / name).stat().st_size != size]
+            if not (home(m) / name).exists() or (home(m) / name).stat().st_size != size]
 
 
 def choose() -> list[dict]:
@@ -62,7 +67,7 @@ def main() -> int:
     for n, (model, name, size) in enumerate(wanted, 1):
         print(f"{n} of {len(wanted)}: {name} ({size / 1e6:,.0f} MB)", flush=True)
         try:
-            path = Path(hf_hub_download(model["repo"], name, revision=model["revision"], local_dir=MODELS / model["folder"]))
+            path = Path(hf_hub_download(model["repo"], name, revision=model["revision"], local_dir=home(model)))
         except Exception as e:
             print(f"\nThe download stopped: {type(e).__name__}. Check the internet and run the installer again.")
             return 1
