@@ -8,7 +8,7 @@ FILE = engine.DATA / "timings.json"
 # Seconds of work per unit, measured on an M3 Pro. Units are listed in plan().
 RATES = {"speech:" + engine.SPEECH: 0.55, "speech:" + engine.CLONE: 0.6, "speech:" + engine.HINDI: 0.8, "acted": 1.6, "directed": 1.1,
          "sound": 0.06, "music": 0.04, "design": 0.6, "sample": 1.0, "transcript": 0.15, "dub_start": 0.3,
-         "translate": 0.5, "dub": 1.0, "clean": 0.3, "video": 0.5, "video_into": 0.9, "video_make": 0.35, "image:faithful": 1.0, "image:detail": 12.0, "script": 0.05, "script_change": 0.03}
+         "translate": 0.5, "dub": 1.0, "clean": 0.3, "video": 0.5, "video_into": 0.9, "video_make": 0.35, "image:faithful": 1.0, "image:detail": 12.0, "draw": 14.0, "script": 0.05, "script_change": 0.03}
 LOAD = 3.0
 current: dict = {}
 
@@ -21,7 +21,7 @@ def known() -> dict:
 
 
 def plan(key: str, units: float | None, *models: str) -> dict:
-    """units: seconds of speech or media, versions for sounds, lines for a translation, tokens for a script. None if not known yet."""
+    """units: seconds of speech or media, versions for sounds, lines for a translation, tokens for a script, millions of pixels times steps for a drawing. None if not known yet."""
     return {"key": key, "units": units, "models": models}
 
 

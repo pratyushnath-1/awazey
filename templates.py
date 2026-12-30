@@ -178,7 +178,7 @@ def written(studio, words: list[dict], options: dict, width: int, height: int, b
     if t.get("band"):
         under.append(line(0, 0, end, f"{{\\an7\\pos(0,0)\\1c{studio.bgr(accent)}\\p1}}m 0 0 l {width} 0 {width} {height * t['band']:.0f} 0 {height * t['band']:.0f}"))
     if t.get("block"):
-        front.append(line(0, 0, end, f"{{\\an7\\pos(0,{height * t['block']:.0f})\\1c{studio.bgr(accent)}\\p1}}m 0 0 l {width} 0 {width} {height * (1 - t['block']) + 2:.0f} 0 {height * (1 - t['block']) + 2:.0f}"))
+        front.append(line(0, 0, end, f"{{\\an7\\pos(0,{height * t['block']:.0f})\\1c{studio.bgr(accent)}\\p1}}m 0 0 l {width} 0 {width} {height * (1 - t['block']) + 2:.0f} 0 {height * (1 - t['block']) + 2:.0f}").replace(",t,,", ",t,still,", 1))  # stays where it is when the words are moved
 
     sets = studio.groups(words, t["most"], room / size * 2.2)
     texts_of = [[bare(w["text"]) for w in g] for g in sets]
@@ -192,6 +192,7 @@ def written(studio, words: list[dict], options: dict, width: int, height: int, b
             following = sets[n + 1][0]["start"]
             finish = following if following - group[-1]["end"] < .6 else min(finish, following)
         moments = [begin, *(max(begin, w["start"]) for w in group[1:])]
+        spans.append({"line": True, "from": begin, "to": finish})
         rank = lambda i: (bool(re.search(r"\d", texts[i])), not studio.small(texts[i]), studio.em(texts[i]), -i)
         key = max(range(len(texts)), key=rank)
         if studio.small(texts[key]) and len(texts) > 1 and t.get("lines") != "stack":

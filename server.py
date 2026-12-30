@@ -3,12 +3,14 @@ import asyncio
 import json
 import os
 import re
+import secrets
 import shutil
 import tempfile
 import threading
 import time
 import uuid
 from pathlib import Path
+from typing import Annotated
 
 import engine  # first: it keeps the model libraries offline
 import expression
@@ -142,6 +144,7 @@ def library():
         "script_languages": scripts.LANGUAGES,
         "script_sure": scripts.SURE,
         "tags": expression.CHIPS,
+        "can_draw": pictures.can_draw(),
         "targets": list(projects.CODES),
         "max_text": MAX_TEXT,
     }
@@ -190,7 +193,7 @@ def file_plan(kind: str, seconds: float | None = None) -> dict:
 
 
 class Estimate(BaseModel):
-    kind: str = Field(pattern="^(speech|sound|music|design|transcript|dub_start|clean|video|video_into|video_make|dub|translate|image|script)$")
+    kind: str = Field(pattern="^(speech|sound|music|design|transcript|dub_start|clean|video|video_into|video_make|dub|translate|image|draw|script)$")
     text: str = Field("", max_length=20000)
     voice: str = "ryan"
     language: str = "auto"
@@ -205,6 +208,8 @@ class Estimate(BaseModel):
     size: int = Field(3840, ge=256, le=upscale.LARGEST)
     mode: str = Field("detail", pattern="^(faithful|detail)$")
     script: str = Field("reel", pattern="^(meta_ad|reel|youtube|post)$")
+    shape: str = Field("square", pattern="^(square|reel|youtube)$")
+    quality: str = Field("good", pattern="^(fast|good)$")
 
 
 @app.post("/api/estimate")
@@ -217,6 +222,8 @@ def estimate(body: Estimate):
         plan = design_plan(body.text)
     elif body.kind == "image":
         plan = pictures.plan(body.width, body.height, body.size, body.mode)
+    elif body.kind == "draw":
+        plan = pictures.draw_plan(body.shape, body.quality)
     elif body.kind == "script":
         plan = scripts.plan(body.script, int(body.seconds), body.language)
     elif body.kind == "dub":
@@ -316,6 +323,28 @@ async def new_image(file: UploadFile = File(...), size: int = Form(3840, ge=256,
         raise
     name = Path(file.filename or "Image").stem[:80] or "Image"
     return start(pictures.plan(0, 0, size, mode), pictures.upscale_job, folder, name, size, mode)
+
+
+class Drawing(BaseModel):
+    prompt: str = Field(max_length=2000)
+    shape: str = Field("square", pattern="^(square|reel|youtube)$")
+    quality: str = Field("good", pattern="^(fast|good)$")
+
+
+@app.post("/api/drawings")
+def new_drawing(body: Drawing):
+    prompt = body.prompt.strip()
+    if not re.search(r"\w", prompt):
+        raise HTTPException(400, "Describe the image first.")
+    if not pictures.can_draw():
+        raise HTTPException(400, "This feature is not installed on this computer yet.")
+    claim()
+    try:
+        folder = pictures.new_folder()
+    except BaseException:
+        busy.release()
+        raise
+    return start(pictures.draw_plan(body.shape, body.quality), pictures.draw_job, folder, prompt, body.shape, body.quality, secrets.randbelow(2 ** 31))
 
 
 class NewScript(BaseModel):
@@ -507,6 +536,9 @@ def dub(pid: str, body: Dub):
 COLOUR = "^#[0-9a-fA-F]{6}$"
 
 
+Share = Annotated[float, Field(ge=-1, le=1, allow_inf_nan=False)]
+
+
 class Look(BaseModel):
     """How a video from the studio should come out."""
     style: str = Field("highlight", pattern=f"^({'|'.join(studio.STYLES)})$")
@@ -515,6 +547,8 @@ class Look(BaseModel):
     shape: str = Field("original", pattern=f"^({'|'.join(studio.SHAPES)})$")
     framing: str = Field("fill", pattern="^(fill|fit)$")
     place: str = Field("bottom", pattern="^(top|middle|bottom)$")
+    move: tuple[Share, Share] = (0, 0)  # how far the words were dragged from their usual place, as shares of the picture: right, down
+    back: tuple[Share, Share] = (0, 0)  # the same for the large word behind the person
     size: float = Field(1, ge=0.5, le=2)
     colour: str = Field("", pattern="^(#[0-9a-fA-F]{6})?$")
     pause: float = Field(0, ge=0, le=5)
@@ -534,7 +568,8 @@ def video_frame(pid: str, t: float = 0, look: str = "{}"):
     project = open_video(pid)
     try:
         options = Look.model_validate_json(look).model_dump()
-        return Response(studio.frame(project, t, options), media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+        picture, places = studio.frame(project, t, options)
+        return Response(picture, media_type="image/jpeg", headers={"Cache-Control": "no-store", "X-Places": json.dumps(places)})
     except ValueError:
         raise HTTPException(400, "Those settings are not right.")
     except UserError as e:
@@ -708,7 +743,7 @@ def pending_sample(sid: str, n: int):
 
 
 class Enhance(BaseModel):
-    kind: str = Field(pattern="^(sound|music|design)$")
+    kind: str = Field(pattern="^(sound|music|design|picture)$")
     text: str = Field(max_length=1000)
 
 

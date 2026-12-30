@@ -574,6 +574,7 @@ def written(words: list[dict], options: dict, width: int, height: int, brand: di
         if name in ("highlight", "pop", "paper", "clean", "tall", "sticker", "cinema"):
             squeeze = min(1.0, *((width - 2 * side) / size / real(t)[0] for t in texts if len(t) > 9), 1.0)
         moments = [begin, *(max(begin, w["start"]) for w in group[1:]), finish]
+        spans.append({"line": True, "from": begin, "to": finish})
         steps = [(i, a, b) for i, (a, b) in enumerate(zip(moments, moments[1:])) if round(b * 100) > round(a * 100)]
         second = broken(texts)
         gap = [("\\N" if i == second else " ") if i else "" for i in range(len(texts))]
@@ -662,6 +663,94 @@ def written(words: list[dict], options: dict, width: int, height: int, brand: di
                     shown += apart + f"{{{seen}\\c{bgr(accent if j == key or name == 'duo' else ink)}}}" + letters(t, *((grown, high) if j == key else (low[3], low)))
                 out.append(line(1, a, b, "text", shown))
     return head + "".join(out), "", spans
+
+
+# ---- words moved by hand ----
+
+PLACES = re.compile(r"\\(pos|move|org|clip)\(([^()]*)\)")
+
+
+def shifted(event: str, dx: float, dy: float, usual: dict) -> str:
+    """One line of an ASS file, that many pixels further right and down. usual: where the lines of each style stand that name no place themselves."""
+    def one(found):
+        numbers = found[2].split(",")
+        for i in range(2 if found[1] in ("pos", "org") else 4):
+            numbers[i] = f"{float(numbers[i]) + (dy if i % 2 else dx):.0f}"
+        return f"\\{found[1]}({','.join(numbers)})"
+
+    parts = event.split(",", 9)
+    if not re.search(r"\\(pos|move)\(", parts[9]):
+        x, y = usual[parts[3]]
+        parts[9] = f"{{\\pos({x:.0f},{y:.0f})}}" + parts[9]
+    parts[9] = PLACES.sub(one, parts[9])
+    return ",".join(parts)
+
+
+def seconds_of(text: str) -> float:
+    h, m, s = text.split(":")
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+def boxes_of(ass: str, times: list, width: int, height: int, fonts: dict) -> list:
+    """Where the letters are at each of these moments, in order: left, top, right, bottom in pixels, or None."""
+    small = min(1.0, 540 / max(width, height))
+    w, h = int(width * small) // 2 * 2, int(height * small) // 2 * 2
+    empty = np.empty((h, w, 3), np.uint8)
+    empty[:] = (160, 60, 200)  # a colour no style uses
+    boxes = []
+    with tempfile.TemporaryDirectory() as spare:
+        file = Path(spare) / "words.ass"
+        file.write_text(ass)
+        send = filtered(w, h, ("ass", {"filename": str(file), **fonts}))
+        for t in times:
+            seen = np.abs(send(empty, t).astype(np.int16) - empty).max(axis=2) > 40
+            across, down = np.flatnonzero(seen.any(axis=0)), np.flatnonzero(seen.any(axis=1))
+            boxes.append((across[0] * width / w, down[0] * height / h, (across[-1] + 1) * width / w, (down[-1] + 1) * height / h) if len(across) else None)
+    return boxes
+
+
+def joined(boxes: list):
+    boxes = [b for b in boxes if b]
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)) if boxes else None
+
+
+def allowed(box, move, width: int, height: int) -> tuple[float, float]:
+    """The part of a move that keeps the words in the picture, in pixels."""
+    edge = min(width, height) * .02
+    return tuple(min(max(m * whole, min(0, edge - low)), max(0, whole - edge - high)) for m, whole, low, high in ((move[0], width, box[0], box[2]), (move[1], height, box[1], box[3])))
+
+
+def moved_by_hand(ass: str, spans: list, move, width: int, height: int, fonts: dict, at: float | None = None) -> tuple[str, dict | None]:
+    """The words at the place they were dragged to, all words of one line together. at: also tells where the line of that moment is now."""
+    lines = sorted((x for x in spans if "line" in x), key=lambda x: x["from"])
+    here = next((i for i, x in enumerate(lines) if at is not None and x["from"] <= at < x["to"]), None)
+    if not lines or not any(move) and here is None:
+        return ass, None
+    events = ass.splitlines(keepends=True)
+    wanted = range(len(lines)) if any(move) else [here]
+    times = [t for i in wanted for t in (lines[i]["from"] * .5 + lines[i]["to"] * .5, max(lines[i]["from"], lines[i]["to"] - .02))]
+    found = boxes_of("".join(e for e in events if ",still,0,0,0," not in e), times, width, height, fonts)
+    boxes = {i: joined(found[2 * n:2 * n + 2]) for n, i in enumerate(wanted)}
+    steps = {i: allowed(b, move, width, height) if b else (0.0, 0.0) for i, b in boxes.items()}
+    if any(move):
+        usual = {}
+        for e in events:
+            if e.startswith("Style:"):
+                f = e[6:].strip().split(",")
+                usual[f[0]] = width / 2, {2: height - float(f[21]), 5: height / 2, 8: float(f[21])}[int(f[18])]
+        starts = [round(x["from"], 2) for x in lines]
+        which = lambda t: max(0, int(np.searchsorted(starts, t + .006, side="right")) - 1)
+        events = [shifted(e, *steps[which(seconds_of(e.split(",", 2)[1]))], usual) if e.startswith("Dialogue:") and ",still,0,0,0," not in e else e for e in events]
+        for x in spans:
+            if "glass" in x:
+                dx, dy = steps[which(x["from"])]
+                x["glass"] = x["glass"][0] + dx, x["glass"][1] + dy, x["glass"][2] + dx, x["glass"][3] + dy
+    return "".join(events), told(boxes[here], steps[here], width, height) if here is not None and boxes[here] else None
+
+
+def told(box, step, width: int, height: int) -> dict:
+    """For the page: where the words are, and how far from their usual place, as shares of the picture."""
+    return {"box": [round((v + step[i % 2]) / (height if i % 2 else width), 4) for i, v in enumerate(box)], "by": [round(step[0] / width, 4), round(step[1] / height, 4)]}
 
 
 # ---- brands ----
@@ -890,6 +979,7 @@ class Drawer:
         brand = brand_of(options.get("brand"))
         self.stamp = stamper(brand, self.width, self.height)
         self.text = self.under = self.cutter = self.low = None
+        self.near, self.places = near, {}
         self.spans, self.glass, words = [], [], []
         premium = options.get("subtitles", True) and options["style"] in templates.TEMPLATES and any(s.get("text") for s in project["segments"])
         self.effects = templates.Effects(options["style"], self.width, self.height) if premium else None
@@ -917,9 +1007,10 @@ class Drawer:
 
             front, low, spans = written(words, options, self.width, self.height, brand, face)
             self.spans, self.glass = [x for x in spans if "ass" in x], [x for x in spans if "glass" in x]
-            file.write_text(front)
             own = font_of(options, brand)
             self.fonts = fonts = {"fontsdir": own["folder"]} if own and own["folder"] else {}
+            front, self.places["move"] = moved_by_hand(front, spans, options.get("move") or (0, 0), self.width, self.height, fonts, near)
+            file.write_text(front)
             self.text = filtered(self.width, self.height, ("ass", {"filename": str(file), **fonts}))
             if low:
                 (Path(self.spare.name) / "low.ass").write_text(low)
@@ -942,7 +1033,14 @@ class Drawer:
             fine = [y for y, share in zip(tries, hidden) if share <= .3]
             y = fine[-1] if fine else tries[int(np.argmin(hidden))]
             file = Path(self.spare.name) / f"{uuid.uuid4().hex}.ass"
-            file.write_text(span["ass"](y))
+            words, move = span["ass"](y), self.options.get("back") or (0, 0)
+            if any(move) or self.near is not None:
+                box = joined(boxes_of(words, [max(span["from"], span["to"] - .02)], self.width, self.height, self.fonts))
+                step = allowed(box, move, self.width, self.height) if box else (0.0, 0.0)
+                self.places["back"] = told(box, step, self.width, self.height) if box else None
+                if any(step):
+                    words = "".join(shifted(e, *step, {}) if e.startswith("Dialogue:") else e for e in words.splitlines(keepends=True))
+            file.write_text(words)
             self.under = span, filtered(self.width, self.height, ("ass", {"filename": str(file), **self.fonts}))
         return self.under[1](image, now)
 
@@ -967,8 +1065,8 @@ class Drawer:
         return self.stamp(image)
 
 
-def frame(project: dict, seconds: float, options: dict) -> bytes:
-    """One picture of the result, as JPG, before anything is made."""
+def frame(project: dict, seconds: float, options: dict) -> tuple[bytes, dict]:
+    """One picture of the result, as JPG, before anything is made, and where its words are."""
     image = picture_at(str(PROJECTS / project["id"] / "source"), round(min(max(0, seconds), max(0, project["seconds"] - .1)), 2))
     drawer = Drawer(project, options, near=seconds)
     try:
@@ -978,7 +1076,7 @@ def frame(project: dict, seconds: float, options: dict) -> bytes:
     scale = 1080 / max(image.shape[:2])
     if scale < 1:
         image = cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
-    return cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes()
+    return cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes(), {k: v for k, v in drawer.places.items() if v}
 
 
 class Writer:

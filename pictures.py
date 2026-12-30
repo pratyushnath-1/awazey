@@ -1,6 +1,10 @@
-"""Images made larger, kept in DATA/images: one folder each, with what was given and what came out."""
+"""Images made larger or made from words, kept in DATA/images: one folder each, with what was given and what came out."""
 import json
+import os
 import shutil
+import subprocess
+import textwrap
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -15,6 +19,10 @@ from engine import UserError
 IMAGES = engine.DATA / "images"
 IMAGES.mkdir(parents=True, exist_ok=True)
 VIEW = 2560  # longest side of the copy shown on the page
+DRAWING = Path(os.environ.get("AWAZEY_DRAWING", engine.ROOT / "drawing"))  # the image model and its own Python
+SHAPES = {"square": (1, 1), "reel": (9, 16), "youtube": (16, 9)}
+# How many pixels one part of the shape is, and how many steps are taken. Each side must divide by 16.
+QUALITY = {"fast": ({"square": 768, "reel": 64, "youtube": 64}, 6), "good": ({"square": 1024, "reel": 80, "youtube": 80}, 6)}
 
 
 def everything() -> list[dict]:
@@ -24,6 +32,21 @@ def everything() -> list[dict]:
 def plan(width: int, height: int, size: int, mode: str) -> dict:
     units = upscale.work(width, height, size, mode) if width and height else None
     return timing.plan("image:" + mode, units, upscale.MODELS[mode])
+
+
+def can_draw() -> bool:
+    return (DRAWING / ".venv" / "bin" / "python").exists() and (DRAWING / "model").exists()
+
+
+def canvas(shape: str, quality: str) -> tuple[int, int, int]:
+    """Width, height and steps."""
+    parts, steps = QUALITY[quality]
+    return SHAPES[shape][0] * parts[shape], SHAPES[shape][1] * parts[shape], steps
+
+
+def draw_plan(shape: str, quality: str) -> dict:
+    width, height, steps = canvas(shape, quality)
+    return timing.plan("draw", width * height * steps / 1e6)
 
 
 def new_folder() -> Path:
@@ -93,5 +116,59 @@ def upscale_job(folder: Path, name: str, size: int, mode: str) -> dict:
         (folder / "image.json").write_text(json.dumps(about))
         return about
     except BaseException:
+        shutil.rmtree(folder, ignore_errors=True)
+        raise
+
+
+def draw_job(folder: Path, prompt: str, shape: str, quality: str, seed: int) -> dict:
+    """The folder goes away again if this fails or is stopped."""
+    started, child = time.time(), None
+    try:
+        engine.step("Getting ready")
+        engine.unload()  # the image model needs the memory
+        width, height, steps = canvas(shape, quality)
+        ask = {"prompt": prompt, "width": width, "height": height, "steps": steps, "seed": seed, "out": str(folder / "drawn.png")}
+        lines = []
+        with open(folder / "log", "w+") as log:
+            child = subprocess.Popen([str(DRAWING / ".venv" / "bin" / "python"), str(engine.ROOT / "tools" / "draw.py"), str(DRAWING / "model")],
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, text=True, env={**os.environ, "HF_HUB_OFFLINE": "1"})
+            reader = threading.Thread(target=lambda: lines.extend(iter(child.stdout.readline, "")), daemon=True)
+            reader.start()
+            child.stdin.write(json.dumps(ask) + "\n")
+            child.stdin.flush()
+            while child.poll() is None:
+                if engine.stopped():
+                    raise UserError("Stopped.")
+                now = lines[-1].split() if lines else [""]
+                if now[0] == "step":
+                    done = int(now[1])
+                    engine.step(f"Drawing, step {done + 1} of {steps}" if done < steps else "Finishing the image", done / steps)
+                elif now[0]:
+                    engine.step("Waiting for another image to finish" if now[0] == "wait" else "Loading the image model")
+                time.sleep(0.2)
+            if child.returncode:
+                log.seek(0)
+                print("Drawing:", log.read()[-1500:], flush=True)
+                raise UserError("The image could not be made. Try again.")
+        made = cv2.imread(str(folder / "drawn.png"))
+        if made is None:
+            raise OSError("no image came out")
+        engine.step("Saving the image", 1.0)
+        if not cv2.imwrite(str(folder / "after.png"), made, [cv2.IMWRITE_PNG_COMPRESSION, 6]):
+            raise OSError("could not write after.png")
+        save_jpg(folder / "after.jpg", made)
+        save_jpg(folder / "view.jpg", made, 92)
+        save_jpg(folder / "thumb.jpg", fit(made, 240), 85)
+        for spare in ("drawn.png", "log"):
+            (folder / spare).unlink(missing_ok=True)
+        about = {"id": folder.name, "kind": "drawn", "name": textwrap.shorten(prompt, 80, placeholder="") or prompt[:80], "prompt": prompt, "created": time.time(), "shape": shape, "quality": quality, "seed": seed,
+                 "to": [made.shape[1], made.shape[0]], "took": round(time.time() - started, 1),
+                 "png": (folder / "after.png").stat().st_size, "jpg": (folder / "after.jpg").stat().st_size}
+        (folder / "image.json").write_text(json.dumps(about))
+        return about
+    except BaseException:
+        if child and child.poll() is None:
+            child.kill()
+            child.wait()
         shutil.rmtree(folder, ignore_errors=True)
         raise

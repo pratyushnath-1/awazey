@@ -35,5 +35,6 @@ Awazey opens in your browser. Keep the small window open while you use it, and c
 - Your clips, videos and voices are in the `data` folder on your computer. Nobody else in the team sees them.
 - The team's voices come with the app. Use them only for work the speaker has agreed to, and do not share this page outside the team.
 - To update, download the ZIP again, copy your `data` and `models` folders into the new folder, and run the installer.
+- **Make an image** is not part of the installer yet. The tool only shows on a computer where its image model has been set up.
 - Subtitle styles look a little different on Windows, because some fonts exist only on a Mac.
 - The licences of the models are in [CREDITS.md](CREDITS.md). Sound effects and music need a separate Stability AI licence for companies earning over 1 million US dollars a year.

@@ -114,9 +114,9 @@ h1{margin:.75rem 0 1.5rem;font-size:clamp(1.75rem,3.4vw,2.375rem);font-weight:68
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.5rem}
 .head h1{margin:.75rem 0 0}@media(min-width:821px){.head{padding-right:4.75rem}}
 .lead{margin:-1rem 0 1.75rem;color:var(--soft);font-size:1.0625rem;max-width:40rem;text-wrap:pretty}
-#project .row>a,#imageView .row>a{padding:.4rem 1rem;border:1px solid var(--rim);border-radius:99px;background:var(--btn);color:var(--ink)}
+#project .row>a,#imageView .row>a,#drawView .row>a{padding:.4rem 1rem;border:1px solid var(--rim);border-radius:99px;background:var(--btn);color:var(--ink)}
 .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
-#speech,#clone,#design,#script,#sound,#music,#dub,#transcript-tool,#clean,#image,#brand,#history,#studio:has(form:not(.open)){max-width:50rem;margin-inline:auto}
+#speech,#clone,#design,#script,#sound,#music,#dub,#transcript-tool,#clean,#image,#draw,#brand,#history,#studio:has(form:not(.open)){max-width:50rem;margin-inline:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1.25rem 1rem;margin:1.5rem 0}
 .more{margin:1.5rem 0;border-block:1px solid var(--hair)}
 .more summary{display:flex;align-items:center;gap:.625rem;padding:.875rem 0;font-weight:500;cursor:pointer;list-style:none}
@@ -187,9 +187,12 @@ button.orb{padding:0}
 .line textarea{min-height:2.75rem;resize:none;field-sizing:content;padding:.5rem .75rem}
 .line button.link{padding:.5rem 0;font-variant-numeric:tabular-nums}
 .line .hint{grid-column:2/-1;margin:0}
-.compare{position:relative;margin:0 auto;overflow:hidden;border-radius:1rem;background:var(--track);touch-action:pan-y}
-.compare.full{overflow:auto;height:min(70vh,44rem)}
-.compare .both{position:relative;line-height:0}
+#drawView .row>button{padding:.4rem 1rem;font-size:inherit;box-shadow:none}
+.drawn{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:1rem;background:var(--track)}
+.compare{position:relative;margin:0 auto;overflow:hidden;border-radius:1rem;background:var(--track);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.compare.near{overflow:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:grab;touch-action:none}.compare.near::-webkit-scrollbar{display:none}.compare.held{cursor:grabbing}
+.compare .both{position:relative;width:100%;height:100%;line-height:0}
+.zoom{display:flex;align-items:center;gap:.375rem}.zoom button{display:grid;place-items:center;width:2.25rem;height:2.25rem;padding:0;border-radius:50%;font-size:1.25rem;line-height:1}.zoom output{min-width:3.5rem;text-align:center;font-variant-numeric:tabular-nums}
 .compare img{display:block;width:100%;height:100%}
 .compare .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
 .compare .edge{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
@@ -198,6 +201,11 @@ button.orb{padding:0}
 video{display:block;width:100%;max-height:62vh;border-radius:1rem;background:#000}
 .sticky{position:sticky;top:1rem}
 .shot{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;margin:0 auto;border-radius:1rem;background:var(--track)}
+.stage{position:relative;width:fit-content;max-width:100%;margin:0 auto;border-radius:1rem;overflow:hidden}
+.grip{position:absolute;box-sizing:border-box;border:1.5px dashed transparent;border-radius:.5rem;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.stage:hover .grip,.grip:focus-visible,.stage.shown .grip{border-color:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.45),inset 0 0 0 1px rgb(0 0 0/.3)}
+.grip.held{cursor:grabbing;border-style:solid;background:rgb(255 255 255/.12)}
+.guide{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:1.5px solid var(--accent);pointer-events:none}
 .scrub{display:flex;align-items:center;gap:.75rem;margin-top:.5rem}
 .scrub input{flex:1;min-width:0;height:1.5rem;accent-color:var(--accent);cursor:pointer}
 .styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.25rem,1fr));gap:.625rem;margin-bottom:1.125rem}.seg.fill{display:flex}.seg.fill button{flex:1 1 0;padding-inline:.25rem}
@@ -488,6 +496,28 @@ dialog[open]{animation:rise .35s var(--spring)}
   </div>
 </main>
 
+<main id="draw" hidden>
+  <h1>Make an image</h1>
+  <p class="lead">Describe a picture and Awazey makes it.</p>
+  <div class="stack">
+    <form class="panel" id="drawForm">
+      <label class="top" for="drawText">What should the picture show?</label>
+      <textarea id="drawText" rows="4" maxlength="2000" placeholder="Modern Indian house with a small garden, evening light"></textarea>
+      <div class="chips" id="drawIdeas"></div>
+      <div class="grid" style="margin-top:1.75rem">
+        <div><span class="label">Shape</span><div id="drawShape"></div></div>
+        <div><span class="label">Quality</span><div id="drawQuality"></div></div>
+      </div>
+      <p class="hint" id="drawHint" style="margin:-.75rem 0 1.5rem"></p>
+      <button class="primary">Make image</button>
+      <div class="working" id="drawWork" hidden></div>
+      <p class="msg" id="drawMsg" role="status"></p>
+    </form>
+    <div class="panel" id="drawView" hidden></div>
+    <div class="panel"><h2>Your pictures</h2><div id="drawList"></div></div>
+  </div>
+</main>
+
 <main id="project" hidden></main>
 
 <main id="history" hidden>
@@ -548,11 +578,12 @@ const PAGES = [
   ['script', 'Script writer', 'M5 3.500h7l3 3v10H5zM12 3.500v3h3M7.500 10h5M7.500 13h5', 'Ads, reels and videos'],
   ['sound', 'Sound effects', 'M4 8v4h2.500L10 15V5L6.500 8zM13 7.500c1.300 1.300 1.300 3.700 0 5M15.500 5.500c2.500 2.500 2.500 6.500 0 9', 'Rain, doors, crowds'],
   ['music', 'Music', 'M7.500 14.500V5l8-1.500V13M7.500 14.500a2 2 0 1 1-4 0 2 2 0 0 1 4 0M15.500 13a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'Background tracks'],
-  ['', 'Video'],
+  ['', 'Video and pictures'],
   ['studio', 'Video studio', 'M3 5.500h14v9H3zM6 5.500v9M14 5.500v9M3 10h3M14 10h3', 'Subtitles in 37 styles, and more'],
   ['resize', 'Resize video', 'M3 6h8.500v8H3zM14 3.500h3.500v13H14z', 'Reels, square or YouTube'],
   ['pauses', 'Remove pauses', 'M7.500 5v10M12.500 5v10M3 10h1.500M15.500 10H17', 'Cut long silences out'],
   ['dub', 'Dubbing', 'M3 5h9v7H7l-3 2.500V12H3zM12 8h5v6h-1v2l-2.500-2H9.500v-2', 'Same voice, new language'],
+  ['draw', 'Make an image', 'M4 4.500h12v11H4zM4 13l3.500-3.500 3 3 2-2L16 14M12.800 7.500a.8.8 0 1 1-1.600 0 .8.8 0 0 1 1.600 0', 'Describe it, get a photo'],
   ['brand', 'Brand kit', 'M10 3l6 2v5c0 3.500-2.500 5.700-6 7-3.500-1.300-6-3.500-6-7V5z', 'Logo, colours and font'],
   ['', 'Fix a file'],
   ['transcript-tool', 'Speech to text', 'M4 5h12M4 8.500h12M4 12h8M4 15.500h5', 'Words from a recording'],
@@ -562,7 +593,7 @@ const PAGES = [
 $('nav').append(...PAGES.map(([id, name, d]) => id ? el('a', {href: '#' + id, id: 'nav-' + id}, svg(d), name) : el('p', {textContent: name})));
 for (const [id, name, d, hint] of PAGES) {
   if (!id) $('tools').append(el('h2', {textContent: name}), el('div'));
-  else if (hint) $('tools').lastElementChild.append(el('a', {href: '#' + id}, el('span', {className: 'tile'}, svg(d)), el('span', {}, name, el('span', {className: 'meta', textContent: hint}))));
+  else if (hint) $('tools').lastElementChild.append(el('a', {href: '#' + id, id: 'tile-' + id}, el('span', {className: 'tile'}, svg(d)), el('span', {}, name, el('span', {className: 'meta', textContent: hint}))));
 }
 $('quick').lastElementChild.append(svg('M10 16V4M5 9l5-5 5 5'));
 $('quick').onsubmit = e => {
@@ -789,15 +820,16 @@ const EMPTY = {speech: 'Speech you generate is saved here.', sound: 'Sounds you 
 const orEmpty = (rows, text) => rows.length ? rows : [el('p', {className: 'hint', textContent: text})];
 const pixels = ([w, h]) => `${w.toLocaleString()} × ${h.toLocaleString()}`;
 function imageRow(i) {
+  const drawn = i.kind === 'drawn';
   const del = bin('Delete ' + i.name);
   del.onclick = async () => {
-    if (!confirm(`Delete the upscaled "${i.name}"? This cannot be undone. Your own file stays where it is.`)) return;
-    try { await api('/api/images/' + i.id, {method: 'DELETE'}); if ($('imageView').dataset.id === i.id) $('imageView').hidden = true; await refresh(); } catch (e) { alert(e.message); }
+    if (!confirm(drawn ? `Delete the picture "${i.name}"? This cannot be undone.` : `Delete the upscaled "${i.name}"? This cannot be undone. Your own file stays where it is.`)) return;
+    try { await api('/api/images/' + i.id, {method: 'DELETE'}); for (const v of ['imageView', 'drawView']) if ($(v).dataset.id === i.id) $(v).hidden = true; await refresh(); } catch (e) { alert(e.message); }
   };
   const open = el('button', {type: 'button', className: 'go', textContent: 'Open'});
-  open.onclick = () => { location.hash = 'image'; showImage(i); };
+  open.onclick = () => { location.hash = drawn ? 'draw' : 'image'; (drawn ? showDrawn : showImage)(i); };
   return el('div', {className: 'clip'}, el('img', {className: 'thumb', src: `/api/images/${i.id}/thumb.jpg`, alt: '', loading: 'lazy'}),
-    el('div', {className: 'grow'}, el('p', {textContent: i.name}), el('span', {className: 'meta', textContent: `${pixels(i.from)} to ${pixels(i.to)}`})), open, del);
+    el('div', {className: 'grow'}, el('p', {textContent: i.name}), el('span', {className: 'meta', textContent: drawn ? `Made from words, ${pixels(i.to)}` : `${pixels(i.from)} to ${pixels(i.to)}`})), open, del);
 }
 function drawLists() {
   const kindOf = c => c.kind || 'speech';
@@ -805,7 +837,9 @@ function drawLists() {
   document.querySelectorAll('[data-projects]').forEach(b => { const k = b.dataset.projects; b.replaceChildren(...orEmpty(lib.projects.filter(p => p.kind === k).map(projectRow), EMPTY[k])); fewer(b, 5, 'Show more'); });
   const recent = [...lib.clips.map(c => [c.created, clipRow, c]), ...lib.projects.map(p => [p.created, projectRow, p]), ...lib.images.map(i => [i.created, imageRow, i]), ...lib.scripts.map(s => [s.created, scriptRow, s])].sort((a, b) => b[0] - a[0]).slice(0, 5);
   $('recent').replaceChildren(...orEmpty(recent.map(([, row, x]) => row(x)), 'What you make will show up here.'));
-  $('imageList').replaceChildren(...orEmpty(lib.images.map(imageRow), 'Images you upscale are saved here.')); fewer($('imageList'), 5, 'Show more');
+  for (const id of ['nav-draw', 'tile-draw']) $(id).hidden = !lib.can_draw;
+  $('drawList').replaceChildren(...orEmpty(lib.images.filter(i => i.kind === 'drawn').map(imageRow), 'Pictures you make are saved here.')); fewer($('drawList'), 5, 'Show more');
+  $('imageList').replaceChildren(...orEmpty(lib.images.filter(i => i.kind !== 'drawn').map(imageRow), 'Images you upscale are saved here.')); fewer($('imageList'), 5, 'Show more');
   drawScripts(); drawBrands();
   const words = $('historyFind').value.toLowerCase().trim(), kind = $('historyKind').value;
   $('historyList').replaceChildren(...orEmpty(lib.clips.filter(c => (!kind || kindOf(c) === kind) && (!words || `${c.text} ${c.voice}`.toLowerCase().includes(words))).map(clipRow), lib.clips.length ? 'No clip matches that.' : EMPTY.speech));
@@ -885,7 +919,7 @@ function makeWorker(box, twin) {
   const label = el('span'), time = el('span', {className: 'meta', ariaHidden: 'true'}), fill = el('b');
   const track = el('div', {className: 'track', hidden: true}, fill);
   // The second wave trails the first: the original voice, then its copy.
-  box.replaceChildren(...(box.id === 'imageWork' ? [] : [makeWave()]), ...(twin ? [makeWave(0.35)] : []), el('div', {className: 'stage'}, label, time), track);
+  box.replaceChildren(...(['imageWork', 'drawWork'].includes(box.id) ? [] : [makeWave()]), ...(twin ? [makeWave(0.35)] : []), el('div', {className: 'stage'}, label, time), track);
   return {
     show(on) { box.hidden = !on; if (on) { label.textContent = 'Getting ready'; time.textContent = '0:00'; track.hidden = true; fill.style.transform = ''; box.scrollIntoView({block: 'nearest'}); } },
     update(s, seconds) {
@@ -896,7 +930,7 @@ function makeWorker(box, twin) {
     },
   };
 }
-const ACTIONS = 'form .primary,#project .primary,#another,#record,#pick,#retranslate,#videoWords';
+const ACTIONS = 'form .primary,#project .primary,#another,#record,#pick,#retranslate,#videoWords,#drawAgain';
 const lock = on => document.querySelectorAll(ACTIONS).forEach(b => b.disabled = on);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -1001,7 +1035,7 @@ for (const [kind, m] of Object.entries(MAKERS)) {
 // ---- file boxes ----
 function dropBox(id, title, hint, accept) {
   const box = $(id), input = el('input', {type: 'file', accept, hidden: true});
-  const state = {file: null, clear() { set(null); }};
+  const state = {file: null, clear() { set(null); }, give(f) { set(f); }};
   const set = f => { state.file = f; box.replaceChildren(svg(f ? 'M4.500 10.500 8.500 14.500 15.500 6' : 'M10 13V4M6.500 7.500 10 4l3.500 3.500M4 12.500V16h12v-3.500'), el('strong', {textContent: f ? f.name : title}), el('span', {className: 'meta', textContent: f ? `${(f.size / 1e6).toFixed(1)} MB. Click to change.` : hint})); state.change?.(); };
   box.after(input);
   box.onclick = () => input.click();
@@ -1141,6 +1175,8 @@ function openVideo(p) {
   if (!lib.brands.some(b => b.id === look.brand)) look.brand = '';
   if (!lib.video_styles[look.style]) look.style = 'highlight';
   if (!lib.fonts.some(f => f.id === look.font) && !lib.font_choices.latin[look.font] && !lib.font_choices.hindi[look.font] && !lib.font_families.some(f => look.font in f.fonts)) look.font = '';
+  const spot = 'spot-' + p.id, dragged = lastLook(spot) || p.options || {}; // where the words were dragged to belongs to this video alone
+  look.move = dragged.move || [0, 0]; look.back = dragged.back || [0, 0];
   if (!p.segments.length) look.subtitles = false;
   if (p.words_in && !p.options) look.letters = p.words_in;
   const ready = k => k === 'original' || (k === 'english' ? hinglish : p.segments.length > 0 && p.segments.every(s => s.other && k in s.other));
@@ -1151,23 +1187,77 @@ function openVideo(p) {
 
   // What it will look like: one picture, drawn by the same code as the finished video.
   const shot = el('img', {className: 'shot', alt: 'Preview of the video'}), msg = el('p', {className: 'msg', id: 'projectMsg', role: 'status'});
-  let loading = false, again = false;
-  const draw = () => {
+  let loading = false, again = false, held = null;
+  const draw = async () => {
     if (loading) { again = true; return; }
     loading = true;
-    shot.src = `${base}/frame?t=${at.toFixed(2)}&n=${Date.now()}&look=${encodeURIComponent(JSON.stringify(look))}`;
+    try {
+      const r = await fetch(`${base}/frame?t=${at.toFixed(2)}&n=${Date.now()}&look=${encodeURIComponent(JSON.stringify(look))}`);
+      if (!r.ok) throw 0;
+      const old = shot.src, places = JSON.parse(r.headers.get('X-Places') || '{}');
+      const picture = URL.createObjectURL(await r.blob());
+      await new Promise((loaded, failed) => { shot.onload = loaded; shot.onerror = failed; shot.src = picture; });
+      if (old.startsWith('blob:')) URL.revokeObjectURL(old);
+      for (const k in grips) grips[k].show(places[k]);
+      dragHint.hidden = !Object.keys(places).length; putBack.hidden = ![...look.move, ...look.back].some(Boolean);
+    } catch { if (project === p) say('projectMsg', 'The preview could not be drawn. Reload the page.', true); }
+    loading = false;
+    if (again) { again = false; draw(); }
   };
-  shot.onload = shot.onerror = e => { loading = false; if (e.type === 'error') say('projectMsg', 'The preview could not be drawn. Reload the page.', true); if (again) { again = false; draw(); } };
+
+  // Drag the words to another place. The picture is drawn again on the way, by the same code as the finished video.
+  const guide = el('div', {className: 'guide', hidden: true}), stage = el('div', {className: 'stage'}, shot, guide);
+  const dragHint = el('span', {className: 'meta', textContent: 'Drag the words to move them.', hidden: true}), putBack = el('button', {type: 'button', className: 'link', textContent: 'Put the words back', hidden: true});
+  putBack.onclick = () => { look.move = [0, 0]; look.back = [0, 0]; moved(); };
+  const moved = () => { remember(spot, JSON.stringify({move: look.move, back: look.back})); draw(); };
+  const keep = (by, low, high) => Math.min(Math.max(by, Math.min(0, .01 - low)), Math.max(0, .99 - high)); // the words stay in the picture
+  const grip = (key, label) => {
+    const g = el('div', {className: 'grip', tabIndex: 0, role: 'button', ariaLabel: label + '. Drag it, or use the arrow keys.', hidden: true});
+    let place = null;
+    const lay = (x = 0, y = 0) => { const [l, t, r, b] = place.box, pad = .008; Object.assign(g.style, {left: (l + x - pad) * 100 + '%', top: (t + y - pad) * 100 + '%', width: (r - l + 2 * pad) * 100 + '%', height: (b - t + 2 * pad) * 100 + '%'}); };
+    g.show = to => { if (held === g) return; place = to; g.hidden = !to; if (to) lay(); };
+    const by = (from, x, y) => look[key] = [from.by[0] + x, from.by[1] + y].map(v => +Math.min(1, Math.max(-1, v)).toFixed(4));
+    g.onpointerdown = e => {
+      if (e.button || held || !place) return;
+      e.preventDefault(); g.focus({preventScroll: true}); g.setPointerCapture(e.pointerId);
+      held = g; g.classList.add('held');
+      const from = place, start = [e.clientX, e.clientY], size = shot.getBoundingClientRect(), [l, t, r, b] = from.box;
+      let done = false;
+      g.onpointermove = e => {
+        let x = (e.clientX - start[0]) / size.width, y = keep((e.clientY - start[1]) / size.height, t, b);
+        const middle = .5 - (l + r) / 2, near = Math.abs(x - middle) < .015;
+        x = keep(near ? middle : x, l, r); guide.hidden = !(near && Math.abs(x - middle) < .001);
+        lay(x, y); by(from, x, y); done = true; draw();
+      };
+      g.onpointerup = g.onpointercancel = () => {
+        g.onpointermove = g.onpointerup = g.onpointercancel = null; held = null; g.classList.remove('held'); guide.hidden = true;
+        if (done) moved();
+      };
+    };
+    g.onkeydown = e => {
+      const step = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key], far = e.shiftKey ? .05 : .01;
+      if (!step || held || !place) return;
+      e.preventDefault();
+      const [l, t, r, b] = place.box, x = keep(step[0] * far, l, r), y = keep(step[1] * far, t, b);
+      by(place, x, y);
+      place = {box: [l + x, t + y, r + x, b + y], by: look[key]}; lay(); moved();
+    };
+    stage.append(g);
+    return g;
+  };
+  const grips = {back: grip('back', 'The large word behind the person'), move: grip('move', 'The words')};
+  stage.classList.toggle('shown', matchMedia('(hover: none)').matches);
   const time = el('span', {className: 'meta'}), seek = el('input', {type: 'range', min: 0, max: Math.max(.1, p.seconds - .1), step: .05, ariaLabel: 'Moment to preview'});
   const goTo = t => { at = Math.min(Math.max(0, t), +seek.max); seek.value = at; time.textContent = clock(at); draw(); };
   seek.oninput = () => goTo(+seek.value);
   const film = el('video', {controls: true, playsInline: true, preload: 'metadata', hidden: true}), scrub = el('div', {className: 'scrub'}, seek, time);
+  const dragBox = el('div', {className: 'row', style: 'gap:.75rem;margin-top:.25rem'}, dragHint, putBack);
   const tabs = el('div', {className: 'seg fill', style: 'margin-bottom:.875rem', role: 'group', ariaLabel: 'Show'}), links = el('div', {className: 'row', style: 'margin-top:.75rem;gap:.5rem'}), done = el('p', {className: 'hint'});
   let shown = 'preview';
   const show = which => {
     shown = which; pressed(tabs, b => b.dataset.k === which);
     const still = which === 'preview';
-    shot.hidden = scrub.hidden = !still; film.hidden = still; film.pause();
+    stage.hidden = scrub.hidden = dragBox.hidden = !still; film.hidden = still; film.pause();
     if (!still) { const src = base + (which === 'output' ? '/output?t=' + Math.round(p.made) : '/source'); if (film.getAttribute('src') !== src) film.src = src; }
   };
   const drawTabs = () => {
@@ -1176,7 +1266,7 @@ function openVideo(p) {
     done.textContent = p.output ? `Finished: ${pixels(p.result.size)}, ${span(p.result.seconds)}${p.result.removed >= .5 ? `. ${span(p.result.removed)} of pauses removed` : ''}.` : '';
     done.hidden = !p.output;
   };
-  const changed = () => { remember(slot, JSON.stringify({...look})); if (shown !== 'preview') show('preview'); draw(); };
+  const changed = () => { remember(slot, JSON.stringify({...look, move: undefined, back: undefined})); if (shown !== 'preview') show('preview'); draw(); };
   const set = (k, v) => { look[k] = v; changed(); };
 
   // subtitles
@@ -1237,7 +1327,7 @@ function openVideo(p) {
   drawFonts();
   let placeBox;
   const placed = () => placeBox.hidden = lib.video_styles[look.style].fixed; // some styles have their own place for the words
-  placeBox = el('div', {className: 'field'}, el('span', {className: 'label', textContent: 'Place'}), choices([['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], look.place, k => set('place', k), 'Place'));
+  placeBox = el('div', {className: 'field'}, el('span', {className: 'label', textContent: 'Place'}), choices([['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], look.place, k => { look.move = [0, 0]; remember(spot, JSON.stringify({move: look.move, back: look.back})); set('place', k); }, 'Place'), el('p', {className: 'hint', textContent: 'Or drag the words in the preview.'}));
   const fontBox = el('div', {className: 'panel'}, el('div', {className: 'field'}, el('label', {className: 'top', htmlFor: fonts.id, textContent: 'Font'}), fonts, keeps, el('div', {className: 'row'}, addFont, dropFont), fontFile),
     el('div', {className: 'field'}, el('span', {className: 'label', textContent: 'Colour'}), el('div', {className: 'row'}, colour, plain)), sizeBox, placeBox);
   wordsOn.onchange = () => { grid.hidden = !wordsOn.checked; drawViews(); set('subtitles', wordsOn.checked); };
@@ -1253,7 +1343,7 @@ function openVideo(p) {
   const brand = el('select', {id: 'videoBrand'}, new Option('No brand', ''), ...lib.brands.map(b => new Option(b.name, b.id))); brand.value = look.brand;
   brand.onchange = () => { look.brand = brand.value; paint(); drawFonts(); changed(); };
   const pause = el('select', {id: 'videoPause'}, new Option('Keep every pause', 0), new Option('Shorten pauses over 1 second', 1), new Option('Shorten pauses over 0.6 seconds', .6), new Option('Shorten pauses over 0.4 seconds', .4));
-  pause.value = look.pause; pause.onchange = () => { look.pause = +pause.value; remember(slot, JSON.stringify(look)); };
+  pause.value = look.pause; pause.onchange = () => { look.pause = +pause.value; remember(slot, JSON.stringify({...look, move: undefined, back: undefined})); };
   const rest = el('div', {className: 'panel'},
     el('div', {className: 'field'}, el('label', {className: 'top', htmlFor: shape.id, textContent: 'Size'}), shape, frameBox),
     el('div', {className: 'field'}, el('label', {className: 'top', htmlFor: brand.id, textContent: 'Brand kit'}), brand, ...(lib.brands.length ? [] : [el('p', {className: 'hint'}, 'Your logo, colours and font. ', el('a', {href: '#brand', textContent: 'Make a brand kit'}))])),
@@ -1304,7 +1394,7 @@ function openVideo(p) {
     if (project !== p) return;
     drawTabs(); show('output'); say('projectMsg', 'Your video is ready.');
   });
-  const left = el('div', {className: 'panel sticky'}, tabs, shot, scrub, film, done, links, el('div', {className: 'row', style: 'margin-top:1rem'}, go), box, msg);
+  const left = el('div', {className: 'panel sticky'}, tabs, stage, scrub, dragBox, film, done, links, el('div', {className: 'row', style: 'margin-top:1rem'}, go), box, msg);
   const back = el('a', {className: 'go', href: '#studio', textContent: 'All videos'});
   $('project').replaceChildren(el('div', {className: 'head'}, el('h1', {textContent: p.name, style: 'overflow-wrap:anywhere'}), back),
     el('div', {className: 'cols', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))'}, left, el('div', {className: 'stack', style: 'gap:1rem'}, views, subs, fontBox, lines, rest)));
@@ -1389,41 +1479,134 @@ $('imageForm').onsubmit = e => {
     await refresh(); showImage(i);
   });
 };
+// ---- a picture from words ----
+const drawing = {shape: 'square', quality: 'good'};
+const SIDES = {square: ['1,024 × 1,024', '768 × 768'], reel: ['720 × 1,280', '576 × 1,024'], youtube: ['1,280 × 720', '1,024 × 576']};
+const guessDrawing = guess($('drawForm').querySelector('.primary'), () => ({kind: 'draw', ...drawing}));
+function drawChoices() {
+  const row = (id, options, key, label) => { const c = choices(options, drawing[key], v => { drawing[key] = v; drawChanged(); }, label); c.classList.add('fill'); $(id).replaceChildren(c); };
+  row('drawShape', [['square', 'Square'], ['reel', 'Reel'], ['youtube', 'YouTube']], 'shape', 'Shape');
+  row('drawQuality', [['fast', 'Fast'], ['good', 'Good']], 'quality', 'Quality');
+  drawChanged();
+}
+function drawChanged() {
+  $('drawHint').textContent = `${SIDES[drawing.shape][+(drawing.quality === 'fast')]} pixels. ${drawing.quality === 'fast' ? 'Good for trying ideas.' : 'More detail.'} Put words to write in the picture in quotation marks. English letters work best, Hindi letters often come out wrong.`;
+  guessDrawing();
+}
+$('drawIdeas').append(...['Site engineer checking a drawing at a house under construction', 'Young couple with an architect, house model on the table', 'Poster "BUILD SMART" with a new home at dusk', 'Bright Indian living room with wooden furniture', 'Concrete slab with steel bars at sunset'].map(t => { const b = el('button', {type: 'button', textContent: t}); b.onclick = () => { $('drawText').value = t; $('drawText').focus(); }; return b; }));
+fewer($('drawIdeas'), 3, 'More ideas');
+enhancer($('drawText'), 'picture', 'drawMsg');
+drawChoices();
+$('drawForm').onsubmit = e => {
+  e.preventDefault();
+  const prompt = $('drawText').value.trim();
+  if (!prompt) { $('drawText').focus(); return say('drawMsg', 'Describe the picture first.', true); }
+  withJob('drawMsg', $('drawWork'), async finish => {
+    const i = await finish(await post('/api/drawings', {prompt, ...drawing}));
+    say('drawMsg', `Done in ${span(i.took)}.`);
+    await refresh(); showDrawn(i);
+  });
+};
+function showDrawn(i) {
+  const base = `/api/images/${i.id}/`, view = $('drawView'), size = n => `${(n / 1e6).toFixed(1)} MB`;
+  const bigger = el('button', {type: 'button', textContent: 'Upscale it'}), again = el('button', {type: 'button', id: 'drawAgain', textContent: 'Make another', disabled: working});
+  bigger.onclick = async () => {
+    bigger.disabled = true;
+    try {
+      const r = await fetch(base + 'after.png'); if (!r.ok) throw new Error('The picture could not be opened.');
+      imageFile.give(new File([await r.blob()], i.name.replace(/[^\p{L}\p{M}\p{N} -]/gu, '').trim().replace(/^(.{20,60}) .*$/su, '$1') + '.png', {type: 'image/png'}));
+      $('imageView').hidden = true; location.hash = 'image';
+    } catch (e) { say('drawMsg', e.message, true); }
+    bigger.disabled = false;
+  };
+  again.onclick = () => { $('drawText').value = i.prompt; Object.assign(drawing, {shape: i.shape, quality: i.quality}); drawChoices(); $('drawForm').requestSubmit(); };
+  view.replaceChildren(el('img', {className: 'drawn', src: base + 'view.jpg', alt: i.prompt, width: i.to[0], height: i.to[1], style: 'height:auto;width:auto'}),
+    el('p', {textContent: i.prompt, style: 'margin:1rem 0 0;overflow-wrap:anywhere'}), el('span', {className: 'meta', textContent: `${pixels(i.to)}, made in ${span(i.took)}`}),
+    el('div', {className: 'row', style: 'margin-top:.875rem;gap:.5rem'}, bigger, again,
+      el('a', {href: base + 'after.png?download=true', textContent: `Download PNG, ${size(i.png)}`}), el('a', {href: base + 'after.jpg?download=true', textContent: `Download JPG, ${size(i.jpg)}`})));
+  view.dataset.id = i.id; view.hidden = false;
+  view.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
 function showImage(i) {
   const base = `/api/images/${i.id}/`, view = $('imageView');
   const after = el('img', {src: base + 'view.jpg', alt: 'After'}), before = el('img', {className: 'was', src: base + 'before.jpg', alt: 'Before'});
   const both = el('div', {className: 'both'}, after, before, el('div', {className: 'edge'})), box = el('div', {className: 'compare'}, both);
   const slide = el('input', {type: 'range', min: 0, max: 100, step: .1, ariaLabel: 'Slide between before and after'});
   slide.value = 50;
-  both.style.aspectRatio = i.to[0] + ' / ' + i.to[1];
-  const narrow = `calc(70vh * ${i.to[0] / i.to[1]})`; // so a tall picture fits the window
-  box.style.maxWidth = narrow;
-  let full = false;
+  box.style.aspectRatio = i.to[0] + ' / ' + i.to[1];
+  box.style.maxWidth = `calc(70vh * ${i.to[0] / i.to[1]})`; // so a tall picture fits the window
+  box.tabIndex = 0; box.ariaLabel = 'Before and after. Plus and minus zoom, the arrow keys move.'; after.draggable = before.draggable = false;
   const cut = () => both.style.setProperty('--cut', box.scrollLeft + box.clientWidth * slide.value / 100 + 'px');
   slide.oninput = box.onscroll = cut;
-  box.onpointermove = e => { if (e.buttons || e.pointerType === 'mouse') { slide.value = (e.clientX - box.getBoundingClientRect().left) / box.clientWidth * 100; cut(); } };
-  const seg = el('div', {className: 'seg'}, ...['Whole image', 'Actual pixels'].map((t, n) => {
-    const b = el('button', {type: 'button', textContent: t, ariaPressed: String(!n)});
-    b.onclick = () => {
-      full = !!n; for (const x of seg.children) x.ariaPressed = String(x === b);
-      box.classList.toggle('full', full); box.style.maxWidth = full ? '' : narrow; after.src = base + (full ? 'after.jpg' : 'view.jpg');
-      const share = full ? 1 / devicePixelRatio : 0;
-      both.style.width = full ? i.to[0] * share + 'px' : ''; both.style.height = full ? i.to[1] * share + 'px' : '';
-      if (full) box.scrollTo((both.offsetWidth - box.clientWidth) / 2, (both.offsetHeight - box.clientHeight) / 2);
-      cut();
-    };
-    return b;
-  }));
+
+  // Zoom: 1 is the whole image. The point under the mouse or between the fingers stays where it is.
+  let zoom = 1, moving = 0;
+  const real = () => i.to[0] / devicePixelRatio / box.clientWidth, most = () => Math.max(4, Math.min(real() * 4, 16000 / box.clientWidth));
+  const shown = el('output', {className: 'meta'}), less = el('button', {type: 'button', textContent: '−', ariaLabel: 'Zoom out'}), more = el('button', {type: 'button', textContent: '+', ariaLabel: 'Zoom in'});
+  const seg = el('div', {className: 'seg'}, ...['Whole image', 'Actual pixels'].map((t, n) => { const b = el('button', {type: 'button', textContent: t}); b.onclick = () => glide(n ? real() : 1); return b; }));
+  let sharp = false;
+  const sharpen = () => { // the full picture is large, so it only comes when the small one is no longer enough
+    if (sharp || box.clientWidth * zoom * devicePixelRatio <= 2560 * Math.min(1, i.to[0] / i.to[1])) return;
+    sharp = true;
+    const full = new Image(); full.onload = () => { after.src = full.src; }; full.onerror = () => { sharp = false; }; full.src = base + 'after.jpg';
+  };
+  const label = () => {
+    shown.textContent = Math.round(zoom / real() * 100) + '%';
+    less.disabled = zoom <= 1; more.disabled = zoom >= most() - .001;
+    [1, real()].forEach((z, n) => seg.children[n].ariaPressed = String(Math.abs(zoom / z - 1) < .005));
+  };
+  const zoomTo = (z, x = box.clientWidth / 2, y = box.clientHeight / 2) => {
+    const next = Math.min(most(), Math.max(1, z)), left = (box.scrollLeft + x) / zoom, top = (box.scrollTop + y) / zoom;
+    zoom = next < 1.002 ? 1 : next;
+    box.classList.toggle('near', zoom > 1);
+    both.style.width = both.style.height = zoom * 100 + '%';
+    box.scrollTo(left * zoom - x, top * zoom - y);
+    cut(); label(); sharpen();
+  };
+  const glide = (z, x, y) => {
+    cancelAnimationFrame(moving);
+    const from = zoom, to = Math.min(most(), Math.max(1, z)), start = performance.now();
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || document.hidden) return zoomTo(to, x, y);
+    const step = now => { const k = Math.min(1, Math.max(0, (now - start) / 220)); zoomTo(from * (to / from) ** (1 - (1 - k) ** 3), x, y); if (k < 1) moving = requestAnimationFrame(step); };
+    moving = requestAnimationFrame(step);
+  };
+  const spot = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  less.onclick = () => glide(zoom / 1.6); more.onclick = () => glide(zoom * 1.6);
+  box.ondblclick = e => glide(zoom > 1 ? 1 : Math.max(real(), 2), ...spot(e));
+  box.onkeydown = e => { const z = {'+': zoom * 1.6, '=': zoom * 1.6, '-': zoom / 1.6, '0': 1}[e.key]; if (z && !e.metaKey && !e.ctrlKey) { e.preventDefault(); glide(z); } };
+  box.addEventListener('wheel', e => { // pinching on a trackpad arrives as a wheel with Ctrl
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault(); cancelAnimationFrame(moving);
+    zoomTo(zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * .01), ...spot(e));
+  }, {passive: false});
+  const down = new Map();
+  const line = e => { slide.value = spot(e)[0] / box.clientWidth * 100; cut(); };
+  box.onpointerdown = e => { if (e.button) return; cancelAnimationFrame(moving); down.set(e.pointerId, spot(e)); try { box.setPointerCapture(e.pointerId); } catch {} box.classList.toggle('held', zoom > 1); };
+  box.onpointermove = e => {
+    const was = down.get(e.pointerId), now = spot(e);
+    if (!was) { if (e.pointerType === 'mouse') line(e); return; }
+    if (down.size > 1) {
+      const other = [...down].find(([id]) => id !== e.pointerId)[1], far = p => Math.max(20, Math.hypot(p[0] - other[0], p[1] - other[1]));
+      const middle = [(now[0] + other[0]) / 2, (now[1] + other[1]) / 2];
+      box.scrollBy((was[0] - now[0]) / 2, (was[1] - now[1]) / 2);
+      zoomTo(zoom * far(now) / far(was), ...middle);
+    } else if (zoom > 1) { box.scrollBy(was[0] - now[0], was[1] - now[1]); if (e.pointerType === 'mouse') line(e); }
+    else line(e);
+    down.set(e.pointerId, now);
+  };
+  box.onpointerup = box.onpointercancel = e => { down.delete(e.pointerId); if (!down.size) box.classList.remove('held'); };
+  box.again = () => { cut(); label(); };
   const size = n => `${(n / 1e6).toFixed(1)} MB`;
   view.replaceChildren(el('div', {className: 'row between', style: 'margin-bottom:.875rem'}, el('h2', {textContent: i.name, style: 'margin:0;overflow-wrap:anywhere'}), seg), box, slide,
     el('div', {className: 'row between', style: 'margin-top:.25rem'}, el('span', {className: 'meta', textContent: `Before, ${pixels(i.from)}`}), el('span', {className: 'meta', textContent: `After, ${pixels(i.to)}`})),
+    el('div', {className: 'row between', style: 'margin-top:.75rem'}, el('div', {className: 'zoom', role: 'group', ariaLabel: 'Zoom'}, less, shown, more), el('span', {className: 'meta', textContent: 'Double-click or pinch to zoom. Drag to move around.'})),
     ...(i.real && i.real[0] < i.from[0] ? [el('p', {className: 'hint', textContent: `This image had been enlarged before. Awazey worked from its real size, ${pixels(i.real)}.`})] : []),
     el('div', {className: 'row', style: 'margin-top:.875rem;gap:.5rem'},
       el('a', {href: base + 'after.png?download=true', textContent: `Download PNG, ${size(i.png)}`}), el('a', {href: base + 'after.jpg?download=true', textContent: `Download JPG, ${size(i.jpg)}`})));
-  view.dataset.id = i.id; view.hidden = false; cut();
+  view.dataset.id = i.id; view.hidden = false; zoomTo(1);
   view.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
-addEventListener('resize', () => document.querySelector('.compare')?.onscroll());
+addEventListener('resize', () => document.querySelector('.compare')?.again?.());
 
 // ---- scripts ----
 const LENGTHS = {meta_ad: [15, 30, 45, 60], reel: [15, 30, 45, 60, 90], youtube: [120, 180, 300, 480, 600], post: []};

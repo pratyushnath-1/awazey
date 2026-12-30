@@ -1,10 +1,11 @@
 // Turns a few simple words into a full prompt with the language model built into macOS. Nothing leaves this Mac.
-// Usage: enhance sound|music|design|delivery, with the words on standard input.
+// Usage: enhance picture|sound|music|design|delivery, with the words on standard input.
 // Build: swiftc -O -parse-as-library tools/enhance.swift -o tools/enhance
 import Foundation
 import FoundationModels
 
 let guides = [
+    "picture": "You write prompts for an image generator. The user gives a few simple words, in English, Hindi or Hinglish. Work out what they want to see and describe that one picture in English, in 25 to 50 words: the subject first, then the place, the light, the view and the style. Keep everything the user asked for, above all how many people or things there are. It is a realistic photograph unless the user names another style. People, homes and streets are Indian unless the user says otherwise. Words in quotation marks are to be written in the picture: copy them exactly, in the same letters and quotation marks. When there are none, do not add any writing. Write only English words outside the quotation marks, so translate Hindi ones. Never name or describe a real person, and do not explain.",
     "sound": """
         You write prompts for a sound effect generator. The user gives a few simple words, in English, Hindi or Hinglish. \
         Work out what they want to hear and describe that one sound in English, in 10 to 25 words: what makes the sound, \
@@ -37,6 +38,10 @@ let guides = [
         """,
 ]
 let examples: [String: [(String, String)]] = [
+    "picture": [("naya ghar", "Photograph of a modern two-storey Indian house with white walls, wooden window frames and a small green garden in front, golden evening light, wide view from the street, realistic architecture photography"),
+                ("engineer site pe", "Candid photo of one Indian site engineer in a yellow safety vest and white helmet, checking a drawing at a house under construction, concrete columns and steel bars behind, bright daylight, natural colours"),
+                ("poster \"GHAR APNA\"", "Clean advertising poster with the large bold headline \"GHAR APNA\" at the top, a warm lit new Indian home at dusk below it, plenty of empty space, simple modern design"),
+                ("chai cartoon", "Cheerful flat cartoon drawing of a steaming glass of Indian tea on a wooden table, soft orange and brown colours, thick clean outlines, plain light background")],
     "sound": [("rain", "Steady heavy rain falling on a tin roof, close and detailed, with water dripping from the edge and faint distant thunder"),
               ("glitch", "Short digital glitch sound with rapid stutters, distorted static bursts and a sharp electronic zap, close and crisp, ending in a clean cut"),
               ("riser", "Rising synth tone with swelling white noise, building steadily in pitch and loudness, tense and wide, stopping suddenly at the peak"),
