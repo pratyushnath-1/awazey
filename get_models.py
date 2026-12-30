@@ -11,7 +11,7 @@ os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 ROOT = Path(__file__).resolve().parent
 MODELS = Path(os.environ.get("AWAZEY_MODELS", ROOT / "models"))
 # Without a graphics card the engine manages subtitles well, and little else in a useful time.
-SLOW = {k: "   needs a graphics card" for k in ("voices", "hindi", "writer", "design", "sounds", "upscale")} | {"noise": "   very slow here", "translate": "   slow here"}
+SLOW = {k: "   needs a graphics card" for k in ("voices", "hindi", "writer", "design", "upscale")} | {"noise": "   very slow here", "translate": "   slow here"}
 PACKS = [p for p in json.loads((ROOT / "models.json").read_text("utf-8")) if p.get("only", sys.platform) == sys.platform]
 KIND = "processor" if os.environ.get("AWAZEY_NO_GRAPHICS") else "graphics"
 for pack in PACKS:

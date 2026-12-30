@@ -11,7 +11,7 @@ Voices, dubbing, subtitles, scripts and more, made on your own computer. After i
 | Windows 10 or 11 with an NVIDIA card, 8 GB or more | Made for everything except Make an image, new and still being tried out |
 | Windows without such a card | Subtitles, video studio, brand kit, resize, pauses. Making voices is far too slow |
 
-Free space: from 4 GB for subtitles only, up to 47 GB for everything.
+Free space: from 4 GB for subtitles only, up to 41 GB for everything.
 
 ## Install
 
@@ -37,4 +37,4 @@ Awazey opens in your browser. Keep the small window open while you use it, and c
 - To update, download the ZIP again, copy your `data` and `models` folders, and `drawing` if you have it, into the new folder, and run the installer.
 - **Make an image** works on a Mac only and needs about 7 GB. Choose it in the installer, and the tool shows up in the menu. One picture takes about 1 to 2 minutes.
 - Subtitle styles look a little different on Windows, because some fonts exist only on a Mac.
-- The licences of the models are in [CREDITS.md](CREDITS.md). Sound effects and music need a separate Stability AI licence for companies earning over 1 million US dollars a year.
+- The licences of the models are in [CREDITS.md](CREDITS.md).

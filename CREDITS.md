@@ -18,7 +18,6 @@ Awazey runs these models on your computer. Check their terms before you sell Awa
 | Transcripts without a graphics card | Whisper large v3 turbo, for faster-whisper by SYSTRAN | MIT |
 | Finding faces (Windows) | YuNet, OpenCV Zoo | MIT |
 | Finding people (Windows) | PP-HumanSeg, OpenCV Zoo | Apache 2.0 |
-| Sound effects and music | Stable Audio 3 Small, Stability AI | Stability AI Community License and Gemma Terms of Use |
 
 ## Fonts
 - Poppins (18 cuts), Copyright 2020 The Poppins Project Authors, SIL Open Font License 1.1: `fonts/poppins/OFL.txt`

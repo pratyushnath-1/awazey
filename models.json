@@ -254,45 +254,6 @@
   ]
  },
  {
-  "key": "sounds",
-  "name": "Sound effects and music",
-  "models": [
-   {
-    "folder": "stable-audio-3-small-sfx",
-    "repo": "mlx-community/stable-audio-3-small-sfx",
-    "revision": "ca6c38718d27cd2b446a4661c8851f1f3d0a3870",
-    "files": {
-     "model.safetensors": 2270379240,
-     "config.json": 10446,
-     "README.md": 2106,
-     ".gitattributes": 1586,
-     "model.safetensors.index.json": 62251,
-     "model_config.json": 10454,
-     "t5gemma-b-b-ul2/model.safetensors": 1183022944,
-     "t5gemma-b-b-ul2/tokenizer_config.json": 46437,
-     "t5gemma-b-b-ul2/special_tokens_map.json": 636,
-     "t5gemma-b-b-ul2/config.json": 2540,
-     "t5gemma-b-b-ul2/tokenizer.json": 34362429,
-     "t5gemma-b-b-ul2/generation_config.json": 156,
-     "t5gemma-b-b-ul2/tokenizer.model": 4241003
-    }
-   },
-   {
-    "folder": "stable-audio-3-small-music",
-    "repo": "mlx-community/stable-audio-3-small-music",
-    "revision": "48bf34ca57d6f5a2e37282602066210dc6ff3eac",
-    "files": {
-     "model.safetensors": 2270379240,
-     "config.json": 10333,
-     "README.md": 2112,
-     ".gitattributes": 1586,
-     "model.safetensors.index.json": 62251,
-     "model_config.json": 10341
-    }
-   }
-  ]
- },
- {
   "key": "upscale",
   "name": "Image upscaler",
   "models": [

@@ -19,7 +19,7 @@ import numpy as np
 
 import cleanup, engine, media, samples, scripts, server, studio, upscale  # noqa: E401  all must load
 import mlx_audio.sts.models.mossformer2_se.mossformer2_se_wrapper  # noqa: F401  written for Apple graphics
-import mlx_audio.stt, mlx_audio.tts.utils, mlx_audio.music.utils, mlx_lm  # noqa: E401, F401
+import mlx_audio.stt, mlx_audio.tts.utils, mlx_lm  # noqa: E401, F401
 
 failed = []
 

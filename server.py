@@ -1,4 +1,4 @@
-"""Awazey: speech, voices, sounds, dubbing and transcripts. Runs only on this computer."""
+"""Awazey: speech, voices, dubbing and transcripts. Runs only on this computer."""
 import asyncio
 import json
 import os
@@ -178,10 +178,6 @@ def speech_plan(text: str, voice: str, language: str, model: str, style: str = "
     return timing.plan("speech:" + wanted, seconds, wanted)
 
 
-def sound_plan(kind: str, seconds: float, versions: int) -> dict:
-    return timing.plan(kind, versions * (10 + seconds), engine.SOUNDS[kind])
-
-
 def design_plan(text: str) -> dict:
     return timing.plan("design", 3 * engine.usual_seconds(text), engine.DESIGN)
 
@@ -193,7 +189,7 @@ def file_plan(kind: str, seconds: float | None = None) -> dict:
 
 
 class Estimate(BaseModel):
-    kind: str = Field(pattern="^(speech|sound|music|design|transcript|dub_start|clean|video|video_into|video_make|dub|translate|image|draw|script)$")
+    kind: str = Field(pattern="^(speech|design|transcript|dub_start|clean|video|video_into|video_make|dub|translate|image|draw|script)$")
     text: str = Field("", max_length=20000)
     voice: str = "ryan"
     language: str = "auto"
@@ -216,8 +212,6 @@ class Estimate(BaseModel):
 def estimate(body: Estimate):
     if body.kind == "speech":
         plan = speech_plan(body.text, body.voice, body.language, body.model, body.style, body.strength)
-    elif body.kind in engine.SOUNDS:
-        plan = sound_plan(body.kind, body.seconds, body.versions)
     elif body.kind == "design":
         plan = design_plan(body.text)
     elif body.kind == "image":
@@ -254,23 +248,6 @@ def get_job(key: str):
     if key not in jobs:
         raise HTTPException(404, "That job is gone. Its result is saved if it finished.")
     return jobs[key]
-
-
-class Sound(BaseModel):
-    kind: str = Field(pattern="^(sound|music)$")
-    prompt: str
-    seconds: float = Field(ge=1, le=120)
-    influence: float = Field(1.0, ge=1, le=8)
-    versions: int = Field(1, ge=1, le=4)
-
-
-@app.post("/api/sounds")
-def make_sound(body: Sound):
-    prompt = body.prompt.strip()[:1000]
-    if not re.search(r"\w", prompt):
-        raise HTTPException(400, "Describe what you want to hear first.")
-    claim()
-    return start(sound_plan(body.kind, body.seconds, body.versions), engine.sound_job, body.kind, prompt, body.seconds, body.influence, body.versions)
 
 
 async def keep_upload(upload: UploadFile, target: Path):
@@ -743,7 +720,7 @@ def pending_sample(sid: str, n: int):
 
 
 class Enhance(BaseModel):
-    kind: str = Field(pattern="^(sound|music|design|picture)$")
+    kind: str = Field(pattern="^(design|picture)$")
     text: str = Field(max_length=1000)
 
 

@@ -1,4 +1,4 @@
-"""Awazey's voices, sounds and transcripts. All model work happens here, on this computer."""
+"""Awazey's voices and transcripts. All model work happens here, on this computer."""
 import difflib
 import gc
 import json
@@ -44,7 +44,6 @@ WHISPER = "whisper-large-v3-turbo-asr-fp16" if host.graphics() else "whisper-lar
 DESIGN = "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit"
 CLEAN = "MossFormer2_SE_48K_MLX"
 HINDI = "maya2-native"
-SOUNDS = {"sound": "stable-audio-3-small-sfx", "music": "stable-audio-3-small-music"}
 TRANSLATOR = "translategemma-4b-it-4bit"
 WRITER = "gemma-4-12B-it-MLX-4bit"
 HINDI_CODEC = MODELS / "maya2-codec" / "tokenizer-e351c8d8-checkpoint125.safetensors"
@@ -182,8 +181,6 @@ def get_model(name: str):
         from upscale import load
     elif name in (TRANSLATOR, WRITER):
         from mlx_lm import load
-    elif name in SOUNDS.values():
-        from mlx_audio.music.utils import load
     elif name == WHISPER:
         from mlx_audio.stt import load
     else:
@@ -389,7 +386,7 @@ def enhance_here(kind: str, text: str) -> str:
     from mlx_lm.sample_utils import make_sampler
 
     model, tokenizer = get_model(WRITER)
-    shown = "\n\n".join(f"Words: {a}\nDescription: {b}" for a, b in prompts.EXAMPLES[kind] if a != "glitch" or "glitch" in text.lower())
+    shown = "\n\n".join(f"Words: {a}\nDescription: {b}" for a, b in prompts.EXAMPLES[kind])
     ask = f"{prompts.GUIDES[kind]}\n\nExamples:\n\n{shown}\n\nWords: {text}\nThe description must clearly match these words: {text}\nDescription:"
     prompt = tokenizer.apply_chat_template([{"role": "user", "content": ask}], add_generation_prompt=True, enable_thinking=False)
     return tidy(generate(model, tokenizer, prompt, max_tokens=120, sampler=make_sampler(temp=0.4)))
@@ -419,30 +416,6 @@ def speak_job(text: str, voice: str, language: str, style: str, model: str = "au
 
     audio, name = say(text, voice, language, style, model, stability, speed, tick, pitch, strength)
     return save_clip(audio, RATE, started, text=text, voice=name)
-
-
-def sound_job(kind: str, prompt: str, seconds: float, influence: float, versions: int) -> dict:
-    """Sound effects or music from a description."""
-    text = prompt
-    if is_hindi(prompt):  # both models read English only
-        text = translate(prompt, "hi", "en")
-    model = get_model(SOUNDS[kind])
-    clips = []
-    for n in range(versions):
-        if stopped():
-            raise UserError("Stopped.")
-        started = time.time()
-        what = "sound" if kind == "sound" else "music"
-        step(f"Making {what} {n + 1} of {versions}" if versions > 1 else f"Making the {what}", n / versions if versions > 1 else None)
-        seed = int.from_bytes(os.urandom(4), "big") >> 1
-        r = next(iter(model.generate(text, duration=seconds, seed=seed, cfg_scale=influence)))
-        audio = np.array(r.audio, dtype=np.float32)
-        audio = audio / max(np.abs(audio).max(), 0.05) * 0.89
-        fade = np.linspace(1, 0, min(len(audio), int(r.sample_rate * (2 if kind == "music" else 0.05))), dtype=np.float32)
-        audio[-len(fade):] *= fade[:, None] if audio.ndim == 2 else fade
-        clips.append(save_clip(audio, r.sample_rate, started, kind=kind, text=prompt,
-                               voice="Sound effect" if kind == "sound" else "Music"))
-    return {"clips": clips}
 
 
 def translate(text: str, source: str, target: str) -> str:
