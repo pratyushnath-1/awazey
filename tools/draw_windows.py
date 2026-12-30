@@ -45,6 +45,9 @@ while piece := child.stdout.read1(4096):
     sys.stderr.buffer.write(piece)  # kept by Awazey until the image is there, to say what went wrong
     sys.stderr.flush()
     rest = (rest + piece)[-2000:]
+    if last < 0 and b"sampling started" in rest:
+        last = 0
+        say(f"step 0 of {ask['steps']}")
     for done, total in STEP.findall(rest):
         if int(total) == ask["steps"] and int(done) > last:
             last = int(done)
