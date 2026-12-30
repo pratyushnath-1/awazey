@@ -308,5 +308,47 @@
     }
    }
   ]
+ },
+ {
+  "key": "images",
+  "name": "Make an image",
+  "only": "win32",
+  "needs": "AWAZEY_CARD",
+  "models": [
+   {
+    "place": "drawing/program",
+    "version": "master-1352-400a530",
+    "unpacks": "sd-cli.exe",
+    "files": {
+     "sd-master-400a530-bin-win-vulkan-x64.zip": 23999917
+    },
+    "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/",
+    "sha256": "8deed846e8ca3d3aff009f64bbde37b23719b9484e8fd091382640bfecce694a"
+   },
+   {
+    "place": "drawing/model",
+    "repo": "leejet/Z-Image-Turbo-GGUF",
+    "revision": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085",
+    "files": {
+     "z_image_turbo-Q4_K.gguf": 3864250304
+    }
+   },
+   {
+    "place": "drawing/model",
+    "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+    "files": {
+     "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": 2497281120
+    }
+   },
+   {
+    "place": "drawing/model",
+    "repo": "Tongyi-MAI/Z-Image-Turbo",
+    "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+    "files": {
+     "vae/diffusion_pytorch_model.safetensors": 167666902
+    }
+   }
+  ]
  }
 ]

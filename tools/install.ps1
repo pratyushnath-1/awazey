@@ -18,6 +18,14 @@ if ($card -ge 7500) { Write-Host ("NVIDIA graphics card found, {0:N0} GB. Awazey
 elseif ($card -gt 0) { Write-Host ("The NVIDIA graphics card has only {0:N0} GB, so Awazey will use the processor." -f ($card / 1024)) }
 else { Write-Host 'No NVIDIA graphics card found. Video tools will work, but this computer is too slow for making voices.' }
 
+# Make an image also runs on AMD and Intel cards, so this looks at the memory of any card. Windows itself reports at most 4 GB, the driver the true size.
+$memory = 0
+Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*' -ErrorAction SilentlyContinue | ForEach-Object {
+  $size = $_.'HardwareInformation.qwMemorySize'
+  if ($size -is [long] -or $size -is [uint64]) { $memory = [Math]::Max($memory, [double]$size) }
+}
+if ($memory -ge 3.8e9 -or $card -ge 3800) { $env:AWAZEY_CARD = '1' }
+
 $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
 if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
   Write-Host "`nAwazey needs uv, a free tool from astral.sh that sets up Python for it."

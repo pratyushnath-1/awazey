@@ -1,6 +1,10 @@
 name: Check
 on:
   workflow_dispatch:
+    inputs:
+      picture:
+        description: Also make a picture. Downloads 7 GB and takes long, because GitHub's computer has no graphics card
+        type: boolean
   push:
     paths: ["**.py", "requirements.txt", "models.json", "tools/*.ps1", "tests/*.ps1", "icon/**", "*.bat", ".github/workflows/check.yml"]
 permissions:
@@ -41,4 +45,48 @@ jobs:
           path: |
             *-windows.jpg
             look-*.png
+          retention-days: 3
+  picture:
+    if: ${{ inputs.picture }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get uv
+        run: irm https://astral.sh/uv/install.ps1 | iex
+      - name: Without a graphics card the installer must refuse
+        run: |
+          .\tools\install.ps1 images
+          if ($LASTEXITCODE -eq 0) { throw 'It was installed without a card.' }
+          exit 0
+      - name: Install as if there were a card
+        run: |
+          $env:AWAZEY_CARD = '1'
+          .\tools\install.ps1 images
+          if ($LASTEXITCODE) { throw 'It was not installed.' }
+          Get-ChildItem drawing -Recurse -File | Sort-Object Length -Descending | Select-Object -First 6 FullName, Length
+          .venv\Scripts\python.exe get_models.py images
+      - name: Make a picture and stop another one
+        run: |
+          $app = Start-Process .venv\Scripts\python.exe server.py -PassThru -NoNewWindow
+          foreach ($i in 1..60) { Start-Sleep 1; try { Invoke-RestMethod http://127.0.0.1:7860/api/home | Out-Null; break } catch {} }
+          .venv\Scripts\python.exe tests\draw.py look-picture.png
+          $bad = $LASTEXITCODE
+          if (-not $bad) {
+            $body = '{"prompt": "A blue door", "shape": "square", "quality": "fast"}'
+            Invoke-RestMethod http://127.0.0.1:7860/api/drawings -Method Post -ContentType application/json -Body $body | Out-Null
+            Start-Sleep 15
+            if (-not (Get-Process sd-cli -ErrorAction SilentlyContinue)) { throw 'The program did not start.' }
+          }
+          Stop-Process $app.Id
+          Start-Sleep 5
+          if (Get-Process sd-cli -ErrorAction SilentlyContinue) { throw 'The program is still working although Awazey is gone.' }
+          exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-picture
+          path: look-*.png
           retention-days: 3

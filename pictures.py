@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import textwrap
 import threading
 import time
@@ -19,7 +20,8 @@ from engine import UserError
 IMAGES = engine.DATA / "images"
 IMAGES.mkdir(parents=True, exist_ok=True)
 VIEW = 2560  # longest side of the copy shown on the page
-DRAWING = Path(os.environ.get("AWAZEY_DRAWING", engine.ROOT / "drawing"))  # the image model and its own Python
+DRAWING = Path(os.environ.get("AWAZEY_DRAWING", engine.ROOT / "drawing"))  # the image model and what runs it: its own Python on a Mac, a program on Windows
+WINDOWS = sys.platform == "win32"
 SHAPES = {"square": (1, 1), "reel": (9, 16), "youtube": (16, 9)}
 # How many pixels one part of the shape is, and how many steps are taken. Each side must divide by 16.
 QUALITY = {"fast": ({"square": 768, "reel": 64, "youtube": 64}, 6), "good": ({"square": 1024, "reel": 80, "youtube": 80}, 6)}
@@ -35,7 +37,27 @@ def plan(width: int, height: int, size: int, mode: str) -> dict:
 
 
 def can_draw() -> bool:
+    if WINDOWS:
+        return (DRAWING / "program" / "sd-cli.exe").exists() and all(any((DRAWING / "model").glob(p)) for p in ("z_image*.gguf", "Qwen*.gguf", "vae/*.safetensors"))
     return (DRAWING / ".venv" / "bin" / "python").exists() and (DRAWING / "model").exists()
+
+
+def drawer() -> list[str]:
+    """The program that makes an image. It reads one line of JSON, and stops when its standard input is closed."""
+    tools = engine.ROOT / "tools"
+    if WINDOWS:
+        return [sys.executable, str(tools / "draw_windows.py"), str(DRAWING)]
+    return [str(DRAWING / ".venv" / "bin" / "python"), str(tools / "draw.py"), str(DRAWING / "model")]
+
+
+def end(child: subprocess.Popen):
+    """Closing its input lets it stop the program that it started in turn."""
+    try:
+        child.stdin.close()
+        child.wait(5)
+    except (OSError, subprocess.TimeoutExpired):
+        child.kill()
+        child.wait()
 
 
 def canvas(shape: str, quality: str) -> tuple[int, int, int]:
@@ -130,8 +152,7 @@ def draw_job(folder: Path, prompt: str, shape: str, quality: str, seed: int) -> 
         ask = {"prompt": prompt, "width": width, "height": height, "steps": steps, "seed": seed, "out": str(folder / "drawn.png")}
         lines = []
         with open(folder / "log", "w+") as log:
-            child = subprocess.Popen([str(DRAWING / ".venv" / "bin" / "python"), str(engine.ROOT / "tools" / "draw.py"), str(DRAWING / "model")],
-                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, text=True, env={**os.environ, "HF_HUB_OFFLINE": "1"})
+            child = subprocess.Popen(drawer(), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, text=True, env={**os.environ, "HF_HUB_OFFLINE": "1"})
             reader = threading.Thread(target=lambda: lines.extend(iter(child.stdout.readline, "")), daemon=True)
             reader.start()
             child.stdin.write(json.dumps(ask) + "\n")
@@ -143,7 +164,7 @@ def draw_job(folder: Path, prompt: str, shape: str, quality: str, seed: int) -> 
                 if now[0] == "step":
                     done = int(now[1])
                     engine.step(f"Drawing, step {done + 1} of {steps}" if done < steps else "Finishing the image", done / steps)
-                elif now[0]:
+                elif now[0] in ("wait", "load"):
                     engine.step("Waiting for another image to finish" if now[0] == "wait" else "Loading the image model")
                 time.sleep(0.2)
             if child.returncode:
@@ -168,7 +189,6 @@ def draw_job(folder: Path, prompt: str, shape: str, quality: str, seed: int) -> 
         return about
     except BaseException:
         if child and child.poll() is None:
-            child.kill()
-            child.wait()
+            end(child)
         shutil.rmtree(folder, ignore_errors=True)
         raise
