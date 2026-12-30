@@ -1040,7 +1040,7 @@ def in_english_letters(segments: list[dict]):
     hindi = [s for s in segments if re.search(r"[\u0900-\u097f]", s["text"])]
     for s in segments:
         s["translation"] = hinglish.to_roman(s["text"])
-    if not hindi:
+    if not hindi or not host.graphics() or not (engine.MODELS / engine.WRITER).exists():
         return
     model, tokenizer = engine.get_model(engine.WRITER)
     for i in range(0, len(hindi), 12):

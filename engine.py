@@ -40,7 +40,7 @@ for folder in (VOICES, CLIPS, PROJECTS, PENDING):
 
 SPEECH = "Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit"
 CLONE = "Qwen3-TTS-12Hz-1.7B-Base-8bit"
-WHISPER = "whisper-large-v3-turbo-asr-fp16"
+WHISPER = "whisper-large-v3-turbo-asr-fp16" if host.graphics() else "whisper-large-v3-turbo-processor"
 DESIGN = "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit"
 CLEAN = "MossFormer2_SE_48K_MLX"
 HINDI = "maya2-native"
@@ -174,7 +174,9 @@ def get_model(name: str):
     host.ready()
     step("Loading the model")
     began = time.time()
-    if name == CLEAN:
+    if name.endswith("-processor"):
+        load = host.Listener
+    elif name == CLEAN:
         from cleanup import load
     elif name in ("Real-ESRGAN-x4plus", "seedvr2-3b-4bit"):
         from upscale import load

@@ -55,6 +55,34 @@ def ready():
     mx.fast.metal_kernel = stand_in
 
 
+@functools.lru_cache(maxsize=1)
+def graphics() -> bool:
+    """Whether the engine runs on a graphics chip. If not, only light work is quick enough."""
+    if MAC:
+        return True
+    ready()
+    import mlx.core as mx
+
+    return mx.default_device() == mx.Device(mx.gpu)
+
+
+class Listener:
+    """Speech to text for computers without a graphics card. Answers in the same shape as the model used elsewhere."""
+
+    def __init__(self, path: Path):
+        from faster_whisper import WhisperModel
+
+        self.model = WhisperModel(str(path), device="cpu", compute_type="int8", cpu_threads=max(2, (os.cpu_count() or 4) // 2), local_files_only=True)
+
+    def generate(self, audio, language: str | None = None, word_timestamps: bool = False, condition_on_previous_text: bool = True):
+        parts, about = self.model.transcribe(np.array(audio, dtype=np.float32), language=language, word_timestamps=word_timestamps,
+                                             condition_on_previous_text=condition_on_previous_text)
+        parts = list(parts)
+        segments = [{"start": p.start, "end": p.end, "text": p.text, "avg_logprob": p.avg_logprob, "no_speech_prob": p.no_speech_prob,
+                     "words": [{"word": w.word, "start": w.start, "end": w.end} for w in p.words or []]} for p in parts]
+        return types.SimpleNamespace(text="".join(p.text for p in parts), language=about.language, segments=segments)
+
+
 # ---- sound, video and images ----
 def encoder() -> str:
     return "h264_videotoolbox" if MAC else "libx264"

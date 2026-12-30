@@ -8,10 +8,11 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 12
     env:
       PYTHONUTF8: "1"
       AWAZEY_SHEET: ${{ github.workspace }}\styles-windows.jpg
+      AWAZEY_FILM: ${{ github.workspace }}\film-windows.jpg
     steps:
       - uses: actions/checkout@v4
       - name: Get uv
@@ -20,18 +21,19 @@ jobs:
         run: .\tools\install.ps1 video
       - name: Check the parts
         run: .venv\Scripts\python.exe tests\smoke.py
-      - name: Start the app and turn speech into text
+      - name: Start the app and put subtitles on two videos
         if: ${{ !cancelled() }}
         run: |
           $app = Start-Process .venv\Scripts\python.exe server.py -PassThru -NoNewWindow
           foreach ($i in 1..60) { Start-Sleep 1; try { $d = Invoke-RestMethod http://localhost:7860/api/library; break } catch {} }
           if (-not $d -or $d.voices.Count -lt 1) { throw 'The app did not start.' }
           "Voices: $($d.voices.Count), styles: $(($d.video_styles | Get-Member -MemberType NoteProperty).Count)"
+          .venv\Scripts\python.exe tests\film.py
+          if ($LASTEXITCODE) { throw 'The videos did not come out.' }
           Stop-Process $app.Id
-          .venv\Scripts\python.exe -c "import host; host.ready(); import engine, media; from pathlib import Path; print(engine.transcribe(media.read_audio(next(Path('voices').glob('*')) / 'sample.wav'))['transcript'][:80])"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: styles-windows
-          path: styles-windows.jpg
+          path: '*-windows.jpg'
           retention-days: 3

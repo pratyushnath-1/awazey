@@ -65,3 +65,5 @@ zstandard==0.26.0
 pillow==13.0.0; sys_platform != "darwin"
 pillow-heif==1.9.0; sys_platform != "darwin"
 pypdf==7.4.2; sys_platform != "darwin"
+faster-whisper==1.2.1; sys_platform == "win32"
+ctranslate2==4.9.5; sys_platform == "win32"

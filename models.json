@@ -45,8 +45,7 @@
      "speech_tokenizer/preprocessor_config.json": 234
     }
    }
-  ],
-  "bytes": 6184300326
+  ]
  },
  {
   "key": "hindi",
@@ -100,8 +99,7 @@
      ".gitattributes": 1519
     }
    }
-  ],
-  "bytes": 5447438917
+  ]
  },
  {
   "key": "video",
@@ -126,6 +124,20 @@
      "vocab.json": 1036558,
      "model.safetensors.index.json": 37633,
      "preprocessor_config.json": 340
+    },
+    "for": "graphics"
+   },
+   {
+    "folder": "whisper-large-v3-turbo-processor",
+    "for": "processor",
+    "repo": "deepdml/faster-whisper-large-v3-turbo-ct2",
+    "revision": "4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
+    "files": {
+     "config.json": 2263,
+     "model.bin": 1617884929,
+     "preprocessor_config.json": 340,
+     "tokenizer.json": 2710337,
+     "vocabulary.json": 1068114
     }
    },
    {
@@ -144,8 +156,7 @@
      "human_segmentation_pphumanseg_2023mar.onnx": 6163938
     }
    }
-  ],
-  "bytes": 1625032699
+  ]
  },
  {
   "key": "noise",
@@ -165,8 +176,7 @@
      "model_int6.safetensors": 78686048
     }
    }
-  ],
-  "bytes": 567890658
+  ]
  },
  {
   "key": "translate",
@@ -191,8 +201,7 @@
      "model.safetensors.index.json": 79768
     }
    }
-  ],
-  "bytes": 2222628201
+  ]
  },
  {
   "key": "writer",
@@ -215,8 +224,7 @@
      "model.safetensors.index.json": 135329
     }
    }
-  ],
-  "bytes": 6773393070
+  ]
  },
  {
   "key": "design",
@@ -243,8 +251,7 @@
      "speech_tokenizer/preprocessor_config.json": 234
     }
    }
-  ],
-  "bytes": 3080140867
+  ]
  },
  {
   "key": "sounds",
@@ -283,8 +290,7 @@
      "model_config.json": 10341
     }
    }
-  ],
-  "bytes": 5762608091
+  ]
  },
  {
   "key": "upscale",
@@ -313,7 +319,6 @@
      "README.md": 1135
     }
    }
-  ],
-  "bytes": 2765867825
+  ]
  }
 ]

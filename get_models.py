@@ -13,6 +13,9 @@ MODELS = Path(os.environ.get("AWAZEY_MODELS", ROOT / "models"))
 # Without a graphics card the engine manages subtitles well, and little else in a useful time.
 SLOW = {k: "   needs a graphics card" for k in ("voices", "hindi", "writer", "design", "sounds", "upscale")} | {"noise": "   very slow here", "translate": "   slow here"}
 PACKS = json.loads((ROOT / "models.json").read_text("utf-8"))
+KIND = "processor" if os.environ.get("AWAZEY_NO_GRAPHICS") else "graphics"
+for pack in PACKS:
+    pack["models"] = [m for m in pack["models"] if m.get("for", KIND) == KIND]
 
 
 def missing(pack: dict) -> list[tuple]:

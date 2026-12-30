@@ -14,6 +14,7 @@ Awazey runs these models on your computer. Check their terms before you sell Awa
 | Translation | TranslateGemma 4B, Google | Gemma Terms of Use |
 | Image upscaler, adding detail | SeedVR2 3B, ByteDance Seed (4-bit by AbstractFramework). Network code from mflux and mlx-gen, Filip Strand, MIT | Apache 2.0 |
 | Image upscaler, faithful | Real-ESRGAN x4plus, Xintao Wang and others (MLX port by mlx-community) | BSD 3-Clause |
+| Transcripts without a graphics card | Whisper large v3 turbo, for faster-whisper by SYSTRAN | MIT |
 | Finding faces (Windows) | YuNet, OpenCV Zoo | MIT |
 | Finding people (Windows) | PP-HumanSeg, OpenCV Zoo | Apache 2.0 |
 | Sound effects and music | Stable Audio 3 Small, Stability AI | Stability AI Community License and Gemma Terms of Use |
