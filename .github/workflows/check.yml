@@ -2,7 +2,7 @@ name: Check
 on:
   workflow_dispatch:
   push:
-    paths: ["**.py", "requirements.txt", "models.json", "tools/install.ps1", "*.bat", ".github/workflows/check.yml"]
+    paths: ["**.py", "requirements.txt", "models.json", "tools/*.ps1", "tests/*.ps1", "icon/**", "*.bat", ".github/workflows/check.yml"]
 permissions:
   contents: read
 jobs:
@@ -31,9 +31,14 @@ jobs:
           .venv\Scripts\python.exe tests\film.py
           if ($LASTEXITCODE) { throw 'The videos did not come out.' }
           Stop-Process $app.Id
+      - name: Open it from the Desktop icon, look at it and close it
+        if: ${{ !cancelled() }}
+        run: .\tests\window.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: styles-windows
-          path: '*-windows.jpg'
+          path: |
+            *-windows.jpg
+            look-*.png
           retention-days: 3

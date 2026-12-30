@@ -49,4 +49,7 @@ if ($kind -ne 'graphics') {
 if ($kind -ne 'graphics') { $env:AWAZEY_NO_GRAPHICS = '1' }
 & $python get_models.py @args
 if ($LASTEXITCODE -ne 0) { Stop-Here 'Not everything was downloaded.' }
-Write-Host "`nDone. To open Awazey, double-click: Start on Windows.bat" -ForegroundColor Green
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\icon.ps1
+if ($LASTEXITCODE -eq 0) { Write-Host "`nDone. To open Awazey, double-click its icon on your Desktop." -ForegroundColor Green }
+else { Write-Host "`nDone. The icon could not be put on your Desktop. To open Awazey, double-click: Start on Windows.bat" -ForegroundColor Green }
+exit 0

@@ -1,10 +1,12 @@
 """Awazey: speech, voices, dubbing and transcripts. Runs only on this computer."""
 import asyncio
+import hashlib
 import json
 import os
 import re
 import secrets
 import shutil
+import sys
 import tempfile
 import threading
 import time
@@ -28,6 +30,8 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 PORT = int(os.environ.get("PORT", "7860"))
+OWN_WINDOW = bool(os.environ.get("AWAZEY_WINDOW"))  # started by window.py, and gone when that window is
+last_seen = [time.monotonic(), False]  # the last request, and whether the page has said goodbye since
 jobs: dict[str, dict] = {}  # finished work waits here for the page to collect it
 
 
@@ -95,6 +99,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost
 @app.middleware("http")
 async def same_origin(request: Request, call_next):
     """Stop other websites open in the browser from driving this app."""
+    last_seen[:] = time.monotonic(), request.url.path == "/api/closed"
     origin = request.headers.get("origin")
     if request.method not in ("GET", "HEAD") and origin:
         if origin not in (f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"):
@@ -117,6 +122,18 @@ class Speak(BaseModel):
 @app.get("/")
 def index():
     return FileResponse(ROOT / "index.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/home")
+def home():
+    """Lets window.py tell this copy of Awazey from another one."""
+    return {"home": hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]}
+
+
+@app.post("/api/closed")
+def closed():
+    """The page is going away. If it was not only reloaded, nothing is heard from it any more: see watch_window."""
+    return {"ok": True}
 
 
 @app.get("/api/library")
@@ -813,11 +830,27 @@ def delete_clip(cid: str):
     return {"ok": True}
 
 
+def watch_window():
+    """Ends the server a minute after its last page was closed. Other pages ask for news far more often than that."""
+    while True:
+        time.sleep(5)
+        if last_seen[1] and time.monotonic() - last_seen[0] > 70:
+            os._exit(0)
+
+
+def watch_parent():
+    sys.stdin.buffer.read()  # until window.py goes away
+    os._exit(0)
+
+
 if __name__ == "__main__":
     import uvicorn
 
     engine.host.share_voices()
     threading.Thread(target=engine.watch_idle, daemon=True).start()
+    if OWN_WINDOW:
+        for watch in (watch_window, watch_parent):
+            threading.Thread(target=watch, daemon=True).start()
 
     print(f"Awazey is running at http://localhost:{PORT}")
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")

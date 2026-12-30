@@ -626,6 +626,12 @@ drawMode();
 $('barOff').append(svg('M5.500 5.500l9 9M14.500 5.500l-9 9'));
 $('barOff').onclick = () => { $('player').pause(); $('bar').hidden = true; };
 
+// ---- a window of its own ----
+if (location.search === '?window') { // opened by the Awazey icon: closing the window stops Awazey
+  addEventListener('beforeunload', e => { if (working) e.preventDefault(); });
+  addEventListener('pagehide', () => navigator.sendBeacon('/api/closed'));
+}
+
 // ---- players ----
 const ICON = {play: 'M4 2.5v11l9.5-5.5z', pause: 'M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z'};
 const glyph = playing => { const s = svg(playing ? ICON.pause : ICON.play, ''); s.setAttribute('viewBox', '0 0 16 16'); return s; };
