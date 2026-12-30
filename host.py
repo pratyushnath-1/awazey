@@ -7,7 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
-import threading
+import types
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
@@ -25,6 +25,10 @@ if sys.platform == "win32":  # NVIDIA's own files sit in folders where Windows d
     for folder in (Path(sys.prefix) / "Lib" / "site-packages" / "nvidia").glob("*/bin"):
         os.add_dll_directory(str(folder))
         os.environ["PATH"] = f"{folder}{os.pathsep}{os.environ.get('PATH', '')}"
+    # mlx_lm raises the number of files it may open with a module that Windows does not have, or need.
+    limits = types.ModuleType("resource")
+    limits.RLIMIT_NOFILE, limits.setrlimit = 7, lambda *a: None
+    sys.modules.setdefault("resource", limits)
 
 
 def tool(name: str) -> Path | None:

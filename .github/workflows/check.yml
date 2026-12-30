@@ -21,6 +21,7 @@ jobs:
       - name: Check the parts
         run: .venv\Scripts\python.exe tests\smoke.py
       - name: Start the app and turn speech into text
+        if: ${{ !cancelled() }}
         run: |
           $app = Start-Process .venv\Scripts\python.exe server.py -PassThru -NoNewWindow
           foreach ($i in 1..60) { Start-Sleep 1; try { $d = Invoke-RestMethod http://localhost:7860/api/library; break } catch {} }
