@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awazey</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2211.6%22%20fill=%22%232b323d%22/%3E%3Cdefs%3E%3ClinearGradient%20id=%22bc%22%20x1=%220%22%20y1=%220%22%20x2=%22.6%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20style=%22stop-color:%23fff%3Bstop-opacity:.36%22/%3E%3Cstop%20offset=%221%22%20style=%22stop-color:%23fff%3Bstop-opacity:.07%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22ec%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20style=%22stop-color:%23fff%3Bstop-opacity:0.95%22/%3E%3Cstop%20offset=%220.45%22%20style=%22stop-color:%23fff%3Bstop-opacity:.16%22/%3E%3Cstop%20offset=%221%22%20style=%22stop-color:%23fff%3Bstop-opacity:.5%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22sc%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20style=%22stop-color:%23fff%3Bstop-opacity:.34%22/%3E%3Cstop%20offset=%221%22%20style=%22stop-color:%23fff%3Bstop-opacity:0.06%22/%3E%3C/linearGradient%3E%3CradialGradient%20id=%22gc%22%20cx=%22.8%22%20cy=%221%22%20r=%22.75%22%3E%3Cstop%20offset=%220%22%20style=%22stop-color:%23b6f23d%3Bstop-opacity:0.55%22/%3E%3Cstop%20offset=%221%22%20style=%22stop-color:%23b6f23d%3Bstop-opacity:0%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20x=%220.4%22%20y=%220.4%22%20width=%2223.2%22%20height=%2223.2%22%20rx=%2211.6%22%20fill=%22url%28%23bc%29%22%20/%3E%3Crect%20x=%220.4%22%20y=%220.4%22%20width=%2223.2%22%20height=%2223.2%22%20rx=%2211.6%22%20fill=%22url%28%23gc%29%22%20/%3E%3Cellipse%20cx=%2212.0%22%20cy=%226.664000000000001%22%20rx=%228.352%22%20ry=%224.64%22%20fill=%22url%28%23sc%29%22/%3E%3Crect%20x=%220.75%22%20y=%220.75%22%20width=%2222.5%22%20height=%2222.5%22%20rx=%2211.25%22%20stroke=%22url%28%23ec%29%22%20stroke-width=%22.7%22%20/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M8%208.100c0-.950.950-1.450%201.750-1l5.400%203.900c.7.500.7%201.500%200%202l-5.400%203.900c-.800.450-1.750-.050-1.750-1z%22/%3E%3Cpath%20stroke=%22%23b6f23d%22%20stroke-linecap=%22round%22%20stroke-width=%221.900%22%20d=%22M17.600%208.400a5.800%205.800%200%200%201%200%207.200%22/%3E%3C/svg%3E">
+<script>
+// Dark on every computer, until someone switches to light here. Set before the page is drawn, so it never flashes.
+const setMode = () => { let kept; try { kept = localStorage.getItem('mode'); } catch {} document.documentElement.dataset.mode = kept === 'light' ? 'light' : 'dark'; };
+setMode();
+</script>
+<style>
+:root{color-scheme:light;
+--ink:#16181d;--soft:#4a4f5a;--accent:#2f8a16;--link:#23720f;--act:#b0ec36;--on:#12200a;--bad:#b3180c;
+--glass:rgba(255,255,255,.62);--nav:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--rim:rgba(20,30,60,.09);
+--fill:rgba(255,255,255,.62);--fill-line:rgba(20,30,60,.14);--hair:rgba(20,30,60,.11);--btn:rgba(255,255,255,.8);--thumb:#fff;--track:rgba(20,30,60,.1);
+--shadow:0 1px 2px rgba(20,30,70,.05),0 18px 48px rgba(20,30,70,.13);
+--base:#f1f3f7;--g1:#dcebd3;--g2:#e4e2ee;--g3:#dcebe6;--spring:cubic-bezier(.22,1,.36,1)}
+:root[data-mode=dark]{color-scheme:dark;
+--ink:#f4f5f8;--soft:#bcc2ce;--accent:#b6f23d;--link:#c0f268;--act:#b6f23d;--bad:#ffa198;
+--glass:rgba(32,36,48,.6);--nav:rgba(40,45,60,.55);--edge:rgba(255,255,255,.17);--rim:rgba(255,255,255,.08);
+--fill:rgba(255,255,255,.07);--fill-line:rgba(255,255,255,.14);--hair:rgba(255,255,255,.12);--btn:rgba(255,255,255,.13);--thumb:rgba(255,255,255,.22);--track:rgba(255,255,255,.16);
+--shadow:0 1px 2px rgba(0,0,0,.3),0 22px 56px rgba(0,0,0,.42);
+--base:#0d0f14;--g1:#1b2c25;--g2:#24232f;--g3:#18292a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--base);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(48vw 44vw at 8% 4%,var(--g1),transparent 70%),radial-gradient(42vw 40vw at 98% 28%,var(--g2),transparent 70%),radial-gradient(50vw 42vw at 42% 108%,var(--g3),transparent 70%)}
+.panel,.side,.bar,dialog{border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--edge),var(--shadow)}
+h2{font-size:1.25rem;font-weight:650;margin:0 0 .5rem;letter-spacing:-.018em;line-height:1.25}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.panel{background:var(--glass);border-radius:1.625rem;padding:clamp(1.125rem,3vw,1.875rem);-webkit-backdrop-filter:blur(40px) saturate(170%);backdrop-filter:blur(40px) saturate(170%)}
+@media(max-width:1020px){.cols{grid-template-columns:minmax(0,1fr)}}
+.field{margin-bottom:1.5rem}
+label.top,.label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.5rem}
+.hint,.meta,.msg{color:var(--soft);font-size:.875rem;letter-spacing:.003em}
+.hint{margin:.5rem 0 0}
+.eta{margin-left:.875rem}
+@media(max-width:820px){.eta{display:block;margin:.6rem 0 0 .25rem}}
+.eta:empty{display:none}
+.meta{font-variant-numeric:tabular-nums}
+input[type=text],textarea,select{width:100%;font:inherit;color:inherit;background:var(--fill);border:1px solid var(--fill-line);border-radius:.875rem;padding:.65rem .875rem;transition:border-color .15s,box-shadow .15s}
+::placeholder{color:var(--soft);opacity:1}
+select{appearance:none;-webkit-appearance:none;padding-right:2.25rem;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:5px 5px;background-position:right 19px center,right 14px center;background-repeat:no-repeat}
+option,optgroup{background:Canvas;color:CanvasText}
+input[type=text]:focus,textarea:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 24%,transparent)}
+textarea{resize:vertical;display:block}
+#text{min-height:12rem;max-height:60vh;field-sizing:content;padding:.25rem 0;font-size:1.1875rem;line-height:1.5;letter-spacing:-.008em;border:0;background:none;box-shadow:none}
+button{font:inherit;font-weight:500;cursor:pointer;border-radius:99px;border:1px solid var(--rim);background:var(--btn);color:var(--ink);padding:.5rem 1.1rem;box-shadow:0 1px 2px rgba(0,0,0,.07);transition:transform .3s var(--spring),opacity .2s,filter .15s}
+button:not(:disabled):active{transform:scale(.96);transition-duration:.08s}
+button:not(:disabled):hover{filter:brightness(1.06)}
+button.primary{background:var(--act);border-color:transparent;color:var(--on);font-weight:600;padding:.65rem 1.4rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 18px color-mix(in srgb,var(--act) 24%,transparent)}
+button:disabled{opacity:.45;cursor:default}
+button.link{border:0;background:none;box-shadow:none;padding:.4rem .25rem;color:var(--soft);font-size:.875rem}
+a{color:var(--link);font-size:.875rem;font-weight:500;text-decoration:none}
+a:hover,button.link:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center}
+.between{justify-content:space-between}
+.msg{margin:1rem 0 0}.msg:empty{margin:0}
+.msg.bad{color:var(--bad);font-weight:500}
+.working{scroll-margin-bottom:7.5rem;margin:1.25rem 0 0;padding:1rem 1.125rem;border-radius:1.125rem;background:var(--fill);border:1px solid var(--fill-line)}
+.wave{display:flex;align-items:center;justify-content:space-between;height:3.5rem;overflow:hidden}
+.wave i{width:4px;height:100%;border-radius:4px;background:hsl(var(--hue) 82% 56%);transform:scaleY(.08);animation:speak var(--time) ease-in-out var(--late) infinite alternate}
+@keyframes speak{0%{transform:scaleY(.08)}35%{transform:scaleY(calc(var(--tall)*.55))}60%{transform:scaleY(calc(var(--tall)*.3))}100%{transform:scaleY(var(--tall))}}
+.copying .wave{height:2.25rem}
+.copying .wave:first-child i{background:var(--soft);opacity:.45}
+.copying .wave + .wave{margin-top:.375rem}
+.stage{display:flex;justify-content:space-between;gap:1rem;margin-top:.75rem;font-size:.9375rem;font-weight:500}
+.track{height:5px;margin-top:.625rem;border-radius:9px;background:var(--track);overflow:hidden}
+.track b{display:block;height:100%;border-radius:9px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--spring)}
+.working,.player.fresh{animation:rise .4s var(--spring)}
+@keyframes rise{from{opacity:0;transform:translateY(6px) scale(.985)}}
+.player{display:flex;align-items:center;gap:.75rem;margin:.625rem 0 .375rem}
+.player:has(audio[hidden]){display:none}
+.player audio{display:none}
+.player button{flex:none;width:2.5rem;height:2.5rem;padding:0;display:grid;place-items:center}
+.player svg{width:1rem;height:1rem;fill:currentColor}
+.player input{flex:1;min-width:0;height:1.5rem;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;border-radius:99px}
+.player input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--at,0%) 100% no-repeat var(--track)}
+.player input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.player input::-moz-range-track{height:5px;border-radius:9px;background:var(--track)}
+.player input::-moz-range-progress{height:5px;border-radius:9px;background:var(--accent)}
+.player input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.player .meta{flex:none;min-width:2.4rem;text-align:right}
+.item{padding:1rem 0;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item p,.clip p{margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.check{display:flex;gap:.625rem;align-items:flex-start;margin:.25rem 0 1.125rem}
+.check input{width:1.125rem;height:1.125rem;flex:none;margin:.2rem 0 0;accent-color:var(--accent)}
+#mode{position:absolute;z-index:2;top:1.375rem;right:1.25rem;display:flex;align-items:center;width:3.75rem;height:2.125rem;padding:.1875rem;border-radius:99px;background:var(--track);border-color:var(--rim);box-shadow:none}
+#mode::before{content:"";position:absolute;inset:-.375rem}
+#mode span{display:grid;place-items:center;width:1.625rem;height:1.625rem;border-radius:50%;background:#fff;color:#16181d;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .3s var(--spring)}
+#mode svg{width:1rem;height:1rem}
+#mode[aria-checked=true]{background:var(--act)}#mode[aria-checked=true] span{transform:translateX(1.625rem)}
+.app{position:relative;display:grid;grid-template-columns:14.5rem minmax(0,1fr);gap:1.5rem;max-width:1360px;margin:0 auto;padding:1rem 1.25rem 8rem}@media(min-width:1180px){.app{gap:2.5rem}}
+@media(min-width:821px) and (max-height:880px){.side a{padding-block:.28rem!important}.side p:not(.brand){margin-top:.75rem!important}.side p.brand{margin-bottom:.875rem!important}}
+.side{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;padding:1.125rem .75rem;border-radius:1.5rem;background:var(--nav);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+.side a{display:flex;align-items:center;gap:.7rem;padding:.4rem .75rem;border-radius:.75rem;color:var(--soft);font-size:.9375rem;font-weight:500}
+.side a:hover{background:var(--track);text-decoration:none}
+.side a[aria-current]{background:var(--thumb);box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--ink)}
+.side a:active{transform:scale(.98)}
+.side svg,.ico{width:1.125rem;height:1.125rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.side p{margin:1.125rem .75rem .3rem;color:var(--soft);font-size:.8125rem;font-weight:600}
+.side p.brand{display:flex;align-items:flex-start;gap:0.7355rem;margin:0.178rem .75rem 1.25rem 0.4974rem;color:var(--ink)}
+.side .brand svg{width:auto;stroke:none;overflow:visible}.side .brand .mark{height:2.3295rem;fill:none;filter:drop-shadow(0 .125rem .1875rem rgba(0,0,0,.25))}
+.side .brand .name{height:2.0375rem;margin-top:0.2532rem;fill:currentColor}#logoWord .lime{fill:#b6f23d}
+.app>div:has(>.made){display:flex;flex-direction:column;min-height:calc(100vh - 2.5rem)}.app>div>main{width:100%}.app:has(~#bar[hidden]){padding-bottom:1.5rem}
+@media(max-width:820px){.app>div:has(>.made){min-height:calc(100vh - 11rem)}}
+.made{margin-top:auto;padding-top:3rem;display:flex;justify-content:center;align-items:center;gap:.4375rem;line-height:1.25;font-size:.8125rem;color:var(--soft)}
+.made svg{width:auto;stroke:none;overflow:visible}.made .mark{height:1.5rem;fill:none}.made .word{height:1rem;margin-top:.125rem;fill:var(--ink)}
+.side .brand .by{fill:var(--soft)}
+h1{margin:.75rem 0 1.5rem;font-size:clamp(1.75rem,3.4vw,2.375rem);font-weight:680;letter-spacing:-.026em;line-height:1.12}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.5rem}
+.head h1{margin:.75rem 0 0}@media(min-width:821px){.head{padding-right:4.75rem}}
+.lead{margin:-1rem 0 1.75rem;color:var(--soft);font-size:1.0625rem;max-width:40rem;text-wrap:pretty}
+#project .row>a,#imageView .row>a{padding:.4rem 1rem;border:1px solid var(--rim);border-radius:99px;background:var(--btn);color:var(--ink)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+#speech,#clone,#design,#script,#sound,#music,#dub,#transcript-tool,#clean,#image,#brand,#history,#studio:has(form:not(.open)){max-width:50rem;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1.25rem 1rem;margin:1.5rem 0}
+.more{margin:1.5rem 0;border-block:1px solid var(--hair)}
+.more summary{display:flex;align-items:center;gap:.625rem;padding:.875rem 0;font-weight:500;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:.5rem;height:.5rem;margin:-.25rem .25rem 0 auto;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--spring)}
+.more[open] summary::after{transform:translateY(.25rem) rotate(225deg)}
+.more>div{padding:.75rem 0 1.5rem}.more>div>:last-child{margin-bottom:0}
+.go{flex:none;padding:.35rem .95rem;border:1px solid var(--rim);border-radius:99px;background:var(--btn);color:var(--ink);font-size:.875rem;font-weight:500}
+a.go:hover{text-decoration:none;filter:brightness(1.06)}
+button.bin{display:grid;place-items:center;flex:none;width:2.25rem;height:2.25rem;padding:0;border:0;background:none;box-shadow:none;color:var(--soft)}
+button.bin:hover{color:var(--bad);background:var(--track)}.bin svg{width:1.125rem;height:1.125rem}
+.none{display:grid;justify-items:center;gap:.75rem;padding:1.5rem 1rem;text-align:center;color:var(--soft)}.none p{margin:0;max-width:24rem}.none .ico{width:2rem;height:2rem}
+.tools h2{margin:2.25rem 0 .875rem;font-size:1.0625rem}
+.tools>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(13.5rem,(100% - 1.5rem)/3),1fr));gap:.75rem}
+.tools a{display:flex;align-items:center;gap:.875rem;padding:.875rem;border-radius:1.25rem;border:1px solid var(--rim);background:var(--glass);color:var(--ink);font-size:.9375rem;font-weight:600;line-height:1.3;transition:transform .3s var(--spring),background .15s}
+.tools a:hover{text-decoration:none;background:var(--btn)}
+.tools a:active{transform:scale(.98);transition-duration:.08s}
+.tools .meta{display:block;margin-top:.125rem;font-size:.8125rem;font-weight:400}
+.tools .tile{width:2.75rem;height:2.75rem;flex:none;border-radius:.875rem}
+.tile{display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:1rem;background:var(--btn);border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--edge)}
+.tile svg{width:1.375rem;height:1.375rem}
+.hero{padding:1.75rem 0 .5rem;text-align:center}
+.quick{display:flex;gap:.5rem;align-items:center;max-width:40rem;margin:0 auto;padding:.4rem .4rem .4rem 1.25rem;border-radius:99px;background:var(--glass);border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--edge),var(--shadow)}
+.quick input[type=text]{border:0;background:none;box-shadow:none;padding:.5rem 0}
+.quick:focus-within{border-color:var(--accent)}
+.quick button{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;padding:0}
+.orb{position:relative;flex:none;width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--btn);border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--edge),0 2px 8px rgba(20,30,70,.1)}
+button.orb{padding:0}
+.orb svg{width:1rem;height:1rem;fill:currentColor}
+.orb svg.ico{width:1.25rem;height:1.25rem;fill:none}
+.pick .orb svg.ico{width:1rem;height:1rem}
+.voice,.clip{display:flex;align-items:center;gap:.875rem;padding:.9375rem 0;border-bottom:1px solid var(--hair)}
+.voice:last-child,.clip:last-child{border-bottom:0}
+.grow{flex:1;min-width:0}
+.voice strong{display:block;font-weight:600;line-height:1.3}
+.filters{display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:1.25rem}
+.filters input{flex:1 1 14rem;width:auto}
+.filters select{width:auto}
+.filters:has(select+select) input{flex-basis:100%}.filters:has(select+select) select{flex:1 1 8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
+.chips button{padding:.35rem .875rem;font-size:.875rem;box-shadow:none}
+.tabs{display:flex;gap:1.75rem;margin-bottom:1.5rem;border-bottom:1px solid var(--hair)}
+.tabs button{display:flex;align-items:center;gap:.5rem;padding:.4rem 0 .7rem;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--soft)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--base)}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:.25rem 2.25rem}
+.voices .voice{border:0;padding:.625rem 0}
+.voicePill{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:.35rem 1rem;font-weight:600}
+#voicePill svg:last-child{width:.875rem;height:.875rem;color:var(--soft)}
+.top-row{display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:1.25rem}.top-row select{width:auto;border-radius:99px;padding-left:1.125rem}
+.seg{display:inline-flex;padding:3px;border-radius:99px;background:var(--track)}
+.seg button{border:0;background:none;box-shadow:none;padding:.35rem 1rem;font-size:.9375rem}
+.seg button[aria-pressed=true]{background:var(--thumb);box-shadow:0 1px 4px rgba(0,0,0,.16);font-weight:600}
+.pick{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;border-radius:1rem;padding:.6rem .75rem}
+.pick .orb{width:2rem;height:2rem}
+.slide{display:grid;gap:.15rem}
+.slide .label{display:flex;justify-content:space-between;margin:0}
+.slide output{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.slide .ends{display:flex;justify-content:space-between;color:var(--soft);font-size:.8125rem}
+.slide input{width:100%;height:1.5rem;margin:0;accent-color:var(--accent);cursor:pointer}
+.drop .ico{width:1.75rem;height:1.75rem;margin-bottom:.375rem;color:var(--soft)}.drop.small .ico{display:none}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.drop{display:grid;place-items:center;align-content:center;gap:.25rem;width:100%;padding:2.5rem 1rem;border:1.5px dashed var(--fill-line);border-radius:1.25rem;background:var(--fill);box-shadow:none;text-align:center}
+.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.drop strong{font-weight:600;overflow-wrap:anywhere}
+.line{display:grid;grid-template-columns:4.25rem minmax(0,1fr) minmax(0,1fr);gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--hair);align-items:start}
+.line.one{grid-template-columns:4.25rem minmax(0,1fr)}
+.line:last-child{border-bottom:0}
+.line textarea{min-height:2.75rem;resize:none;field-sizing:content;padding:.5rem .75rem}
+.line button.link{padding:.5rem 0;font-variant-numeric:tabular-nums}
+.line .hint{grid-column:2/-1;margin:0}
+.compare{position:relative;margin:0 auto;overflow:hidden;border-radius:1rem;background:var(--track);touch-action:pan-y}
+.compare.full{overflow:auto;height:min(70vh,44rem)}
+.compare .both{position:relative;line-height:0}
+.compare img{display:block;width:100%;height:100%}
+.compare .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
+.compare .edge{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.compare + input[type=range]{width:100%;height:1.5rem;margin:.75rem 0 0;accent-color:var(--accent);cursor:pointer}
+.thumb{flex:none;width:2.75rem;height:2.75rem;border-radius:.75rem;object-fit:cover;border:1px solid var(--rim)}
+video{display:block;width:100%;max-height:62vh;border-radius:1rem;background:#000}
+.sticky{position:sticky;top:1rem}
+.shot{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;margin:0 auto;border-radius:1rem;background:var(--track)}
+.scrub{display:flex;align-items:center;gap:.75rem;margin-top:.5rem}
+.scrub input{flex:1;min-width:0;height:1.5rem;accent-color:var(--accent);cursor:pointer}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.25rem,1fr));gap:.625rem;margin-bottom:1.125rem}.seg.fill{display:flex}.seg.fill button{flex:1 1 0;padding-inline:.25rem}
+.styles button{padding:.3rem .3rem .5rem;border-radius:1rem;font-size:.875rem;overflow:hidden}
+.styles img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:.75rem;margin-bottom:.4rem}
+.ratio{display:grid;place-items:center;height:5rem;margin-bottom:.4rem}.ratio i{height:4rem;max-width:80%;border:2px solid currentColor;border-radius:.4rem;opacity:.7}.ratio i[style*="1.77"]{height:auto;width:5rem}
+.films{grid-template-columns:repeat(auto-fill,minmax(5.75rem,1fr));gap:1.5rem 1rem;max-height:min(42rem,76vh);overflow-y:auto;overscroll-behavior:contain;padding:.375rem;margin-inline:-.375rem;position:relative}
+#studioPick .films{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(min(10rem,40%),1fr));gap:2.25rem clamp(1rem,2.2vw,1.75rem)}.open #studioPick{margin-top:2.75rem!important}
+.films button,.films button:hover,.films button[aria-pressed=true]{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;border:0;border-radius:1.125rem .75rem;background:none;box-shadow:none;outline:0;overflow:visible}
+.films h3{grid-column:1/-1;margin:0 0 -.5rem;font-size:1.125rem;font-weight:600}.films button+h3{margin-top:1.5rem}
+.films video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:1.125rem;background:var(--track);pointer-events:none}.films [aria-pressed=true] video{outline:3px solid var(--accent);outline-offset:3px}.films button:focus-visible video{outline:3px solid var(--ink);outline-offset:3px}
+.films b{display:block;margin-top:.75rem;padding-inline:.125rem;line-height:1.3;text-align:left;font-weight:500}.films [aria-pressed=true] b{font-weight:600}
+.styles:not(.films) button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:0;font-weight:600}
+.pair{display:flex;flex-wrap:wrap;gap:1.25rem 1.5rem;margin-bottom:1.5rem}
+.pair>*{flex:0 1 auto}
+dialog .pair>*{flex:1 1 11rem}
+input[type=color]{width:3.25rem;height:2.25rem;padding:.2rem;border:1px solid var(--fill-line);border-radius:.75rem;background:var(--fill);cursor:pointer}
+.drop.small{padding:1rem}
+.logo{max-width:9rem;max-height:3.5rem;padding:.4rem;border-radius:.625rem;background:#7d828c}
+.swatch{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:.75rem;border:1px solid var(--rim)}
+.swatch img{max-width:80%;max-height:80%}
+.bar{position:fixed;z-index:9;left:50%;bottom:1rem;width:min(60rem,calc(100vw - 2rem));transform:translateX(-50%);padding:.5rem 1.125rem;border-radius:1.5rem;background:var(--nav);-webkit-backdrop-filter:blur(32px) saturate(180%);backdrop-filter:blur(32px) saturate(180%);display:grid;grid-template-columns:minmax(6rem,14rem) minmax(0,1fr) auto auto;gap:1rem;align-items:center;animation:rise .4s var(--spring)}
+.bar p{margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar p.meta{font-size:.8125rem}
+.bar .player{margin:0}
+dialog{width:min(38rem,calc(100vw - 2rem));max-height:min(44rem,86vh);padding:1.25rem 1.375rem;border-radius:1.5rem;color:var(--ink);background:var(--base);overflow:auto}
+dialog::backdrop{background:rgba(10,14,24,.42)}
+dialog[open]{animation:rise .35s var(--spring)}
+#busy{position:sticky;bottom:-.375rem;z-index:1;margin:1rem .125rem 0;padding:.75rem .875rem;border-radius:1rem;border:1px solid var(--rim);background:var(--base);box-shadow:var(--shadow);font-size:.875rem}
+#busy button{margin-top:.5rem;padding:.25rem .8rem;font-size:.875rem}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);gap:1rem;padding:.75rem .875rem 9rem}.side{position:static;max-height:none;padding:.625rem;overflow:visible}.side nav{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}.side a{white-space:nowrap}.side p{display:none}.side p.brand{display:flex;margin:.25rem .625rem .5rem}.tools>div{grid-template-columns:repeat(2,minmax(0,1fr))}.tools a{flex-direction:column;align-items:flex-start;gap:.625rem}.tools .meta{display:none}.clip{flex-wrap:wrap}.clip .grow{flex-basis:30%}.hero{padding-top:.75rem}#mode{top:1.25rem;right:1.625rem}.bar{grid-template-columns:minmax(0,1fr) auto auto;gap:0 .75rem}.bar .player{grid-column:1/-1;grid-row:2}.sticky{position:static}.line,.line.one{grid-template-columns:minmax(0,1fr)}.line .hint{grid-column:auto}.line button.link{justify-self:start;padding:0}}
+@media(prefers-reduced-motion:reduce){.bar,dialog[open]{animation:none}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.working,.player.fresh{animation:none}.wave i{animation:none;transform:scaleY(calc(var(--tall)*.6))}.track b,.tools a,#mode span,.more summary::after{transition:none}button{transition:none}button:not(:disabled):active{transform:none}}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#fbfcfe;--nav:#fbfcfe}.side,.bar,.panel{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){:root[data-mode=dark]{--glass:#1d212c;--nav:#262b38}}
+@media(prefers-contrast:more){:root,:root[data-mode]{--glass:Canvas;--nav:Canvas;--soft:var(--ink);--rim:currentColor;--fill-line:currentColor}}
+</style>
+</head>
+<body>
+<div class="app">
+<button type="button" id="mode" role="switch" aria-label="Dark mode" title="Dark mode"><span></span></button>
+<aside class="side">
+  <p class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><g id="logoMark"><circle cx="12" cy="12" r="11.6" fill="#2b323d"/><defs><linearGradient id="bc-logo" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" style="stop-color:#fff;stop-opacity:.36"/><stop offset="1" style="stop-color:#fff;stop-opacity:.07"/></linearGradient><linearGradient id="ec-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#fff;stop-opacity:0.95"/><stop offset="0.45" style="stop-color:#fff;stop-opacity:.16"/><stop offset="1" style="stop-color:#fff;stop-opacity:.5"/></linearGradient><linearGradient id="sc-logo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff;stop-opacity:.34"/><stop offset="1" style="stop-color:#fff;stop-opacity:0.06"/></linearGradient><radialGradient id="gc-logo" cx=".8" cy="1" r=".75"><stop offset="0" style="stop-color:#b6f23d;stop-opacity:0.55"/><stop offset="1" style="stop-color:#b6f23d;stop-opacity:0"/></radialGradient></defs><rect x="0.4" y="0.4" width="23.2" height="23.2" rx="11.6" fill="url(#bc-logo)" /><rect x="0.4" y="0.4" width="23.2" height="23.2" rx="11.6" fill="url(#gc-logo)" /><ellipse cx="12.0" cy="6.664000000000001" rx="8.352" ry="4.64" fill="url(#sc-logo)"/><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="11.25" stroke="url(#ec-logo)" stroke-width=".7" /><path fill="#fff" d="M8 8.100c0-.950.950-1.450 1.750-1l5.400 3.900c.7.500.7 1.500 0 2l-5.400 3.900c-.800.450-1.750-.050-1.750-1z"/><path stroke="#b6f23d" stroke-linecap="round" stroke-width="1.900" d="M17.600 8.400a5.800 5.800 0 0 1 0 7.200"/></g></svg><svg class="name" role="img" aria-label="Awazey, by Pratyush Nath" viewBox="26 -699 3861 1302"><g id="logoWord"><path class=lime transform="translate(0)" d="M497 -133 L219 -133 L173 -0 L26 -0 L277 -699 L440 -699 L691 -0 L543 -0 ZM459 -245 L358 -537 L257 -245 Z"/><path class=lime transform="translate(706)" d="M837 -554 L675 -0 L524 -0 L423 -387 L322 -0 L170 -0 L7 -554 L149 -554 L247 -132 L353 -554 L501 -554 L605 -133 L703 -554 Z"/><path class=lime transform="translate(1540)" d="M33 -279 Q33 -363 66 -428 Q100 -493 158 -528 Q215 -563 286 -563 Q348 -563 394 -538 Q441 -513 469 -475 L469 -554 L610 -554 L610 -0 L469 -0 L469 -81 Q442 -42 394 -16 Q347 9 285 9 Q215 9 158 -27 Q100 -63 66 -128 Q33 -194 33 -279 ZM469 -277 Q469 -328 449 -364 Q429 -401 395 -420 Q361 -440 322 -440 Q283 -440 250 -421 Q217 -402 196 -366 Q176 -329 176 -279 Q176 -229 196 -192 Q217 -154 250 -134 Q284 -114 322 -114 Q361 -114 395 -134 Q429 -153 449 -190 Q469 -226 469 -277 Z"/><path class=lime transform="translate(2208)" d="M197 -115 L444 -115 L444 -0 L38 -0 L38 -113 L280 -439 L39 -439 L39 -554 L441 -554 L441 -441 Z"/><path transform="translate(2681)" d="M584 -289 Q584 -259 580 -235 L175 -235 Q180 -175 217 -141 Q254 -107 308 -107 Q386 -107 419 -174 L570 -174 Q546 -94 478 -42 Q410 9 311 9 Q231 9 168 -26 Q104 -62 68 -127 Q33 -192 33 -277 Q33 -363 68 -428 Q103 -493 166 -528 Q229 -563 311 -563 Q390 -563 452 -529 Q515 -495 550 -432 Q584 -370 584 -289 ZM439 -329 Q438 -383 400 -416 Q362 -448 307 -448 Q255 -448 220 -416 Q184 -385 176 -329 Z"/><path transform="translate(3288)" d="M599 -554 L256 262 L107 262 L227 -14 L5 -554 L162 -554 L305 -167 L450 -554 Z"/></g><g class="by" transform="translate(5.0 530.2) scale(0.2798)"><path transform="translate(0)" d="M189 -469 Q218 -509 268 -534 Q319 -560 381 -560 Q454 -560 513 -525 Q572 -490 606 -426 Q640 -361 640 -278 Q640 -195 606 -130 Q572 -64 512 -28 Q453 9 381 9 Q317 9 268 -16 Q218 -41 189 -80 L189 -0 L75 -0 L75 -740 L189 -740 L189 -469 ZM524 -278 Q524 -335 500 -376 Q477 -418 438 -440 Q400 -461 356 -461 Q313 -461 274 -439 Q236 -417 212 -375 Q189 -333 189 -276 Q189 -219 212 -176 Q236 -134 274 -112 Q313 -90 356 -90 Q400 -90 438 -112 Q477 -135 500 -178 Q524 -221 524 -278 Z"/><path transform="translate(690)" d="M571 -551 L233 259 L115 259 L227 -9 L10 -551 L137 -551 L292 -131 L453 -551 Z"/><path transform="translate(1556)" d="M561 -488 Q561 -435 536 -388 Q511 -341 456 -312 Q401 -282 315 -282 L189 -282 L189 -0 L75 -0 L75 -695 L315 -695 Q395 -695 450 -668 Q506 -640 534 -593 Q561 -546 561 -488 ZM315 -375 Q380 -375 412 -404 Q444 -434 444 -488 Q444 -602 315 -602 L189 -602 L189 -375 L315 -375 Z"/><path transform="translate(2163)" d="M189 -471 Q214 -513 256 -536 Q297 -560 354 -560 L354 -442 L325 -442 Q258 -442 224 -408 Q189 -374 189 -290 L189 -0 L75 -0 L75 -551 L189 -551 L189 -471 Z"/><path transform="translate(2559)" d="M37 -278 Q37 -361 72 -425 Q106 -489 166 -524 Q225 -560 297 -560 Q362 -560 410 -534 Q459 -509 488 -471 L488 -551 L603 -551 L603 -0 L488 -0 L488 -82 Q459 -43 409 -17 Q359 9 295 9 Q224 9 165 -28 Q106 -64 72 -130 Q37 -195 37 -278 ZM488 -276 Q488 -333 464 -375 Q441 -417 403 -439 Q365 -461 321 -461 Q277 -461 239 -440 Q201 -418 178 -376 Q154 -335 154 -278 Q154 -221 178 -178 Q201 -135 240 -112 Q278 -90 321 -90 Q365 -90 403 -112 Q441 -134 464 -176 Q488 -219 488 -276 Z"/><path transform="translate(3249)" d="M208 -458 L208 -153 Q208 -122 222 -108 Q237 -95 272 -95 L342 -95 L342 -0 L252 -0 Q175 -0 134 -36 Q93 -72 93 -153 L93 -458 L28 -458 L28 -551 L93 -551 L93 -688 L208 -688 L208 -551 L342 -551 L342 -458 Z"/><path transform="translate(3633)" d="M571 -551 L233 259 L115 259 L227 -9 L10 -551 L137 -551 L292 -131 L453 -551 Z"/><path transform="translate(4227)" d="M574 -551 L574 -0 L460 -0 L460 -65 Q433 -31 390 -12 Q346 8 297 8 Q232 8 180 -19 Q129 -46 100 -99 Q70 -152 70 -227 L70 -551 L183 -551 L183 -244 Q183 -170 220 -130 Q257 -91 321 -91 Q385 -91 422 -130 Q460 -170 460 -244 L460 -551 Z"/><path transform="translate(4888)" d="M275 9 Q210 9 158 -14 Q107 -38 77 -78 Q47 -119 45 -169 L163 -169 Q166 -134 196 -110 Q227 -87 273 -87 Q321 -87 348 -106 Q374 -124 374 -153 Q374 -184 344 -199 Q315 -214 251 -232 Q189 -249 150 -265 Q111 -281 82 -314 Q54 -347 54 -401 Q54 -445 80 -482 Q106 -518 154 -539 Q203 -560 266 -560 Q360 -560 418 -512 Q475 -465 479 -383 L365 -383 Q362 -420 335 -442 Q308 -464 262 -464 Q217 -464 193 -447 Q169 -430 169 -402 Q169 -380 185 -365 Q201 -350 224 -342 Q247 -333 292 -320 Q352 -304 390 -288 Q429 -271 457 -239 Q485 -207 486 -154 Q486 -107 460 -70 Q434 -33 386 -12 Q339 9 275 9 Z"/><path transform="translate(5434)" d="M360 -560 Q423 -560 472 -533 Q522 -506 550 -453 Q579 -400 579 -325 L579 -0 L466 -0 L466 -308 Q466 -382 429 -422 Q392 -461 328 -461 Q264 -461 226 -422 Q189 -382 189 -308 L189 -0 L75 -0 L75 -740 L189 -740 L189 -487 Q218 -522 262 -541 Q307 -560 360 -560 Z"/><path transform="translate(6367)" d="M646 -0 L532 -0 L189 -519 L189 -0 L75 -0 L75 -696 L189 -696 L532 -178 L532 -696 L646 -696 Z"/><path transform="translate(7100)" d="M37 -278 Q37 -361 72 -425 Q106 -489 166 -524 Q225 -560 297 -560 Q362 -560 410 -534 Q459 -509 488 -471 L488 -551 L603 -551 L603 -0 L488 -0 L488 -82 Q459 -43 409 -17 Q359 9 295 9 Q224 9 165 -28 Q106 -64 72 -130 Q37 -195 37 -278 ZM488 -276 Q488 -333 464 -375 Q441 -417 403 -439 Q365 -461 321 -461 Q277 -461 239 -440 Q201 -418 178 -376 Q154 -335 154 -278 Q154 -221 178 -178 Q201 -135 240 -112 Q278 -90 321 -90 Q365 -90 403 -112 Q441 -134 464 -176 Q488 -219 488 -276 Z"/><path transform="translate(7790)" d="M208 -458 L208 -153 Q208 -122 222 -108 Q237 -95 272 -95 L342 -95 L342 -0 L252 -0 Q175 -0 134 -36 Q93 -72 93 -153 L93 -458 L28 -458 L28 -551 L93 -551 L93 -688 L208 -688 L208 -551 L342 -551 L342 -458 Z"/><path transform="translate(8174)" d="M360 -560 Q423 -560 472 -533 Q522 -506 550 -453 Q579 -400 579 -325 L579 -0 L466 -0 L466 -308 Q466 -382 429 -422 Q392 -461 328 -461 Q264 -461 226 -422 Q189 -382 189 -308 L189 -0 L75 -0 L75 -740 L189 -740 L189 -487 Q218 -522 262 -541 Q307 -560 360 -560 Z"/></g></svg></p>
+  <nav aria-label="Tools" id="nav"></nav>
+  <div id="busy" hidden><span id="busyText" role="status"></span><br><button type="button" id="stopAll">Stop</button></div>
+</aside>
+<div>
+
+<main id="home">
+  <div class="hero">
+    <h1>What do you want to make?</h1>
+    <form class="quick" id="quick"><input type="text" id="quickText" placeholder="Type something to say out loud" aria-label="Text to speak"><button class="primary" aria-label="Continue in Text to speech"></button></form>
+  </div>
+  <nav class="tools" id="tools" aria-label="Make something"></nav>
+  <div class="stack" style="margin-top:2.5rem">
+    <div class="panel"><h2>Recent</h2><div id="recent"></div></div>
+  </div>
+</main>
+
+<main id="voices" hidden>
+  <div class="head"><h1>Voices</h1><button type="button" class="primary" onclick="location.hash='clone'">Clone a voice</button></div>
+  <div class="panel">
+    <div class="tabs" id="shelf"><button type="button" data-shelf="all" aria-pressed="true">Explore</button><button type="button" data-shelf="best" aria-pressed="false">Best voices</button><button type="button" data-shelf="mine" aria-pressed="false">My voices</button></div>
+    <div id="library"></div>
+    <p class="msg" id="voicesMsg" role="status"></p>
+  </div>
+</main>
+
+<main id="clone" hidden>
+  <h1>Clone a voice</h1>
+  <p class="lead">Add a recording, then make that voice say anything.</p>
+  <form class="panel" id="cloneForm">
+    <div class="two"><button type="button" class="drop" id="pick"></button><button type="button" class="drop" id="record"></button></div>
+    <p class="hint">One person talking, with little music or echo. Any length works.</p>
+    <label class="check" style="margin:1.25rem 0 0"><input type="checkbox" id="cloneClean"><span>Remove background noise from the recording</span></label>
+    <div class="working copying" id="cloneWork" hidden></div>
+    <div id="cloneRest" hidden style="margin-top:1.75rem">
+      <div class="field"><span class="label">Listen to the part Awazey picked</span><audio id="sample" hidden></audio>
+        <div class="row between"><span class="meta" id="section"></span><button type="button" class="link" id="another" hidden>Try another part</button></div></div>
+      <div class="field">
+        <label class="top" for="transcript">Check the words</label>
+        <textarea id="transcript" rows="4"></textarea>
+        <p class="hint">These must be the words spoken in the recording, so only fix mistakes.</p>
+      </div>
+      <div class="field"><label class="top" for="name">Name the voice</label><input type="text" id="name" maxlength="60" placeholder="My narration voice"></div>
+      <label class="check"><input type="checkbox" id="consent"><span>This is my own voice, or I have the speaker's permission to clone it.</span></label>
+      <button class="primary" id="save">Save voice</button>
+    </div>
+    <p class="msg" id="cloneMsg" role="status"></p>
+  </form>
+</main>
+
+<main id="design" hidden>
+  <h1>Design a voice</h1>
+  <p class="lead">Describe a voice. Awazey makes three, and you keep the one you like.</p>
+  <div class="stack">
+    <form class="panel" id="designForm">
+      <div class="field"><label class="top" for="designAbout">Describe the voice</label>
+        <textarea id="designAbout" rows="3" maxlength="1000" placeholder="Age, accent, tone and mood"></textarea>
+        <div class="chips" id="designIdeas"></div></div>
+      <details class="more"><summary>Test sentence and language</summary><div>
+      <div class="field"><label class="top" for="designText">What it says in the test</label>
+        <textarea id="designText" rows="3" maxlength="600">Hello, and welcome. I'm glad you're here today. Let me tell you a short story, one small step at a time, and then you can decide what happens next.</textarea>
+        <p class="hint">Keep this in English or another listed language. The saved voice can speak Hindi.</p></div>
+      <div class="field" style="max-width:20rem"><label class="top" for="designLanguage">Language of the test</label><select id="designLanguage"></select></div>
+      </div></details>
+      <button class="primary">Make three voices</button>
+      <div class="working" id="designWork" hidden></div>
+      <p class="msg" id="designMsg" role="status"></p>
+    </form>
+    <form class="panel" id="designSave" hidden>
+      <h2>Pick one</h2>
+      <div id="designOptions" role="radiogroup" aria-label="Voices"></div>
+      <div class="field" style="margin-top:1rem"><label class="top" for="designName">Voice name</label><input type="text" id="designName" maxlength="60" placeholder="Calm advisor"></div>
+      <button class="primary">Save voice</button>
+      <p class="msg" id="designSaved" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<main id="speech" hidden>
+  <h1>Text to speech</h1>
+  <div class="stack">
+  <form class="panel" id="speakForm">
+    <div class="top-row"><button type="button" class="voicePill" id="voicePill"></button><select id="language" aria-label="Language"></select></div>
+    <textarea id="text" aria-label="Text to speak" placeholder="Type or paste what you want to hear"></textarea>
+    <span class="label" style="margin-top:1.25rem">Add a feeling</span>
+    <div class="chips" id="tags" role="group" aria-label="Add a feeling" style="margin-top:0"></div>
+    <details class="more"><summary>Voice settings <span class="meta" id="setNow"></span></summary><div>
+      <div class="field"><label class="top" for="style">Expression for the whole text</label><input type="text" id="style" maxlength="300" placeholder="Angry and out of breath"><p class="hint">In English or Hinglish. For one part only, type the feeling in square brackets, like [whispers].</p></div>
+      <div class="grid" style="margin-top:0"><div><label class="top" for="strength">Expression strength</label><select id="strength"><option value="subtle">Subtle</option><option value="natural" selected>Natural</option><option value="strong">Strong</option></select></div>
+      <div><label class="top" for="model">Model</label><select id="model"></select><p class="hint" id="modelHint"></p></div></div>
+      <div class="field slide" data-slide="pitch"></div>
+      <div class="field slide" data-slide="speed"></div>
+      <div class="field slide" data-slide="stability"></div>
+      <button type="button" class="link" id="resetVoice">Reset sliders</button>
+    </div></details>
+    <div class="row"><button class="primary" id="go">Generate speech</button><span class="meta" id="count" style="margin-left:auto"></span></div>
+    <div class="working" id="speakWork" hidden></div>
+    <p class="msg" id="speakMsg" role="status"></p>
+  </form>
+  <div class="panel"><h2>Your speech</h2><div data-clips="speech"></div></div>
+  </div>
+</main>
+
+<main id="sound" hidden></main>
+<main id="music" hidden></main>
+
+<main id="studio" hidden>
+  <h1 id="studioTitle"></h1>
+  <p class="lead" id="studioLead"></p>
+  <div class="stack">
+    <form class="panel" id="studioForm">
+      <button type="button" class="drop" id="studioDrop"></button>
+      <div id="studioPick" style="margin-top:1.5rem"></div>
+      <div class="grid" id="studioPair" style="max-width:32rem"><div id="studioFromBox"><label class="top" for="studioFrom">Spoken language</label><select id="studioFrom"></select></div><div id="studioIntoBox"><label class="top" for="studioInto">Subtitle language</label><select id="studioInto"></select></div></div>
+      <details class="more" id="studioMore"><summary>More options</summary><div></div></details>
+      <button class="primary">Continue</button>
+      <div class="working" id="studioWork" hidden></div>
+      <p class="msg" id="studioMsg" role="status"></p>
+    </form>
+    <div class="panel"><h2>Your videos</h2><div data-projects="video"></div></div>
+  </div>
+</main>
+
+<main id="brand" hidden>
+  <div class="head"><h1>Brand kit</h1><button type="button" class="primary" id="newBrand">New brand kit</button></div>
+  <p class="lead">Save your logo, colours and font once. Then choose the brand kit on any video.</p>
+  <div class="panel"><div id="brandList"></div></div>
+</main>
+
+<main id="dub" hidden>
+  <h1>Dubbing</h1>
+  <p class="lead">The same person, speaking another language.</p>
+  <div class="stack">
+    <form class="panel" id="dubForm">
+      <button type="button" class="drop" id="dubDrop"></button>
+      <div class="grid">
+        <div><label class="top" for="dubFrom">Spoken language</label><select id="dubFrom"></select></div>
+        <div><label class="top" for="dubTo">Dub into</label><select id="dubTo"></select></div>
+      </div>
+      <button class="primary">Translate</button>
+      <div class="working" id="dubWork" hidden></div>
+      <p class="msg" id="dubMsg" role="status"></p>
+    </form>
+    <div class="panel"><h2>Your dubs</h2><div data-projects="dub"></div></div>
+  </div>
+</main>
+
+<main id="transcript-tool" hidden>
+  <h1>Speech to text</h1>
+  <p class="lead">Turn a video or recording into text and subtitles.</p>
+  <div class="stack">
+    <form class="panel" id="textForm">
+      <button type="button" class="drop" id="textDrop"></button>
+      <div class="field" style="margin-top:1.5rem;max-width:20rem"><label class="top" for="textFrom">Spoken language</label><select id="textFrom"></select></div>
+      <button class="primary">Write it down</button>
+      <div class="working" id="textWork" hidden></div>
+      <p class="msg" id="textMsg" role="status"></p>
+    </form>
+    <div class="panel"><h2>Your transcripts</h2><div data-projects="transcript"></div></div>
+  </div>
+</main>
+
+<main id="clean" hidden>
+  <h1>Remove noise</h1>
+  <p class="lead">Keep only the person talking. The background is saved as a separate file.</p>
+  <div class="stack">
+    <form class="panel" id="cleanForm">
+      <button type="button" class="drop" id="cleanDrop"></button>
+      <label class="check" style="margin:1.5rem 0"><input type="checkbox" id="cleanBetter" checked> <span>Enhance voice: even volume, fuller and clearer</span></label>
+      <button class="primary">Remove noise</button>
+      <div class="working" id="cleanWork" hidden></div>
+      <p class="msg" id="cleanMsg" role="status"></p>
+    </form>
+    <div class="panel"><h2>Your cleaned files</h2><div data-projects="clean"></div></div>
+  </div>
+</main>
+
+<main id="script" hidden>
+  <h1>Script writer</h1>
+  <p class="lead">Start from one idea, or make your own script better.</p>
+  <div class="stack">
+    <form class="panel" id="scriptForm">
+        <div class="seg" id="scriptFrom" role="group" aria-label="Start from" style="margin-bottom:1.5rem"><button type="button" aria-pressed="true">From an idea</button><button type="button" aria-pressed="false">Improve my script</button></div>
+        <div id="ownBox" hidden>
+          <label class="top" for="own">Your script</label>
+          <textarea id="own" rows="11" spellcheck="false" placeholder="Paste your script here, in any language and any form."></textarea>
+          <p class="hint">Your facts, names and prices stay. Weak lines get rewritten, and hooks, a cliffhanger and a call to action are added.</p>
+          <label class="top" for="ownWish" style="margin-top:1.125rem">What do you want from it? <span class="meta">Optional</span></label>
+          <input type="text" id="ownWish" maxlength="1000" placeholder="For example: funnier, for first-time home owners">
+        </div>
+        <div id="ideaBox"><label class="top" for="idea">Your idea</label>
+        <textarea id="idea" rows="5" maxlength="6000" placeholder="For example: people worry that a builder will stop halfway. Show how our stage by stage payments keep them safe."></textarea>
+        <p class="hint">Add real facts, such as prices or offers. The writer leaves an [ADD: ...] gap for anything it does not know.</p></div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))">
+          <div><label class="top" for="scriptKind">Made for</label><select id="scriptKind"></select></div>
+          <div><label class="top" for="scriptLanguage">Language</label><select id="scriptLanguage"></select></div>
+          <div id="scriptLong"><label class="top" for="scriptSeconds">Length</label><select id="scriptSeconds"></select></div>
+        </div>
+        <p class="hint" id="scriptLanguageHint" style="margin:-.75rem 0 1.5rem" hidden></p>
+        <details class="more"><summary>Company SOP <span class="meta" id="sopCount"></span></summary><div>
+          <p class="hint" style="margin:0 0 .75rem">Every script follows your SOP, here and in Claude. PDF, Word or text.</p>
+          <div id="sopList"></div>
+          <div class="row" style="margin-top:.75rem"><button type="button" id="sopPick">Add a file</button><input type="file" id="sopFile" accept=".pdf,.doc,.docx,.rtf,.odt,.txt,.md,.html" hidden></div>
+          <p class="msg" id="sopMsg" role="status"></p>
+        </div></details>
+        <div class="row"><button class="primary">Write script</button></div>
+        <div class="working" id="scriptWork" hidden></div>
+        <p class="msg" id="scriptMsg" role="status"></p>
+    </form>
+    <div class="panel" id="scriptView" hidden>
+      <div class="row between" style="margin-bottom:.875rem"><h2 id="scriptTitle" style="margin:0;overflow-wrap:anywhere"></h2><span class="meta" id="scriptAbout"></span></div>
+      <textarea id="scriptText" rows="22" aria-label="Script" spellcheck="false"></textarea>
+      <div id="scriptNotes" hidden style="margin-top:1rem"><span class="label">What changed</span><p class="hint" style="white-space:pre-line;margin-top:.25rem"></p></div>
+      <p class="hint" id="scriptLost" hidden></p>
+      <p class="hint" id="scriptCheck" hidden></p>
+      <div class="row" style="margin-top:1rem;gap:.5rem"><button type="button" class="go" id="scriptSpeak">Speak it</button><button type="button" class="go" id="scriptCopy">Copy</button><button type="button" class="go" id="scriptDownload">Download</button><button type="button" class="go" id="scriptBack" hidden>Earlier version</button><span class="meta" id="scriptSaved" role="status"></span></div>
+      <form class="quick" id="changeForm" style="margin-top:1.125rem"><input type="text" id="change" maxlength="1000" placeholder="Tell it what to do, such as: write it in English" aria-label="What to change"><button class="primary" aria-label="Rewrite with this change"></button></form>
+      <div class="chips" id="changeIdeas" role="group" aria-label="Examples"></div>
+      <div class="working" id="changeWork" hidden></div>
+      <p class="msg" id="changeMsg" role="status"></p>
+    </div>
+    <div class="panel"><h2>Your scripts</h2><div id="scriptList"></div></div>
+  </div>
+</main>
+
+<main id="image" hidden>
+  <h1>Image upscaler</h1>
+  <p class="lead">Make a picture larger and sharper, up to 8K.</p>
+  <div class="stack">
+    <form class="panel" id="imageForm">
+      <button type="button" class="drop" id="imageDrop"></button>
+      <p class="hint" id="imageNow"></p>
+      <div class="grid">
+        <div><label class="top" for="imageSize">Size of the longest side</label><select id="imageSize"><option value="1920">Full HD, 1920 pixels</option><option value="2560">2K, 2560 pixels</option><option value="3840" selected>4K, 3840 pixels</option><option value="7680">8K, 7680 pixels</option><option value="own">My own size</option></select>
+          <input type="text" id="imageOwn" inputmode="numeric" maxlength="5" placeholder="Pixels, 256 to 7680" aria-label="Longest side in pixels" style="margin-top:.625rem" hidden></div>
+        <div><label class="top" for="imageMode">Style</label><select id="imageMode"><option value="detail">Redraw everything</option><option value="faithful">Stay faithful</option></select></div>
+      </div>
+      <p class="hint" id="imageHint" style="margin:-.75rem 0 1.5rem"></p>
+      <button class="primary">Upscale image</button>
+      <div class="working" id="imageWork" hidden></div>
+      <p class="msg" id="imageMsg" role="status"></p>
+    </form>
+    <div class="panel" id="imageView" hidden></div>
+    <div class="panel"><h2>Your images</h2><div id="imageList"></div></div>
+  </div>
+</main>
+
+<main id="project" hidden></main>
+
+<main id="history" hidden>
+  <h1>History</h1>
+  <div class="panel"><div class="filters"><input type="text" id="historyFind" placeholder="Search your clips" aria-label="Search your clips"><select id="historyKind" aria-label="Kind"><option value="">Everything</option><option value="speech">Speech</option><option value="sound">Sound effects</option><option value="music">Music</option></select></div><div id="historyList"></div></div>
+</main>
+<footer class="made"><svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#logoMark"/></svg><svg class="word" viewBox="26 -699 3861 961" role="img" aria-label="Awazey"><use href="#logoWord"/></svg><span>by Pratyush Nath</span></footer>
+</div>
+</div>
+
+<div class="bar" id="bar" hidden><div class="grow"><p id="nowName"></p><p class="meta" id="nowAbout"></p></div><audio id="player"></audio><a id="nowGet" class="go">Download</a><button type="button" class="bin" id="barOff" aria-label="Close the player" title="Close"></button></div>
+<dialog id="brandBox" aria-labelledby="brandTitle"><form id="brandForm">
+  <div class="row between" style="margin-bottom:.75rem"><h2 style="margin:0" id="brandTitle"></h2><button type="button" id="closeBrand">Close</button></div>
+  <div class="field"><label class="top" for="brandName">Name</label><input type="text" id="brandName" maxlength="60"></div>
+  <div class="field"><span class="label">Logo</span><div class="row" id="brandHasLogo"></div><button type="button" class="drop small" id="brandLogo"></button></div>
+  <div class="pair"><div><label class="top" for="brandCorner">Logo corner</label><select id="brandCorner"><option value="top right">Top right</option><option value="top left">Top left</option><option value="bottom right">Bottom right</option><option value="bottom left">Bottom left</option></select></div><div class="slide" id="brandScale"></div></div>
+  <div class="pair"><div><label class="top" for="brandColour">Highlight colour</label><input type="color" id="brandColour"></div><div><label class="top" for="brandInk">Text colour</label><input type="color" id="brandInk"></div></div>
+  <div class="field"><span class="label">Font</span><div class="row" id="brandHasFont"></div><button type="button" class="drop small" id="brandFont"></button><p class="hint">Hindi and other Indian letters keep this computer's own fonts.</p></div>
+  <button class="primary" id="saveBrand">Save brand kit</button><p class="msg" id="brandMsg" role="status"></p>
+</form></dialog>
+<dialog id="chooser" aria-label="Choose a voice"><div class="row between" style="margin-bottom:.75rem"><h2 style="margin:0">Choose a voice</h2><button type="button" id="closeChooser">Close</button></div><div id="chooserList"></div></dialog>
+
+<script>
+// Opened as a plain file, nothing works: go to the running app instead.
+if (location.protocol === 'file:') location.replace('http://localhost:7860/' + location.hash);
+const $ = id => document.getElementById(id);
+let lib = {best: [], presets: [], hindi_presets: [], voices: [], clips: [], projects: [], images: [], scripts: [], brands: [], video_styles: {}, sop: [], script_kinds: {}, script_languages: [], script_sure: [], languages: [], targets: [], tags: [], max_text: 5000};
+let sample = null, part = 0, recorder = null, working = false, project = null, chosen = 'ryan', onChoose = null;
+
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const svg = (d, cls = 'ico') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 20 20'); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; };
+const say = (id, text, bad) => { $(id).textContent = text; $(id).classList.toggle('bad', !!bad); if (bad) $(id).scrollIntoView({block: 'nearest'}); };
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const plural = s => `${s} ${s === 1 ? 'second' : 'seconds'}`;
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const span = s => s < 60 ? plural(Math.round(s)) : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`;
+const post = (path, body) => api(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+const remember = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch { return null; } };
+
+async function api(path, options) {
+  let r;
+  try { r = await fetch(path, options); }
+  catch { throw new Error('Awazey is not running. Start it again, then reload this page.'); }
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'Something in that form is not right. Check it and try again.');
+  return body;
+}
+
+// ---- pages ----
+const PAGES = [
+  ['home', 'Home', 'M3 9.5 10 4l7 5.5M5 8.5V16h10V8.5'],
+  ['voices', 'Voices', 'M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 16.5c.6-2.9 3-4.5 6-4.5s5.400 1.600 6 4.500'],
+  ['history', 'History', 'M10 6v4l2.500 1.500M4 10a6 6 0 1 0 2-4.500L4 7M4 4v3h3'],
+  ['', 'Voice and sound'],
+  ['speech', 'Text to speech', 'M4 5.500V4h12v1.500M10 4v12M7.500 16h5', 'Any words, in any voice'],
+  ['clone', 'Clone a voice', 'M7 4v12M3.500 8v4M10.500 6.500v7M14 3.500v13M17 8.500v3', 'Copy a voice from a recording'],
+  ['design', 'Design a voice', 'M4 16l1-3.500L13.500 4 16 6.500 7.500 15zM12 5.500 14.500 8M4.500 5v3M3 6.500h3', 'Describe a new voice'],
+  ['script', 'Script writer', 'M5 3.500h7l3 3v10H5zM12 3.500v3h3M7.500 10h5M7.500 13h5', 'Ads, reels and videos'],
+  ['sound', 'Sound effects', 'M4 8v4h2.500L10 15V5L6.500 8zM13 7.500c1.300 1.300 1.300 3.700 0 5M15.500 5.500c2.500 2.500 2.500 6.500 0 9', 'Rain, doors, crowds'],
+  ['music', 'Music', 'M7.500 14.500V5l8-1.500V13M7.500 14.500a2 2 0 1 1-4 0 2 2 0 0 1 4 0M15.500 13a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'Background tracks'],
+  ['', 'Video'],
+  ['studio', 'Video studio', 'M3 5.500h14v9H3zM6 5.500v9M14 5.500v9M3 10h3M14 10h3', 'Subtitles in 37 styles, and more'],
+  ['resize', 'Resize video', 'M3 6h8.500v8H3zM14 3.500h3.500v13H14z', 'Reels, square or YouTube'],
+  ['pauses', 'Remove pauses', 'M7.500 5v10M12.500 5v10M3 10h1.500M15.500 10H17', 'Cut long silences out'],
+  ['dub', 'Dubbing', 'M3 5h9v7H7l-3 2.500V12H3zM12 8h5v6h-1v2l-2.500-2H9.500v-2', 'Same voice, new language'],
+  ['brand', 'Brand kit', 'M10 3l6 2v5c0 3.500-2.500 5.700-6 7-3.500-1.300-6-3.500-6-7V5z', 'Logo, colours and font'],
+  ['', 'Fix a file'],
+  ['transcript-tool', 'Speech to text', 'M4 5h12M4 8.500h12M4 12h8M4 15.500h5', 'Words from a recording'],
+  ['clean', 'Remove noise', 'M3 10h1.500M7 7v6M10 4.500v11M13 8v4M15.500 10H17', 'Clear speech only'],
+  ['image', 'Image upscaler', 'M4 8V4h4M16 12v4h-4M4 4l5 5M16 16l-5-5M12 4h4v4M8 16H4v-4', 'Sharper, up to 8K'],
+];
+$('nav').append(...PAGES.map(([id, name, d]) => id ? el('a', {href: '#' + id, id: 'nav-' + id}, svg(d), name) : el('p', {textContent: name})));
+for (const [id, name, d, hint] of PAGES) {
+  if (!id) $('tools').append(el('h2', {textContent: name}), el('div'));
+  else if (hint) $('tools').lastElementChild.append(el('a', {href: '#' + id}, el('span', {className: 'tile'}, svg(d)), el('span', {}, name, el('span', {className: 'meta', textContent: hint}))));
+}
+$('quick').lastElementChild.append(svg('M10 16V4M5 9l5-5 5 5'));
+$('quick').onsubmit = e => {
+  e.preventDefault();
+  if ($('quickText').value.trim()) { $('text').value = $('quickText').value; $('text').oninput(); $('quickText').value = ''; }
+  location.hash = 'speech';
+};
+
+async function route() {
+  let [name, id] = location.hash.slice(1).split('/');
+  if (name === 'subtitles') return location.replace('#studio'); // the old page, now part of Video studio
+  if (!PAGES.some(p => p[0] && p[0] === name) && name !== 'project') name = 'home';
+  if (name === 'project') {
+    try { await openProject(id); } catch { return location.replace('#home'); }
+  }
+  if (TOOLS[name]) drawTool(name);
+  document.querySelectorAll('main').forEach(m => m.hidden = m.id !== (TOOLS[name] ? 'studio' : name));
+  const at = name === 'project' ? HOME[project.kind] : name;
+  for (const [p] of PAGES) if (p) p === at ? $('nav-' + p).setAttribute('aria-current', 'page') : $('nav-' + p).removeAttribute('aria-current');
+  document.querySelectorAll('main video').forEach(v => v.pause());
+  $('nav').scrollTo({left: $('nav-' + at).offsetLeft - 40}); // on phones the menu slides sideways
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+function drawMode() {
+  setMode();
+  const dark = document.documentElement.dataset.mode === 'dark';
+  $('mode').setAttribute('aria-checked', dark);
+  $('mode').firstElementChild.replaceChildren(svg(dark ? 'M16 11.500A6.500 6.500 0 0 1 8.500 4a6.500 6.500 0 1 0 7.500 7.500' : 'M10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6M10 2.500v1.500M10 16v1.500M2.500 10H4M16 10h1.500M4.700 4.700l1 1M14.300 14.300l1 1M15.300 4.700l-1 1M5.700 14.300l-1 1'));
+}
+$('mode').onclick = () => { remember('mode', document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark'); drawMode(); };
+addEventListener('storage', e => { if (e.key === 'mode') drawMode(); }); // other open tabs follow
+drawMode();
+$('barOff').append(svg('M5.500 5.500l9 9M14.500 5.500l-9 9'));
+$('barOff').onclick = () => { $('player').pause(); $('bar').hidden = true; };
+
+// ---- players ----
+const ICON = {play: 'M4 2.5v11l9.5-5.5z', pause: 'M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z'};
+const glyph = playing => { const s = svg(playing ? ICON.pause : ICON.play, ''); s.setAttribute('viewBox', '0 0 16 16'); return s; };
+function makePlayer(audio, seconds = 0) {
+  const button = el('button', {type: 'button'}, glyph(false));
+  const seek = el('input', {type: 'range', min: 0, max: 1000, value: 0, ariaLabel: 'Position'});
+  const time = el('span', {className: 'meta'});
+  const length = () => Number.isFinite(audio.duration) ? audio.duration : seconds;
+  const draw = () => {
+    const at = length() ? audio.currentTime / length() : 0;
+    seek.value = at * 1000; seek.style.setProperty('--at', at * 100 + '%');
+    time.textContent = clock(audio.paused && !audio.currentTime ? length() : audio.currentTime);
+    button.ariaLabel = audio.paused ? 'Play' : 'Pause';
+    button.firstChild.firstChild.setAttribute('d', audio.paused ? ICON.play : ICON.pause);
+  };
+  button.onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
+  seek.oninput = () => { if (length()) audio.currentTime = seek.value / 1000 * length(); draw(); };
+  for (const e of ['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended', 'emptied']) audio.addEventListener(e, draw);
+  draw();
+  return el('div', {className: 'player'}, button, seek, time, audio);
+}
+document.addEventListener('play', e => { if (!e.target.closest('.films')) document.querySelectorAll('audio,video').forEach(a => a !== e.target && !a.closest('.films') && a.pause()); }, true); // the small silent style films do not count
+for (const id of ['player', 'sample']) {
+  const audio = $(id), mark = document.createComment('');
+  audio.replaceWith(mark);
+  mark.replaceWith(makePlayer(audio));
+}
+let now = '';
+function play(src, name, about, download) {
+  const p = $('player');
+  if (now === src) return p.paused ? p.play().catch(() => {}) : p.pause();
+  now = src; p.src = src; $('bar').hidden = false;
+  $('nowName').textContent = name; $('nowAbout').textContent = about;
+  $('nowGet').hidden = !download; if (download) $('nowGet').href = download;
+  p.play().catch(() => {});
+}
+function orb(src, name, about, download) {
+  const b = el('button', {type: 'button', className: 'orb', ariaLabel: 'Play ' + name}, glyph(false));
+  b.dataset.src = src;
+  b.onclick = e => { e.stopPropagation(); play(src, name, about, download); };
+  return b;
+}
+const light = () => document.querySelectorAll('.orb[data-src]').forEach(b =>
+  b.querySelector('path').setAttribute('d', b.dataset.src === now && !$('player').paused ? ICON.pause : ICON.play));
+for (const e of ['play', 'pause', 'ended']) $('player').addEventListener(e, light);
+
+// ---- small parts ----
+const bin = label => el('button', {type: 'button', className: 'bin', title: 'Delete', ariaLabel: label}, svg('M4.500 6h11M8 6V4.500h4V6M6 6l.700 9.500h6.600L14 6M8.700 8.500v4.500M11.300 8.500v4.500'));
+/** Shows the first few of the things in box. The rest open with one press. */
+function fewer(box, n, more) {
+  const rest = [...box.children].slice(n); if (!rest.length) return;
+  const b = el('button', {type: 'button', className: 'link', textContent: more, ariaExpanded: 'false'});
+  b.onclick = () => { const open = rest[0].hidden; for (const x of rest) x.hidden = !open; b.textContent = open ? 'Show fewer' : more; b.ariaExpanded = String(open); };
+  for (const x of rest) x.hidden = true;
+  box.append(b);
+}
+
+// ---- voices ----
+const allVoices = () => [
+  ...lib.voices.map(v => ({...v, kind: 'mine', about: v.designed ? 'A voice you designed' : 'Your cloned voice', language: 'Many languages', src: `/api/voices/${v.id}/sample.wav`})),
+  ...lib.best.map(v => ({...v, kind: 'best', language: 'Many languages', src: `/api/previews/${v.id}.wav`})),
+  ...lib.hindi_presets.map(v => ({...v, kind: 'hindi', src: `/api/previews/${v.id}.wav`})),
+  ...lib.presets.map(v => ({...v, kind: 'ready', src: `/api/previews/${v.id}.wav`}))];
+const voiceOf = id => allVoices().find(v => v.id === id);
+
+function voiceList(box, use, shelf = () => 'all') {
+  const find = el('input', {type: 'text', placeholder: 'Search voices', ariaLabel: 'Search voices'});
+  const tongue = el('select', {ariaLabel: 'Language'}, ...['Any language', 'Hindi', 'Bengali', 'Tamil', 'Telugu', 'Kannada', 'English', 'Chinese', 'Japanese', 'Korean'].map(t => new Option(t)));
+  const type = el('select', {ariaLabel: 'Voice type'}, ...['Any voice', 'Female', 'Male'].map(t => new Option(t)));
+  const list = el('div', {className: 'voices'});
+  const kinds = el('select', {ariaLabel: 'Style'}, ...[['', 'Any style'], ['conversational', 'Conversational'], ['narrator', 'Narration'], ['energetic|bright|lively|playful', 'Energetic'], ['calm|gentle|warm|mellow', 'Calm and warm'], ['professional|steady', 'Professional']].map(([k, t]) => new Option(t, k)));
+  const draw = () => {
+    kinds.hidden = shelf() !== 'all'; find.parentNode?.toggleAttribute('hidden', shelf() === 'mine' && lib.voices.length < 9); // nothing to search through yet
+    const words = find.parentNode?.hidden ? '' : find.value.toLowerCase().trim();
+    const rows = allVoices().filter(v => (shelf() === 'all' || v.kind === shelf())
+      && (!kinds.value || shelf() !== 'all' || new RegExp(kinds.value, 'i').test(v.about))
+      && (!words || `${v.name} ${v.about} ${v.language}`.toLowerCase().includes(words))
+      && (tongue.selectedIndex === 0 || v.kind === 'mine' || v.kind === 'best' || v.language.includes(tongue.value))
+      && (type.selectedIndex === 0 || v.kind === 'mine' || new RegExp(`\\b${type.value}\\b`, 'i').test(v.about)));
+    list.replaceChildren(...(rows.length ? rows.map(v => {
+      const b = el('button', {type: 'button', textContent: 'Use'});
+      b.onclick = () => use(v.id);
+      const row = el('div', {className: 'voice'}, orb(v.src, v.name, v.about),
+        el('div', {className: 'grow'}, el('strong', {textContent: v.name}), el('span', {className: 'meta', textContent: v.about, title: v.language})));
+      if (v.kind === 'mine' && box === $('library')) {
+        const del = bin('Delete ' + v.name);
+        del.onclick = async () => {
+          if (!confirm(`Delete "${v.name}" and its sample? This cannot be undone.`)) return;
+          try { await api('/api/voices/' + v.id, {method: 'DELETE'}); await refresh(); } catch (e) { say('voicesMsg', e.message, true); }
+        };
+        row.append(del);
+      }
+      row.append(b);
+      return row;
+    }) : [el('p', {className: 'hint', textContent: shelf() === 'mine' && !lib.voices.length ? 'No cloned voices yet. Choose "Clone a voice" to make your first one.' : 'No voice matches that.'})]));
+    light();
+  };
+  find.oninput = tongue.onchange = type.onchange = kinds.onchange = draw;
+  box.replaceChildren(el('div', {className: 'filters'}, find, tongue, type, kinds), list);
+  return draw;
+}
+let shelf = 'all';
+const drawLibrary = voiceList($('library'), id => { setVoice(id); location.hash = 'speech'; }, () => shelf);
+const drawChooser = voiceList($('chooserList'), id => { $('chooser').close(); onChoose(id); });
+$('shelf').onclick = e => { const s = e.target.dataset.shelf; if (!s) return; shelf = s; for (const b of $('shelf').children) b.setAttribute('aria-pressed', b.dataset.shelf === s); drawLibrary(); };
+$('closeChooser').onclick = () => $('chooser').close();
+$('chooser').onclick = e => { if (e.target === $('chooser')) $('chooser').close(); };
+const choose = done => { onChoose = done; drawChooser(); $('chooser').showModal(); };
+function fillPick(button, name, about) {
+  const o = el('span', {className: 'orb'}, svg(PAGES[1][2]));
+  button.replaceChildren(o, el('span', {className: 'grow'}, el('strong', {textContent: name}), el('br'), el('span', {className: 'meta', textContent: about})), svg('M7 4.500 12.500 10 7 15.500'));
+}
+
+const MODELS = {auto: ['Automatic', 'Picks Maya 2 for Indian languages and Qwen3 for everything else.'],
+  qwen: ['Qwen3 TTS', 'Ten languages, English included. Follows expressions closely.'],
+  maya: ['Maya 2', 'Hindi, Bengali, Tamil, Telugu, Kannada, Assamese and English. The first try at a new expression takes longer.']};
+function setVoice(id) {
+  const v = voiceOf(id) || voiceOf('ryan'); if (!v) return;
+  chosen = v.id; remember('voice', chosen);
+  $('voicePill').replaceChildren(svg(PAGES[1][2]), v.name, svg('M5 7.500l5 5 5-5')); $('voicePill').title = v.about; $('voicePill').ariaLabel = `Voice: ${v.name}. Change`;
+  const models = v.kind === 'mine' || v.kind === 'best' ? ['auto', 'qwen', 'maya'] : v.kind === 'hindi' ? ['maya'] : ['qwen'];
+  const keep = $('model').value;
+  $('model').replaceChildren(...models.map(m => new Option(MODELS[m][0], m)));
+  $('model').value = models.includes(keep) ? keep : models[0];
+  modelChanged();
+}
+function modelChanged() {
+  const v = voiceOf(chosen), m = $('model').value, keep = $('language').value;
+  $('modelHint').textContent = MODELS[m][1];
+  const allowed = lib.languages.filter(l => {
+    const indian = INDIC.includes(cap(l));
+    return m === 'maya' ? indian || l === 'auto' || l === 'english' : m === 'qwen' ? !indian : true;
+  });
+  $('language').replaceChildren(...allowed.map(l => new Option(l === 'auto' ? 'Any language' : cap(l), l)));
+  $('language').value = allowed.includes(keep) ? keep : 'auto';
+  guessSpeech();
+}
+$('voicePill').onclick = () => choose(setVoice);
+$('model').onchange = modelChanged;
+
+function slider(box, {label, min, max, step, value, low, high, show}) {
+  const input = el('input', {type: 'range', min, max, step, ariaLabel: label}), out = el('output');
+  input.value = value; // after min and max, or it is clamped
+  const draw = () => out.textContent = show(+input.value);
+  input.oninput = draw; draw();
+  box.replaceChildren(el('span', {className: 'label'}, label, out), input, el('span', {className: 'ends', ariaHidden: 'true'}, el('span', {textContent: low}), el('span', {textContent: high})));
+  return {get value() { return +input.value; }, reset() { input.value = value; draw(); }};
+}
+const percent = v => Math.round(v * 100) + '%';
+const STABILITY = {label: 'Stability', min: 0, max: 1, step: .05, value: .5, low: 'More varied', high: 'More even', show: percent};
+const speed = slider(document.querySelector('[data-slide=speed]'), {label: 'Speed', min: .7, max: 1.3, step: .05, value: 1, low: 'Slower', high: 'Faster', show: v => v.toFixed(2) + '×'});
+const pitch = slider(document.querySelector('[data-slide=pitch]'), {label: 'Pitch', min: -6, max: 6, step: 1, value: 0, low: 'Deeper', high: 'Higher', show: v => v ? (v > 0 ? '+' : '−') + Math.abs(v) : 'Normal'});
+const stability = slider(document.querySelector('[data-slide=stability]'), STABILITY);
+$('resetVoice').onclick = () => { pitch.reset(); speed.reset(); stability.reset(); };
+
+const counted = () => $('count').textContent = `${$('text').value.length.toLocaleString()} / ${lib.max_text.toLocaleString()}`;
+$('text').oninput = () => { counted(); guessSpeech(); remember('text', $('text').value); };
+
+// ---- clips ----
+function clipRow(c, msg) {
+  const src = `/api/clips/${c.id}.wav`, kind = c.kind || 'speech';
+  const del = bin('Delete ' + c.text);
+  del.onclick = async () => {
+    if (!confirm('Delete this clip? This cannot be undone.')) return;
+    try { await api('/api/clips/' + c.id, {method: 'DELETE'}); await refresh(); } catch (e) { alert(e.message); }
+  };
+  const about = `${c.voice}, ${plural(c.seconds)}`;
+  return el('div', {className: 'clip'}, orb(src, c.text, about, src + '?download=true'),
+    el('div', {className: 'grow'}, el('p', {textContent: c.text}), el('span', {className: 'meta', textContent: about})),
+    el('a', {className: 'go', href: src + '?download=true', textContent: 'Download'}), del);
+}
+const NAMES = {video: 'Video', dub: 'Dub', transcript: 'Transcript', clean: 'Noise removed'};
+const HOME = {video: 'studio', dub: 'dub', transcript: 'transcript-tool', clean: 'clean'}; // the page each kind belongs to
+function projectRow(p) {
+  const del = bin('Delete ' + p.name);
+  del.onclick = async () => {
+    if (!confirm(`Delete "${p.name}" and its files? This cannot be undone.`)) return;
+    try { await api('/api/projects/' + p.id, {method: 'DELETE'}); await refresh(); } catch (e) { alert(e.message); }
+  };
+  const state = p.kind === 'video' ? (p.output ? `finished in ${pixels(p.result.size)}` : 'not made yet') : p.kind === 'dub' ? (p.output ? `dubbed into ${cap(p.target)}` : `translated into ${cap(p.target)}, not spoken yet`) : p.kind === 'transcript' ? (p.language === 'hi' ? 'Hindi' : '') : '';
+  const mark = el('span', {className: 'orb'}, svg(PAGES.find(x => x[0] === HOME[p.kind])[2]));
+  return el('div', {className: 'clip'}, mark, el('div', {className: 'grow'}, el('p', {textContent: p.name}),
+    el('span', {className: 'meta', textContent: [NAMES[p.kind], span(p.seconds), state].filter(Boolean).join(', ')})),
+    el('a', {className: 'go', href: '#project/' + p.id, textContent: 'Open'}), del);
+}
+const EMPTY = {speech: 'Speech you generate is saved here.', sound: 'Sounds you make are saved here.', music: 'Tracks you make are saved here.',
+  video: 'Your videos are saved here.', dub: 'Your dubs are saved here.', transcript: 'Your transcripts are saved here.', clean: 'Cleaned files are saved here.'};
+const orEmpty = (rows, text) => rows.length ? rows : [el('p', {className: 'hint', textContent: text})];
+const pixels = ([w, h]) => `${w.toLocaleString()} × ${h.toLocaleString()}`;
+function imageRow(i) {
+  const del = bin('Delete ' + i.name);
+  del.onclick = async () => {
+    if (!confirm(`Delete the upscaled "${i.name}"? This cannot be undone. Your own file stays where it is.`)) return;
+    try { await api('/api/images/' + i.id, {method: 'DELETE'}); if ($('imageView').dataset.id === i.id) $('imageView').hidden = true; await refresh(); } catch (e) { alert(e.message); }
+  };
+  const open = el('button', {type: 'button', className: 'go', textContent: 'Open'});
+  open.onclick = () => { location.hash = 'image'; showImage(i); };
+  return el('div', {className: 'clip'}, el('img', {className: 'thumb', src: `/api/images/${i.id}/thumb.jpg`, alt: '', loading: 'lazy'}),
+    el('div', {className: 'grow'}, el('p', {textContent: i.name}), el('span', {className: 'meta', textContent: `${pixels(i.from)} to ${pixels(i.to)}`})), open, del);
+}
+function drawLists() {
+  const kindOf = c => c.kind || 'speech';
+  document.querySelectorAll('[data-clips]').forEach(b => { const k = b.dataset.clips; b.replaceChildren(...orEmpty(lib.clips.filter(c => kindOf(c) === k).slice(0, 30).map(clipRow), EMPTY[k])); fewer(b, 5, 'Show more'); });
+  document.querySelectorAll('[data-projects]').forEach(b => { const k = b.dataset.projects; b.replaceChildren(...orEmpty(lib.projects.filter(p => p.kind === k).map(projectRow), EMPTY[k])); fewer(b, 5, 'Show more'); });
+  const recent = [...lib.clips.map(c => [c.created, clipRow, c]), ...lib.projects.map(p => [p.created, projectRow, p]), ...lib.images.map(i => [i.created, imageRow, i]), ...lib.scripts.map(s => [s.created, scriptRow, s])].sort((a, b) => b[0] - a[0]).slice(0, 5);
+  $('recent').replaceChildren(...orEmpty(recent.map(([, row, x]) => row(x)), 'What you make will show up here.'));
+  $('imageList').replaceChildren(...orEmpty(lib.images.map(imageRow), 'Images you upscale are saved here.')); fewer($('imageList'), 5, 'Show more');
+  drawScripts(); drawBrands();
+  const words = $('historyFind').value.toLowerCase().trim(), kind = $('historyKind').value;
+  $('historyList').replaceChildren(...orEmpty(lib.clips.filter(c => (!kind || kindOf(c) === kind) && (!words || `${c.text} ${c.voice}`.toLowerCase().includes(words))).map(clipRow), lib.clips.length ? 'No clip matches that.' : EMPTY.speech));
+  light();
+}
+$('historyFind').oninput = $('historyKind').onchange = drawLists;
+
+async function refresh() {
+  lib = await api('/api/library');
+  setVoice(chosen); counted(); drawLibrary(); drawLists();
+}
+
+// ---- how long it will take ----
+const about = s => s < 55 ? `${Math.ceil(s / 5) * 5} seconds` : s < 100 ? '1 minute' : s < 3600 ? `${Math.round(s / 60)} minutes` : `${(s / 3600).toFixed(1)} hours`;
+/** Shows a guess beside a button. ask returns what to guess for, or nothing. */
+function guess(button, ask) {
+  const out = el('span', {className: 'meta eta'});
+  button.after(out);
+  let timer, turn = 0;
+  const draw = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const mine = ++turn, body = ask();
+      let seconds = null;
+      if (body) try { seconds = (await post('/api/estimate', body)).seconds; } catch {}
+      if (mine === turn) out.textContent = seconds ? `Takes about ${about(seconds)}` : '';
+    }, 250);
+  };
+  guess.all.push([out, draw]);
+  draw();
+  return draw;
+}
+guess.all = [];
+// The first guesses change once a job has shown this Mac's real speed.
+const guessAgain = () => { guess.all = guess.all.filter(([out]) => out.isConnected); guess.all.forEach(([, draw]) => draw()); };
+const lengthOf = file => new Promise(done => {
+  const m = el('video', {preload: 'metadata', src: URL.createObjectURL(file)});
+  const end = s => { URL.revokeObjectURL(m.src); done(Number.isFinite(s) ? s : 0); };
+  m.onloadedmetadata = () => end(m.duration); m.onerror = () => end(0);
+});
+
+// ---- fuller prompts from a few words ----
+function enhancer(box, kind, msgId) {
+  const word = el('span', {textContent: 'Enhance'}), go = el('button', {type: 'button', className: 'voicePill', title: 'Turns a word or two into a full description'}, svg('M9 3.500l1.600 4.400L15 9.500l-4.400 1.600L9 15.500l-1.600-4.400L3 9.500l4.400-1.600zM15.500 3v3M14 4.500h3'), word), undo = el('button', {type: 'button', className: 'link', textContent: 'Undo', hidden: true});
+  let before = '', after = null;
+  go.onclick = async () => {
+    // Pressed again on its own answer, it tries afresh from the first words.
+    const words = box.value === after ? before : box.value;
+    if (!words.trim()) { box.focus(); return say(msgId, 'Type a word or two first.', true); }
+    go.disabled = true; word.textContent = 'Enhancing'; say(msgId, '');
+    try {
+      const {text} = await post('/api/enhance', {kind, text: words});
+      before = words; box.value = after = text; undo.hidden = false;
+    } catch (e) { say(msgId, e.message, true); }
+    go.disabled = false; word.textContent = 'Enhance';
+  };
+  undo.onclick = () => { box.value = before; after = null; undo.hidden = true; box.focus(); };
+  box.after(el('div', {className: 'row', style: 'margin-top:.75rem'}, go, undo, el('span', {className: 'meta', textContent: 'Write a word or two, it fills in the rest.'})));
+}
+
+// ---- progress ----
+// Bars move at slightly different speeds, so the wave never visibly repeats.
+function makeWave(late = 0) {
+  const n = 44, wave = el('div', {className: 'wave', ariaHidden: 'true'});
+  for (let i = 0; i < n; i++) {
+    const x = i / (n - 1), bar = el('i'), noise = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+    const set = (k, v) => bar.style.setProperty(k, v);
+    set('--tall', (0.2 + 0.8 * Math.sin(Math.PI * x) * (0.45 + 0.55 * noise)).toFixed(2));
+    set('--time', (0.5 + noise * 0.45).toFixed(2) + 's');
+    set('--late', (late - 2 - x * 0.9).toFixed(2) + 's');
+    set('--hue', Math.round(212 - x * 40));
+    wave.append(bar);
+  }
+  return wave;
+}
+function makeWorker(box, twin) {
+  const label = el('span'), time = el('span', {className: 'meta', ariaHidden: 'true'}), fill = el('b');
+  const track = el('div', {className: 'track', hidden: true}, fill);
+  // The second wave trails the first: the original voice, then its copy.
+  box.replaceChildren(...(box.id === 'imageWork' ? [] : [makeWave()]), ...(twin ? [makeWave(0.35)] : []), el('div', {className: 'stage'}, label, time), track);
+  return {
+    show(on) { box.hidden = !on; if (on) { label.textContent = 'Getting ready'; time.textContent = '0:00'; track.hidden = true; fill.style.transform = ''; box.scrollIntoView({block: 'nearest'}); } },
+    update(s, seconds) {
+      time.textContent = clock(seconds) + (s.left == null ? '' : s.left > 0 ? `, about ${about(s.left)} left` : ', almost done');
+      if (s.message) label.textContent = s.message;
+      track.hidden = s.progress == null;
+      if (s.progress != null) fill.style.transform = `scaleX(${Math.max(0.02, s.progress)})`;
+    },
+  };
+}
+const ACTIONS = 'form .primary,#project .primary,#another,#record,#pick,#retranslate,#videoWords';
+const lock = on => document.querySelectorAll(ACTIONS).forEach(b => b.disabled = on);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function watchBusy(s) {
+  $('busy').hidden = !s.busy;
+  if (s.busy && $('busyText').textContent !== (s.message || 'Working')) $('busyText').textContent = s.message || 'Working';
+}
+$('stopAll').onclick = async () => { $('stopAll').disabled = true; try { await api('/api/stop', {method: 'POST'}); } catch {} };
+
+/** Runs work with the animation in box. work may return a {job} to wait for. */
+async function withJob(msgId, box, work) {
+  if (working) return;
+  working = true; lock(true); say(msgId, ''); $('stopAll').disabled = false;
+  const began = Date.now(), worker = makeWorker(box, box.id === 'cloneWork');
+  const reveal = setTimeout(() => working && worker.show(true), 150); // no flash on instant jobs
+  const timer = setInterval(async () => {
+    try { const s = await api('/api/status'); if (working) { worker.update(s, (Date.now() - began) / 1000); watchBusy(s); } } catch {}
+  }, 500);
+  const finish = async answer => {
+    if (!answer?.job) return answer;
+    for (;;) {
+      const j = await api('/api/jobs/' + answer.job);
+      if (j.state === 'done') return j.result;
+      if (j.state === 'failed') throw new Error(j.error);
+      await wait(600);
+    }
+  };
+  try { await work(finish); }
+  catch (e) { say(msgId, e.message, e.message !== 'Stopped.'); }
+  finally { clearInterval(timer); clearTimeout(reveal); worker.show(false); working = false; lock(false); $('busy').hidden = true; guessAgain(); }
+}
+// Work that was already going when the page opened.
+async function catchUp() {
+  let seen = false;
+  for (;;) {
+    if (!working) {
+      try {
+        const s = await api('/api/status'); watchBusy(s);
+        if (seen && !s.busy) await refresh();
+        seen = s.busy;
+      } catch {}
+    }
+    await wait(2500);
+  }
+}
+
+// ---- speech ----
+const guessSpeech = guess($('go'), () => $('text').value.trim() && {kind: 'speech', text: $('text').value, voice: chosen, language: $('language').value, model: $('model').value, style: $('style').value, strength: $('strength').value});
+// Settings that are put away still say when one of them is on.
+const setNow = () => $('setNow').textContent = [$('style').value.trim() && 'Expression', pitch.value && 'Pitch', speed.value !== 1 && 'Speed', stability.value !== .5 && 'Stability'].filter(Boolean).join(', ');
+$('speakForm').addEventListener('input', setNow); $('resetVoice').addEventListener('click', setNow);
+$('language').onchange = $('strength').onchange = $('style').oninput = guessSpeech;
+$('speakForm').onsubmit = e => {
+  e.preventDefault();
+  withJob('speakMsg', $('speakWork'), async () => {
+    $('player').pause();
+    const c = await post('/api/speak', {text: $('text').value, voice: chosen, language: $('language').value, model: $('model').value,
+      style: $('style').value, strength: $('strength').value, pitch: pitch.value, stability: stability.value, speed: speed.value});
+    say('speakMsg', `Done. ${plural(c.seconds)} of audio, made in ${plural(c.took)}.`);
+    await refresh();
+    const src = `/api/clips/${c.id}.wav`;
+    play(src, c.text, `${c.voice}, ${plural(c.seconds)}`, src + '?download=true');
+  });
+};
+
+// ---- sound effects and music ----
+const MAKERS = {
+  sound: {title: 'Sound effects', lead: 'Describe a sound and Awazey makes it.', label: 'What should it sound like?', button: 'Make sound', max: 30, value: 5,
+    ideas: ['Heavy rain on a tin roof', 'A wooden door creaking open', 'Busy Indian street with horns', 'Whoosh for a fast transition', 'Concrete mixer running at a building site', 'Small crowd clapping']},
+  music: {title: 'Music', lead: 'Describe a track and Awazey plays it. It has no singing.', label: 'What should it sound like?', button: 'Make music', max: 120, value: 30,
+    ideas: ['Calm lo-fi beat, soft piano, 80 BPM', 'Uplifting corporate track, bright guitar, 110 BPM', 'Slow sitar and tabla, peaceful morning', 'Tense cinematic strings, building up', 'Upbeat Bollywood dance groove, dhol, 125 BPM']}};
+for (const [kind, m] of Object.entries(MAKERS)) {
+  const text = el('textarea', {id: kind + 'Text', rows: 4, maxLength: 1000, placeholder: m.ideas[0]});
+  const chips = el('div', {className: 'chips'}, ...m.ideas.map(i => { const b = el('button', {type: 'button', textContent: i}); b.onclick = () => { text.value = i; text.focus(); }; return b; }));
+  const lengthBox = el('div', {className: 'field slide'}), wordsBox = el('div', {className: 'field slide'});
+  const seconds = slider(lengthBox, {label: 'Length', min: kind === 'sound' ? 1 : 5, max: m.max, step: kind === 'sound' ? 1 : 5, value: m.value, low: 'Shorter', high: 'Longer', show: span});
+  const influence = slider(wordsBox, {label: 'Follow my words', min: 1, max: 6, step: .5, value: 1, low: 'Natural', high: 'Strict', show: v => v === 1 ? 'Natural' : v.toFixed(1)});
+  const versions = el('select', {id: kind + 'Versions'}, ...[1, 2, 3, 4].map(n => new Option(n, n)));
+  fewer(chips, 3, 'More ideas');
+  lengthBox.style.marginTop = '1.75rem';
+  const form = el('form', {className: 'panel'}, el('label', {className: 'top', htmlFor: text.id, textContent: m.label}), text, chips, lengthBox,
+    el('details', {className: 'more'}, el('summary', {textContent: 'More options'}), el('div', {}, wordsBox, el('label', {className: 'top', htmlFor: versions.id, textContent: 'How many versions'}), versions)),
+    el('div', {className: 'row'}, el('button', {className: 'primary', textContent: m.button})),
+    el('div', {className: 'working', id: kind + 'Work', hidden: true}), el('p', {className: 'msg', id: kind + 'Msg', role: 'status'}));
+  form.oninput = guess(form.querySelector('.primary'), () => ({kind, seconds: seconds.value, versions: +versions.value}));
+  form.onsubmit = e => {
+    e.preventDefault();
+    withJob(kind + 'Msg', $(kind + 'Work'), async finish => {
+      const {clips} = await finish(await post('/api/sounds', {kind, prompt: text.value, seconds: seconds.value, influence: influence.value, versions: +versions.value}));
+      say(kind + 'Msg', clips.length > 1 ? `Done. ${clips.length} versions are ready below.` : 'Done.');
+      await refresh();
+      const c = clips[0], src = `/api/clips/${c.id}.wav`;
+      play(src, c.text, `${c.voice}, ${plural(c.seconds)}`, src + '?download=true');
+    });
+  };
+  $(kind).append(el('h1', {textContent: m.title}), el('p', {className: 'lead', textContent: m.lead}), form,
+    el('section', {className: 'panel', style: 'margin-top:1.5rem'}, el('h2', {textContent: kind === 'sound' ? 'Your sounds' : 'Your music'}), Object.assign(el('div'), {}) ));
+  $(kind).querySelector('section div').dataset.clips = kind;
+  enhancer(text, kind, kind + 'Msg');
+}
+
+// ---- file boxes ----
+function dropBox(id, title, hint, accept) {
+  const box = $(id), input = el('input', {type: 'file', accept, hidden: true});
+  const state = {file: null, clear() { set(null); }};
+  const set = f => { state.file = f; box.replaceChildren(svg(f ? 'M4.500 10.500 8.500 14.500 15.500 6' : 'M10 13V4M6.500 7.500 10 4l3.500 3.500M4 12.500V16h12v-3.500'), el('strong', {textContent: f ? f.name : title}), el('span', {className: 'meta', textContent: f ? `${(f.size / 1e6).toFixed(1)} MB. Click to change.` : hint})); state.change?.(); };
+  box.after(input);
+  box.onclick = () => input.click();
+  input.onchange = () => { if (input.files[0]) set(input.files[0]); input.value = ''; };
+  box.ondragover = e => { e.preventDefault(); box.classList.add('over'); };
+  box.ondragleave = () => box.classList.remove('over');
+  box.ondrop = e => { e.preventDefault(); box.classList.remove('over'); if (e.dataTransfer.files[0]) set(e.dataTransfer.files[0]); };
+  set(null);
+  return state;
+}
+const MEDIA = 'video/*,audio/*,.mkv', either = 'Drop it here or click to choose. MP4, MOV, MP3, M4A or WAV.';
+const dubFile = dropBox('dubDrop', 'Add a video or recording', either, MEDIA);
+const textFile = dropBox('textDrop', 'Add a video or recording', either, MEDIA);
+const cleanFile = dropBox('cleanDrop', 'Add a video or recording', either, MEDIA);
+const form = o => { const f = new FormData(); for (const [k, v] of Object.entries(o)) if (v != null) f.append(k, v); return f; };
+const CODES = {en: 'English', hi: 'Hindi', zh: 'Chinese', ja: 'Japanese', ko: 'Korean', de: 'German', fr: 'French', ru: 'Russian', pt: 'Portuguese', es: 'Spanish', it: 'Italian', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', kn: 'Kannada'};
+const INDIC = ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Kannada', 'Assamese'];
+for (const id of ['dubFrom', 'textFrom']) $(id).append(new Option('Detect it', ''), ...Object.entries(CODES).map(([c, n]) => new Option(n, c)));
+$('dubTo').append(...Object.values(CODES).map(n => new Option(n, n.toLowerCase())));
+$('dubTo').value = 'hindi';
+$('designLanguage').append(...Object.values(CODES).filter(n => !INDIC.includes(n)).map(n => new Option(n, n.toLowerCase())));
+
+function guessFile(formId, kind, file) {
+  let seconds = 0;
+  const draw = guess($(formId).querySelector('.primary'), () => seconds && {kind: typeof kind === 'string' ? kind : kind(), seconds});
+  file.change = async () => { seconds = file.file ? await lengthOf(file.file) : 0; draw(); };
+  return draw;
+}
+guessFile('dubForm', 'dub_start', dubFile);
+guessFile('textForm', 'transcript', textFile);
+guessFile('cleanForm', 'clean', cleanFile);
+function starter(formId, msg, box, file, data, after = () => {}) {
+  $(formId).onsubmit = e => {
+    e.preventDefault();
+    if (!file.file) return say(msg, 'Add a file first.', true);
+    withJob(msg, $(box), async finish => {
+      const made = after(); // what was picked now, not when the job ends
+      const p = await finish(await api('/api/projects', {method: 'POST', body: form({file: file.file, ...data()})}));
+      made?.(p);
+      file.clear(); await refresh(); location.hash = 'project/' + p.id;
+    });
+  };
+}
+starter('dubForm', 'dubMsg', 'dubWork', dubFile, () => ({kind: 'dub', spoken: $('dubFrom').value, target: $('dubTo').value}));
+starter('textForm', 'textMsg', 'textWork', textFile, () => ({kind: 'transcript', spoken: $('textFrom').value}));
+starter('cleanForm', 'cleanMsg', 'cleanWork', cleanFile, () => ({kind: 'clean', enhance: $('cleanBetter').checked}));
+
+// ---- video studio ----
+const studioFile = dropBox('studioDrop', 'Add a video', 'Drop it here or click to choose. MP4, MOV or MKV.', 'video/*,.mkv');
+$('studioFrom').append(new Option('Detect it', ''), ...Object.entries(CODES).map(([c, n]) => new Option(n, c)));
+$('studioInto').append(new Option('Same as spoken', ''), new Option('Hinglish', 'hinglish'), ...Object.entries(CODES).map(([c, n]) => new Option(n, c)));
+const into = () => tool === 'resize' || tool === 'pauses' ? '' : $('studioInto').value;
+$('studioInto').onchange = guessFile('studioForm', () => into() ? 'video_into' : 'video', studioFile);
+const lastLook = key => { try { return JSON.parse(remember(key)); } catch { return null; } };
+// One upload page, three doors: each asks only for its own choice, and the video then opens with that choice made.
+const TOOLS = {
+  studio: ['Video studio', 'Subtitles, size, pauses and your brand in one place.'],
+  resize: ['Resize video', 'Pick a size. The picture follows the face.'],
+  pauses: ['Remove pauses', 'Long silences are cut out, picture and sound together.'],
+};
+const picks = {style: '', shape: 'tall', pause: .6};
+let tool = 'studio';
+starter('studioForm', 'studioMsg', 'studioWork', studioFile, () => ({kind: 'video', spoken: $('studioFrom').value, into: into()}), () => {
+  const style = picks.style || lastLook('look')?.style || 'highlight', plain = {style, subtitles: false, shape: 'original', pause: 0};
+  if (tool === 'studio') { remember('look', JSON.stringify({...lastLook('look'), style, subtitles: true})); return; } // the style that shows as chosen is the one it gets
+  const look = {...plain, ...(tool === 'resize' ? {shape: picks.shape} : {pause: picks.pause})};
+  return p => remember('look-' + p.id, JSON.stringify(look));
+});
+
+const pressed = (box, on) => { for (const b of box.querySelectorAll(':scope > button')) b.ariaPressed = String(on(b)); };
+/** A row of choices. Calls back with the one that was picked. */
+function choices(options, value, pick, label) {
+  const box = el('div', {className: 'seg', role: 'group', ariaLabel: label});
+  for (const [k, name] of options) {
+    const b = el('button', {type: 'button', textContent: name, ariaPressed: String(k === value)});
+    b.onclick = () => { pressed(box, x => x === b); pick(k); };
+    box.append(b);
+  }
+  return box;
+}
+/** Every subtitle style as a small film. */
+function styleGrid(value, pick, jump) {
+  let before = null;
+  const grid = el('div', {className: 'styles films', role: 'group', ariaLabel: 'Subtitle style'});
+  const every = Object.values(lib.video_styles); let number = 0;
+  for (const [k, s] of Object.entries(lib.video_styles)) {
+    const film = el('video', {muted: true, loop: true, playsInline: true, preload: 'none', poster: `/api/styles/${k}.jpg`, tabIndex: -1});
+    film.dataset.src = `/api/styles/${k}.mp4`;
+    const b = el('button', {type: 'button', title: s.about, ariaPressed: String(k === value)}, film, el('b', {textContent: `${++number}. ${s.name}`}));
+    b.onclick = () => { pressed(grid, x => x === b); pick(k); };
+    if (s.premium !== before) grid.append(el('h3', {textContent: `${s.premium ? 'Premium' : 'Simple'}, ${every.filter(x => !x.premium === !s.premium).length} styles`}));
+    before = s.premium;
+    grid.append(b); films.observe(film);
+  }
+  if (jump) requestAnimationFrame(() => { const now = grid.querySelector('[aria-pressed=true]'); if (now) grid.scrollTop = Math.max(0, now.offsetTop - 48); });
+  return grid;
+}
+// The small films run only while they are on screen.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const films = new IntersectionObserver(all => { for (const {target: v, isIntersecting: seen} of all) {
+  if (!seen || calm.matches) { v.pause(); continue; }
+  if (!v.src) v.src = v.dataset.src;
+  v.play().catch(() => {});
+} }, {rootMargin: '80px'});
+function drawTool(name) {
+  tool = name;
+  [$('studioTitle').textContent, $('studioLead').textContent] = TOOLS[name];
+  $('studioIntoBox').hidden = name === 'resize' || name === 'pauses';
+  const title = t => el('span', {className: 'label', textContent: t}), long = name !== 'resize' && name !== 'pauses';
+  $('studioForm').classList.toggle('open', long);
+  (long ? $('studioPair') : $('studioMore').lastElementChild).prepend($('studioFromBox'));
+  $('studioPair').hidden = !long; $('studioMore').hidden = long;
+  if (long) $('studioForm').append($('studioPick')); else $('studioPair').before($('studioPick')); // all styles lie open below the button
+  if (name === 'resize') {
+    const grid = el('div', {className: 'styles', role: 'group', ariaLabel: 'Size'});
+    for (const [k, t] of SHAPES.slice(1)) {
+      const box = el('span', {className: 'ratio'}, el('i')), b = el('button', {type: 'button', ariaPressed: String(k === picks.shape)}, box, t);
+      box.firstChild.style.aspectRatio = RATIO[k];
+      b.onclick = () => { pressed(grid, x => x === b); picks.shape = k; };
+      grid.append(b);
+    }
+    $('studioPick').replaceChildren(title('Size'), grid);
+  } else if (name === 'pauses') {
+    $('studioPick').replaceChildren(title('Shorten pauses longer than'), choices([[1, '1 second'], [.6, '0.6 seconds'], [.4, '0.4 seconds']], picks.pause, k => picks.pause = k, 'Shorten pauses longer than'));
+  } else {
+    const last = lastLook('look')?.style;
+    $('studioPick').replaceChildren(styleGrid(picks.style || (lib.video_styles[last] ? last : 'highlight'), k => picks.style = k));
+  }
+}
+const RATIO = {tall: 9 / 16, portrait: 4 / 5, square: 1, wide: 16 / 9};
+const SHAPES = [['original', 'Same as the video'], ['tall', 'Reels and Shorts, 9:16'], ['portrait', 'Instagram feed, 4:5'], ['square', 'Square, 1:1'], ['wide', 'YouTube, 16:9']];
+
+function openVideo(p) {
+  const base = '/api/projects/' + p.id, hinglish = p.segments.some(s => s.translation && s.translation !== s.text);
+  const slot = remember('look-' + p.id) ? 'look-' + p.id : 'look', kept = lastLook(slot) || {}; // a video from one of the small tools keeps its own choices
+  const look = {style: 'highlight', letters: 'english', shape: 'original', framing: 'fill', place: 'bottom', size: 1, colour: '', subtitles: true, pause: 0, brand: '', font: '', ...kept, ...p.options};
+  if (!lib.brands.some(b => b.id === look.brand)) look.brand = '';
+  if (!lib.video_styles[look.style]) look.style = 'highlight';
+  if (!lib.fonts.some(f => f.id === look.font) && !lib.font_choices.latin[look.font] && !lib.font_choices.hindi[look.font] && !lib.font_families.some(f => look.font in f.fonts)) look.font = '';
+  if (!p.segments.length) look.subtitles = false;
+  if (p.words_in && !p.options) look.letters = p.words_in;
+  const ready = k => k === 'original' || (k === 'english' ? hinglish : p.segments.length > 0 && p.segments.every(s => s.other && k in s.other));
+  if (!ready(look.letters)) look.letters = hinglish ? 'english' : 'original';
+  const translated = () => !['original', 'english'].includes(look.letters);
+  const wide = p.size[0] / p.size[1];
+  let at = p.segments.length ? Math.min(p.seconds, p.segments[0].start + Math.min(.6, (p.segments[0].end - p.segments[0].start) / 2)) : Math.min(1, p.seconds / 2);
+
+  // What it will look like: one picture, drawn by the same code as the finished video.
+  const shot = el('img', {className: 'shot', alt: 'Preview of the video'}), msg = el('p', {className: 'msg', id: 'projectMsg', role: 'status'});
+  let loading = false, again = false;
+  const draw = () => {
+    if (loading) { again = true; return; }
+    loading = true;
+    shot.src = `${base}/frame?t=${at.toFixed(2)}&n=${Date.now()}&look=${encodeURIComponent(JSON.stringify(look))}`;
+  };
+  shot.onload = shot.onerror = e => { loading = false; if (e.type === 'error') say('projectMsg', 'The preview could not be drawn. Reload the page.', true); if (again) { again = false; draw(); } };
+  const time = el('span', {className: 'meta'}), seek = el('input', {type: 'range', min: 0, max: Math.max(.1, p.seconds - .1), step: .05, ariaLabel: 'Moment to preview'});
+  const goTo = t => { at = Math.min(Math.max(0, t), +seek.max); seek.value = at; time.textContent = clock(at); draw(); };
+  seek.oninput = () => goTo(+seek.value);
+  const film = el('video', {controls: true, playsInline: true, preload: 'metadata', hidden: true}), scrub = el('div', {className: 'scrub'}, seek, time);
+  const tabs = el('div', {className: 'seg fill', style: 'margin-bottom:.875rem', role: 'group', ariaLabel: 'Show'}), links = el('div', {className: 'row', style: 'margin-top:.75rem;gap:.5rem'}), done = el('p', {className: 'hint'});
+  let shown = 'preview';
+  const show = which => {
+    shown = which; pressed(tabs, b => b.dataset.k === which);
+    const still = which === 'preview';
+    shot.hidden = scrub.hidden = !still; film.hidden = still; film.pause();
+    if (!still) { const src = base + (which === 'output' ? '/output?t=' + Math.round(p.made) : '/source'); if (film.getAttribute('src') !== src) film.src = src; }
+  };
+  const drawTabs = () => {
+    tabs.replaceChildren(...[['preview', 'Preview'], ['source', 'Original'], ...(p.output ? [['output', 'Finished']] : [])].map(([k, t]) => { const b = el('button', {type: 'button', textContent: t}); b.dataset.k = k; b.onclick = () => show(k); return b; }));
+    links.replaceChildren(...(p.output ? [el('a', {href: base + '/output?download=true', textContent: 'Download video'})] : []), ...(p.segments.length ? [el('a', {href: base + `/subtitles.srt?download=true${look.letters === 'english' ? '&words=translation' : translated() ? '&words=' + look.letters : ''}`, textContent: 'Subtitle file (SRT)'})] : []));
+    done.textContent = p.output ? `Finished: ${pixels(p.result.size)}, ${span(p.result.seconds)}${p.result.removed >= .5 ? `. ${span(p.result.removed)} of pauses removed` : ''}.` : '';
+    done.hidden = !p.output;
+  };
+  const changed = () => { remember(slot, JSON.stringify({...look})); if (shown !== 'preview') show('preview'); draw(); };
+  const set = (k, v) => { look[k] = v; changed(); };
+
+  // subtitles
+  const grid = styleGrid(look.style, k => { look.style = k; if (!look.colour) paint(); placed(); changed(); }, true);
+  const brandOf = () => lib.brands.find(b => b.id === look.brand);
+  const colour = el('input', {type: 'color', ariaLabel: 'Highlight colour'}), plain = el('button', {type: 'button', className: 'link', textContent: 'Use the usual colour'});
+  const paint = () => { colour.value = look.colour || brandOf()?.colour || lib.video_styles[look.style].colour; plain.hidden = !look.colour; };
+  colour.oninput = () => { look.colour = colour.value; paint(); changed(); };
+  plain.onclick = () => { look.colour = ''; paint(); changed(); };
+  const sizeBox = el('div', {className: 'field slide'});
+  slider(sizeBox, {label: 'Letter size', min: .6, max: 1.6, step: .05, value: look.size, low: 'Small', high: 'Large', show: percent});
+  sizeBox.querySelector('input').addEventListener('input', e => set('size', +e.target.value));
+  const wordsOn = el('input', {type: 'checkbox', checked: look.subtitles});
+  const langs = el('select', {id: 'videoWords'}), own = CODES[p.language], anew = el('button', {type: 'button', className: 'link', textContent: 'Translate again'});
+  langs.append(...(hinglish ? [new Option('Hinglish', 'english')] : []), new Option(own ? own + ', as spoken' : 'As spoken', 'original'),
+    ...(hinglish ? [] : [new Option('Hinglish', 'hinglish')]), ...Object.entries(CODES).filter(([c]) => c !== p.language).map(([c, n]) => new Option(n, c)));
+  const inWords = k => { look.letters = langs.value = k; anew.hidden = !translated(); drawFonts(); drawLines(); drawTabs(); changed(); };
+  const translate = k => withJob('projectMsg', box, async finish => {
+    if (timer) await save();
+    const r = await finish(await post(base + '/words', {language: k}));
+    p.segments = r.segments;
+    if (project === p) { inWords(k); say('projectMsg', 'The subtitles are translated. You can change any line under Words.'); }
+  });
+  langs.value = look.letters; anew.hidden = !translated();
+  langs.onchange = async () => { const k = langs.value; if (ready(k)) return inWords(k); await translate(k); langs.value = look.letters; };
+  anew.onclick = () => { if (confirm('Translate every line again? Your changes to the translation will be replaced.')) translate(look.letters); };
+  // Fonts: the style's own, the user's files, and those of the Mac that can write these letters.
+  const fonts = el('select', {id: 'videoFont'}), fontFile = el('input', {type: 'file', accept: '.ttf,.otf', hidden: true});
+  const addFont = el('button', {type: 'button', className: 'link', textContent: 'Upload a font'}), dropFont = el('button', {type: 'button', className: 'link', textContent: 'Delete this font'});
+  const inHindi = () => p.segments.some(s => /[\u0900-\u097f]/.test((look.letters === 'english' ? s.translation : translated() ? s.other[look.letters] : s.text) || ''));
+  const keeps = el('p', {className: 'meta', textContent: 'Fonts change English and Hindi letters. Other scripts keep their own font.'});
+  const drawFonts = () => {
+    const kind = inHindi() ? 'hindi' : 'latin', group = (label, list) => { const g = el('optgroup', {label}); g.append(...list); return g; };
+    const mine = lib.fonts.filter(f => f[kind] || f.id === look.font);
+    if (look.font in lib.font_choices[kind === 'hindi' ? 'latin' : 'hindi'] || (kind === 'hindi' && lib.font_families.some(f => !f.hindi && look.font in f.fonts))) look.font = ''; // it has no letters for these words
+    fonts.replaceChildren(new Option(lib.brands.find(b => b.id === look.brand)?.font ? "The brand kit's font" : "The style's own font", ''),
+      ...(mine.length ? [group('Your fonts', mine.map(f => new Option(f.name + (f[kind] ? '' : ` (no ${kind === 'hindi' ? 'Hindi' : 'English'} letters)`), f.id)))] : []),
+      ...lib.font_families.filter(f => f.hindi || kind === 'latin').map(f => group(f.name, Object.entries(f.fonts).map(([k, n]) => new Option(n, k)))),
+      group(kind === 'hindi' ? 'Other Hindi fonts' : 'Other fonts', Object.entries(lib.font_choices[kind]).map(([k, n]) => new Option(n, k))));
+    keeps.hidden = !p.segments.some(s => /[\u0400-\u04ff\u0980-\u0dff\u3040-\u9fff\uac00-\ud7af]/.test((translated() ? s.other[look.letters] : look.letters === 'original' ? s.text : '') || ''));
+    fonts.value = look.font; dropFont.hidden = !lib.fonts.some(f => f.id === look.font);
+  };
+  fonts.onchange = () => { look.font = fonts.value; drawFonts(); changed(); };
+  addFont.onclick = () => fontFile.click();
+  fontFile.onchange = async () => {
+    const file = fontFile.files[0]; fontFile.value = '';
+    if (!file) return;
+    try {
+      const f = await api('/api/fonts', {method: 'POST', body: form({file})});
+      await refresh(); look.font = f.id; drawFonts(); changed(); say('projectMsg', `${f.name} is added.`);
+    } catch (x) { say('projectMsg', x.message, true); }
+  };
+  dropFont.onclick = async () => {
+    const f = lib.fonts.find(f => f.id === look.font);
+    if (!f || !confirm(`Delete the font ${f.name} from Awazey?`)) return;
+    try { await api('/api/fonts/' + f.id, {method: 'DELETE'}); await refresh(); look.font = ''; drawFonts(); changed(); } catch (x) { say('projectMsg', x.message, true); }
+  };
+  drawFonts();
+  let placeBox;
+  const placed = () => placeBox.hidden = lib.video_styles[look.style].fixed; // some styles have their own place for the words
+  placeBox = el('div', {className: 'field'}, el('span', {className: 'label', textContent: 'Place'}), choices([['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], look.place, k => set('place', k), 'Place'));
+  const fontBox = el('div', {className: 'panel'}, el('div', {className: 'field'}, el('label', {className: 'top', htmlFor: fonts.id, textContent: 'Font'}), fonts, keeps, el('div', {className: 'row'}, addFont, dropFont), fontFile),
+    el('div', {className: 'field'}, el('span', {className: 'label', textContent: 'Colour'}), el('div', {className: 'row'}, colour, plain)), sizeBox, placeBox);
+  wordsOn.onchange = () => { grid.hidden = !wordsOn.checked; drawViews(); set('subtitles', wordsOn.checked); };
+  grid.hidden = !look.subtitles; placed();
+  const subs = el('div', {className: 'panel'}, p.segments.length ? el('label', {className: 'check'}, wordsOn, el('span', {textContent: 'Put subtitles on the video'})) : el('p', {className: 'hint', textContent: 'No speech was found in this video, so there are no subtitles.'}), grid);
+
+  // size, brand, pauses
+  const shape = el('select', {id: 'videoShape'}, ...SHAPES.map(([k, t]) => new Option(t, k))); shape.value = look.shape;
+  const frameBox = el('div', {style: 'margin-top:.875rem'}, choices([['fill', 'Follow the face'], ['fit', 'Show the whole picture']], look.framing, k => set('framing', k), 'Framing'),
+    el('p', {className: 'hint', textContent: 'Follow the face cuts the sides away. The whole picture gets soft, blurred edges.'}));
+  const fits = () => frameBox.hidden = look.shape === 'original' || Math.abs(RATIO[look.shape] - wide) < .01;
+  shape.onchange = () => { look.shape = shape.value; fits(); changed(); }; fits();
+  const brand = el('select', {id: 'videoBrand'}, new Option('No brand', ''), ...lib.brands.map(b => new Option(b.name, b.id))); brand.value = look.brand;
+  brand.onchange = () => { look.brand = brand.value; paint(); drawFonts(); changed(); };
+  const pause = el('select', {id: 'videoPause'}, new Option('Keep every pause', 0), new Option('Shorten pauses over 1 second', 1), new Option('Shorten pauses over 0.6 seconds', .6), new Option('Shorten pauses over 0.4 seconds', .4));
+  pause.value = look.pause; pause.onchange = () => { look.pause = +pause.value; remember(slot, JSON.stringify(look)); };
+  const rest = el('div', {className: 'panel'},
+    el('div', {className: 'field'}, el('label', {className: 'top', htmlFor: shape.id, textContent: 'Size'}), shape, frameBox),
+    el('div', {className: 'field'}, el('label', {className: 'top', htmlFor: brand.id, textContent: 'Brand kit'}), brand, ...(lib.brands.length ? [] : [el('p', {className: 'hint'}, 'Your logo, colours and font. ', el('a', {href: '#brand', textContent: 'Make a brand kit'}))])),
+    el('div', {}, el('label', {className: 'top', htmlFor: pause.id, textContent: 'Pauses'}), pause, el('p', {className: 'hint', textContent: 'The picture jumps a little where a pause was cut.'})));
+  paint();
+
+  // words
+  let timer;
+  const save = async () => { clearTimeout(timer); timer = null; await api(base, {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({lines: p.segments.map(s => ({text: s.text, translation: s.translation ?? null, other: s.other ?? null}))})}); };
+  const edited = () => { clearTimeout(timer); timer = setTimeout(() => save().then(() => { say('projectMsg', 'Words saved.'); draw(); }, e => say('projectMsg', e.message, true)), 600); };
+  const rows = el('div');
+  function drawLines() {
+    const key = look.letters === 'english' ? 'translation' : 'text', other = translated() && look.letters;
+    rows.replaceChildren(...p.segments.map(s => {
+      const jump = el('button', {type: 'button', className: 'link', textContent: clock(s.start), ariaLabel: 'Show ' + clock(s.start)}), t = el('textarea', {value: (other ? s.other[other] : s[key]) || '', rows: 1, ariaLabel: 'Words at ' + clock(s.start)});
+      jump.onclick = () => { if (shown === 'source') { film.currentTime = s.start; film.play(); } else { show('preview'); goTo(s.start + Math.min(.6, (s.end - s.start) / 2)); } };
+      t.oninput = () => { if (other) s.other[other] = t.value; else s[key] = t.value; edited(); };
+      return el('div', {className: 'line one'}, jump, other ? el('div', {}, t, el('p', {className: 'hint', textContent: s.text})) : t);
+    }));
+  }
+  drawLines();
+  const lines = el('div', {className: 'panel'}, el('div', {className: 'field'}, el('label', {className: 'top', htmlFor: langs.id, textContent: 'Subtitle language'}), langs, anew),
+    el('span', {className: 'label', textContent: 'Fix the words'}), el('p', {className: 'hint', style: 'margin:0 0 .5rem', textContent: 'To hear a line, choose Original, then its time.'}), rows);
+  // One part of the choices at a time.
+  const VIEWS = {style: ['Style', subs], font: ['Font', fontBox], words: ['Words', lines], size: ['Size', rest]};
+  let view = look.subtitles || slot === 'look' ? 'style' : 'size';
+  if (!p.segments.length) view = 'size';
+  const views = el('div', {className: 'seg fill', role: 'group', ariaLabel: 'Change'});
+  const drawViews = () => {
+    views.replaceChildren(...Object.entries(VIEWS).filter(([k]) => k === 'style' || k === 'size' || (wordsOn.checked && p.segments.length)).map(([k, [t]]) => {
+      const b = el('button', {type: 'button', textContent: t, ariaPressed: String(k === view)});
+      b.onclick = () => { view = k; drawViews(); };
+      return b;
+    }));
+    for (const [k, [, box]] of Object.entries(VIEWS)) box.hidden = k !== view;
+    const now = view === 'style' && grid.querySelector('[aria-pressed=true]');
+    if (now) requestAnimationFrame(() => grid.scrollTop = Math.max(0, now.offsetTop - 48));
+  };
+  drawViews();
+
+  const go = el('button', {type: 'button', className: 'primary', textContent: p.output ? 'Make the video again' : 'Make the video'}), box = el('div', {className: 'working', hidden: true, id: 'projectWork'});
+  go.onclick = () => withJob('projectMsg', box, async finish => {
+    if (timer) await save();
+    const r = await finish(await post(base + '/video', look));
+    Object.assign(p, {output: r.output, made: r.made, result: r.result, options: r.options});
+    go.textContent = 'Make the video again';
+    await refresh();
+    if (project !== p) return;
+    drawTabs(); show('output'); say('projectMsg', 'Your video is ready.');
+  });
+  const left = el('div', {className: 'panel sticky'}, tabs, shot, scrub, film, done, links, el('div', {className: 'row', style: 'margin-top:1rem'}, go), box, msg);
+  const back = el('a', {className: 'go', href: '#studio', textContent: 'All videos'});
+  $('project').replaceChildren(el('div', {className: 'head'}, el('h1', {textContent: p.name, style: 'overflow-wrap:anywhere'}), back),
+    el('div', {className: 'cols', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))'}, left, el('div', {className: 'stack', style: 'gap:1rem'}, views, subs, fontBox, lines, rest)));
+  guess(go, () => ({kind: 'video_make', seconds: p.seconds}));
+  drawTabs(); show(p.output ? 'output' : 'preview'); goTo(at);
+}
+
+// ---- brand kits ----
+const brandLogo = dropBox('brandLogo', 'Add a logo', 'PNG with a clear background works best.', 'image/*,.heic,.svg');
+const brandFont = dropBox('brandFont', 'Add a font', 'TTF or OTF. Leave it empty for the usual fonts.', '.ttf,.otf');
+let brandNow = null, brandDrop = [];
+const brandScale = slider($('brandScale'), {label: 'Logo size', min: .08, max: .32, step: .02, value: .16, low: 'Small', high: 'Large', show: v => Math.round(v / .16 * 100) + '%'});
+function editBrand(b) {
+  brandNow = b; brandDrop = []; brandLogo.clear(); brandFont.clear(); say('brandMsg', '');
+  $('brandTitle').textContent = b ? 'Change brand kit' : 'New brand kit';
+  $('brandName').value = b?.name || ''; $('brandColour').value = b?.colour || '#2f6bff'; $('brandInk').value = b?.ink || '#ffffff'; $('brandCorner').value = b?.corner || 'top right';
+  const scale = $('brandScale').querySelector('input'); scale.value = b?.scale || .16; scale.oninput();
+  const has = (box, what, text) => {
+    const gone = el('button', {type: 'button', className: 'link', textContent: 'Remove'});
+    gone.onclick = () => { brandDrop.push(what); box.replaceChildren(); };
+    box.replaceChildren(...(text ? [...text, gone] : []));
+  };
+  has($('brandHasLogo'), 'logo', b?.logo && [el('img', {className: 'logo', src: `/api/brands/${b.id}/logo.png?t=${b.made}`, alt: 'Your logo now'})]);
+  has($('brandHasFont'), 'font', b?.font && [el('span', {className: 'meta', textContent: 'Now: ' + b.font})]);
+  $('brandBox').showModal();
+}
+$('newBrand').onclick = () => editBrand(null);
+$('closeBrand').onclick = () => $('brandBox').close();
+$('brandForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!$('brandName').value.trim()) return say('brandMsg', 'Give the brand a name.', true);
+  $('saveBrand').disabled = true;
+  try {
+    await api('/api/brands', {method: 'POST', body: form({id: brandNow?.id || '', name: $('brandName').value, colour: $('brandColour').value, ink: $('brandInk').value, corner: $('brandCorner').value,
+      scale: brandScale.value, drop: brandDrop.join(','), logo: brandLogo.file, font: brandFont.file})});
+    await refresh(); $('brandBox').close();
+  } catch (x) { say('brandMsg', x.message, true); }
+  $('saveBrand').disabled = false;
+};
+function drawBrands() {
+  $('brandList').replaceChildren(...orEmpty(lib.brands.map(b => {
+    const open = el('button', {type: 'button', className: 'go', textContent: 'Change', ariaLabel: 'Change ' + b.name}), del = bin('Delete ' + b.name);
+    open.onclick = () => editBrand(b);
+    del.onclick = async () => { if (!confirm(`Delete the brand kit "${b.name}"? This cannot be undone. Finished videos stay as they are.`)) return; try { await api('/api/brands/' + b.id, {method: 'DELETE'}); await refresh(); } catch (x) { alert(x.message); } };
+    const mark = el('span', {className: 'swatch'}); mark.style.background = b.colour;
+    if (b.logo) mark.append(el('img', {src: `/api/brands/${b.id}/logo.png?t=${b.made}`, alt: ''}));
+    return el('div', {className: 'clip'}, mark, el('div', {className: 'grow'}, el('p', {textContent: b.name}), el('span', {className: 'meta', textContent: [b.logo ? 'Logo ' + b.corner : 'No logo', b.font || 'Usual fonts'].join(', ')})), open, del);
+  }), 'No brand kit yet. Choose New brand kit to make your first one.'));
+}
+
+// ---- images ----
+const imageFile = dropBox('imageDrop', 'Add an image', 'Drop it here or click to choose. JPG, PNG, WebP, HEIC or TIFF.', 'image/*,.heic,.heif,.webp,.tif,.tiff');
+const imageSize = () => $('imageSize').value === 'own' ? +$('imageOwn').value.replace(/[^0-9]/g, '') : +$('imageSize').value;
+const sizeOk = n => n >= 256 && n <= 7680;
+let given = [0, 0];
+const guessImage = guess($('imageForm').querySelector('.primary'), () => given[0] && sizeOk(imageSize()) && Math.max(...given) <= imageSize() && {kind: 'image', width: given[0], height: given[1], size: imageSize(), mode: $('imageMode').value});
+function imageChanged() {
+  $('imageOwn').hidden = $('imageSize').value !== 'own';
+  $('imageHint').textContent = $('imageMode').value === 'detail'
+    ? 'Draws faces, people, objects and textures anew, in full detail. Small faces come out best at 8K. New detail is a guess, so a real person may look a little different, and small text may change.'
+    : 'Sharpens what is already there and changes less. Good for logos, drawings, screenshots and text.';
+  const size = imageSize(), long = Math.max(...given);
+  $('imageNow').textContent = !given[0] ? '' : sizeOk(size) && long <= size ? `${pixels(given)} now, ${pixels(given.map(n => Math.max(1, Math.round(n * size / long))))} after.` : `${pixels(given)} now.`;
+  guessImage();
+}
+imageFile.change = async () => {
+  const file = imageFile.file;
+  given = [0, 0]; say('imageMsg', ''); imageChanged();
+  if (!file) return;
+  try { const b = await createImageBitmap(file); if (imageFile.file === file) given = [b.width, b.height]; b.close(); } catch {} // HEIC: the Mac opens it later
+  imageChanged();
+};
+$('imageSize').onchange = $('imageMode').onchange = $('imageOwn').oninput = imageChanged;
+imageChanged();
+$('imageForm').onsubmit = e => {
+  e.preventDefault();
+  if (!imageFile.file) return say('imageMsg', 'Add an image first.', true);
+  if (!sizeOk(imageSize())) return say('imageMsg', 'Type a size from 256 to 7680 pixels.', true);
+  withJob('imageMsg', $('imageWork'), async finish => {
+    const i = await finish(await api('/api/images', {method: 'POST', body: form({file: imageFile.file, size: imageSize(), mode: $('imageMode').value})}));
+    say('imageMsg', `Done in ${span(i.took)}.`);
+    await refresh(); showImage(i);
+  });
+};
+function showImage(i) {
+  const base = `/api/images/${i.id}/`, view = $('imageView');
+  const after = el('img', {src: base + 'view.jpg', alt: 'After'}), before = el('img', {className: 'was', src: base + 'before.jpg', alt: 'Before'});
+  const both = el('div', {className: 'both'}, after, before, el('div', {className: 'edge'})), box = el('div', {className: 'compare'}, both);
+  const slide = el('input', {type: 'range', min: 0, max: 100, step: .1, ariaLabel: 'Slide between before and after'});
+  slide.value = 50;
+  both.style.aspectRatio = i.to[0] + ' / ' + i.to[1];
+  const narrow = `calc(70vh * ${i.to[0] / i.to[1]})`; // so a tall picture fits the window
+  box.style.maxWidth = narrow;
+  let full = false;
+  const cut = () => both.style.setProperty('--cut', box.scrollLeft + box.clientWidth * slide.value / 100 + 'px');
+  slide.oninput = box.onscroll = cut;
+  box.onpointermove = e => { if (e.buttons || e.pointerType === 'mouse') { slide.value = (e.clientX - box.getBoundingClientRect().left) / box.clientWidth * 100; cut(); } };
+  const seg = el('div', {className: 'seg'}, ...['Whole image', 'Actual pixels'].map((t, n) => {
+    const b = el('button', {type: 'button', textContent: t, ariaPressed: String(!n)});
+    b.onclick = () => {
+      full = !!n; for (const x of seg.children) x.ariaPressed = String(x === b);
+      box.classList.toggle('full', full); box.style.maxWidth = full ? '' : narrow; after.src = base + (full ? 'after.jpg' : 'view.jpg');
+      const share = full ? 1 / devicePixelRatio : 0;
+      both.style.width = full ? i.to[0] * share + 'px' : ''; both.style.height = full ? i.to[1] * share + 'px' : '';
+      if (full) box.scrollTo((both.offsetWidth - box.clientWidth) / 2, (both.offsetHeight - box.clientHeight) / 2);
+      cut();
+    };
+    return b;
+  }));
+  const size = n => `${(n / 1e6).toFixed(1)} MB`;
+  view.replaceChildren(el('div', {className: 'row between', style: 'margin-bottom:.875rem'}, el('h2', {textContent: i.name, style: 'margin:0;overflow-wrap:anywhere'}), seg), box, slide,
+    el('div', {className: 'row between', style: 'margin-top:.25rem'}, el('span', {className: 'meta', textContent: `Before, ${pixels(i.from)}`}), el('span', {className: 'meta', textContent: `After, ${pixels(i.to)}`})),
+    ...(i.real && i.real[0] < i.from[0] ? [el('p', {className: 'hint', textContent: `This image had been enlarged before. Awazey worked from its real size, ${pixels(i.real)}.`})] : []),
+    el('div', {className: 'row', style: 'margin-top:.875rem;gap:.5rem'},
+      el('a', {href: base + 'after.png?download=true', textContent: `Download PNG, ${size(i.png)}`}), el('a', {href: base + 'after.jpg?download=true', textContent: `Download JPG, ${size(i.jpg)}`})));
+  view.dataset.id = i.id; view.hidden = false; cut();
+  view.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+addEventListener('resize', () => document.querySelector('.compare')?.onscroll());
+
+// ---- scripts ----
+const LENGTHS = {meta_ad: [15, 30, 45, 60], reel: [15, 30, 45, 60, 90], youtube: [120, 180, 300, 480, 600], post: []};
+let script = null, saving = null;
+function scriptRow(s) {
+  const del = bin('Delete ' + s.title);
+  del.onclick = async () => {
+    if (!confirm(`Delete the script "${s.title}"? This cannot be undone.`)) return;
+    try { await api('/api/scripts/' + s.id, {method: 'DELETE'}); if (script?.id === s.id) { script = null; $('scriptView').hidden = true; } await refresh(); } catch (e) { alert(e.message); }
+  };
+  const open = el('button', {type: 'button', className: 'go', textContent: 'Open'});
+  open.onclick = () => { location.hash = 'script'; showScript(s); };
+  return el('div', {className: 'clip'}, el('span', {className: 'orb'}, svg(PAGES.find(p => p[0] === 'script')[2])),
+    el('div', {className: 'grow'}, el('p', {textContent: s.title}), el('span', {className: 'meta', textContent: aboutScript(s)})), open, del);
+}
+const aboutScript = s => [s.kind_name, s.language, s.seconds && s.kind !== 'post' ? span(s.seconds) : '', s.writer === 'Claude' ? 'written by Claude' : ''].filter(Boolean).join(', ');
+function drawScripts() {
+  if (!$('scriptKind').options.length) {
+    $('scriptKind').append(...Object.entries(lib.script_kinds).map(([k, n]) => new Option(n, k)));
+    $('scriptLanguage').append(...lib.script_languages.map(n => new Option(n, n)));
+    $('scriptKind').value = remember('scriptKind') || 'reel'; $('scriptLanguage').value = remember('scriptLanguage') || 'Hinglish';
+    if (!$('scriptKind').value) $('scriptKind').value = 'reel';
+    if (!$('scriptLanguage').value) $('scriptLanguage').value = 'Hinglish';
+    kindChanged(); languageHint();
+  }
+  $('scriptList').replaceChildren(...orEmpty(lib.scripts.map(scriptRow), 'Scripts you write are saved here.')); fewer($('scriptList'), 5, 'Show more');
+  $('sopCount').textContent = lib.sop.length ? `${lib.sop.length} ${lib.sop.length === 1 ? 'file' : 'files'}` : 'Not added yet';
+  $('sopList').replaceChildren(...lib.sop.map(s => {
+    const del = el('button', {type: 'button', className: 'link', textContent: 'Remove'});
+    del.onclick = async () => {
+      if (!confirm(`Remove "${s.name}"? New scripts will no longer follow it. Your own file stays where it is.`)) return;
+      try { await api('/api/sop/' + s.id, {method: 'DELETE'}); await refresh(); } catch (e) { say('sopMsg', e.message, true); }
+    };
+    return el('div', {className: 'clip'}, el('div', {className: 'grow'}, el('p', {textContent: s.name}), el('span', {className: 'meta', textContent: `${s.words.toLocaleString()} words read`})),
+      el('a', {href: '/api/sop/' + s.id, target: '_blank', textContent: 'View'}), del);
+  }));
+}
+function languageHint() {
+  const language = $('scriptLanguage').value, sure = !language || lib.script_sure.includes(language);
+  $('scriptLanguageHint').hidden = sure;
+  $('scriptLanguageHint').textContent = sure ? '' : `The writer on this computer makes mistakes in ${language}. Ask Claude to write it, or have a ${language} speaker read it first.`;
+}
+const guessScript = guess($('scriptForm').querySelector('.primary'), () => $('scriptKind').value && {kind: 'script', script: $('scriptKind').value, language: $('scriptLanguage').value || 'Hinglish', seconds: +$('scriptSeconds').value || (improving() ? Math.min(900, Math.max(5, Math.round($('own').value.split(/\s+/).length / 2.3))) : 30)});
+function kindChanged() {
+  const kind = $('scriptKind').value, lengths = LENGTHS[kind], was = +$('scriptSeconds').value;
+  $('scriptLong').hidden = !lengths.length;
+  $('scriptSeconds').replaceChildren(...(improving() ? [new Option('Same as my script', 0)] : []), ...lengths.map(n => new Option(n < 120 ? plural(n) : `${n / 60} minutes`, n)));
+  if (lengths.length) $('scriptSeconds').value = lengths.includes(was) ? was : improving() ? 0 : lengths[1];
+  remember('scriptKind', kind); guessScript();
+}
+const improving = () => !$('ownBox').hidden;
+/** Own script: the language and length may stay as they are in it. */
+function startFrom(own) {
+  if (own === improving()) return;
+  $('ownBox').hidden = !own; $('ideaBox').hidden = own;
+  [...$('scriptFrom').children].forEach((b, i) => b.setAttribute('aria-pressed', own === !!i));
+  $('scriptForm').querySelector('.primary').textContent = own ? 'Improve script' : 'Write script';
+  if (own) { $('scriptLanguage').prepend(new Option('Same as my script', '')); $('scriptLanguage').value = ''; }
+  else { $('scriptLanguage').options[0].remove(); $('scriptLanguage').value = remember('scriptLanguage') || 'Hinglish'; }
+  say('scriptMsg', ''); kindChanged(); languageHint();
+  if (own) $('scriptSeconds').value = 0;
+}
+[...$('scriptFrom').children].forEach((b, i) => b.onclick = () => startFrom(!!i));
+$('own').oninput = guessScript;
+$('scriptKind').onchange = kindChanged;
+$('scriptLanguage').onchange = () => { if ($('scriptLanguage').value) remember('scriptLanguage', $('scriptLanguage').value); languageHint(); guessScript(); };
+$('scriptSeconds').onchange = guessScript;
+$('scriptForm').onsubmit = e => {
+  e.preventDefault();
+  const own = improving();
+  if (!$(own ? 'own' : 'idea').value.trim()) return say('scriptMsg', own ? 'Paste your script first.' : 'Type your idea first.', true);
+  withJob('scriptMsg', $('scriptWork'), async finish => {
+    const s = await finish(await post('/api/scripts', {idea: $(own ? 'ownWish' : 'idea').value, own: own ? $('own').value : '', kind: $('scriptKind').value, language: $('scriptLanguage').value, seconds: +$('scriptSeconds').value || (own ? 0 : 30)}));
+    say('scriptMsg', `Done in ${span(s.took)}.`);
+    await refresh(); showScript(lib.scripts.find(x => x.id === s.id));
+  });
+};
+$('changeForm').lastElementChild.append(svg('M10 16V4M5 9l5-5 5 5'));
+$('changeIdeas').append(...['Write it in English', 'Make it shorter', 'Stronger hooks', 'More emotional', 'Only the voice-over'].map(t => {
+  const b = el('button', {type: 'button', textContent: t}); b.onclick = () => { $('change').value = t; $('change').focus(); }; return b;
+}));
+$('scriptBack').onclick = () => { const was = lib.scripts.find(s => s.id === script.from); if (was) showScript(was); };
+$('changeForm').onsubmit = e => {
+  e.preventDefault();
+  if (!$('change').value.trim()) return say('changeMsg', 'Say what it should do first.', true);
+  withJob('changeMsg', $('changeWork'), async finish => {
+    await keepEdits();
+    const s = await finish(await post('/api/scripts', {idea: $('change').value, change: script.id}));
+    $('change').value = '';
+    await refresh(); showScript(lib.scripts.find(x => x.id === s.id));
+    say('changeMsg', 'Saved as a new script. The earlier version is kept too.');
+  });
+};
+function showScript(s) {
+  keepEdits();
+  script = s;
+  $('scriptTitle').textContent = s.title; $('scriptAbout').textContent = aboutScript(s);
+  $('scriptText').value = s.text; $('scriptSaved').textContent = ''; say('changeMsg', '');
+  $('scriptSpeak').hidden = !s.spoken; drawCheck(s);
+  $('scriptNotes').hidden = !s.notes; $('scriptNotes').lastElementChild.textContent = s.notes || '';
+  $('scriptBack').hidden = !lib.scripts.some(x => x.id === s.from);
+  $('scriptView').hidden = false;
+  $('scriptView').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+function drawCheck(s) {
+  $('scriptLost').hidden = !s.lost.length;
+  $('scriptLost').textContent = `In your script but not in this one: ${s.lost.join(', ')}.`;
+  const weak = s.writer !== 'Claude' && !lib.script_sure.includes(s.language);
+  $('scriptCheck').hidden = !s.check.length && !weak;
+  $('scriptCheck').textContent = [s.check.length ? `Check before you use it. Not in what you gave or your SOP, or misspelt: ${s.check.join(', ')}.` : '',
+    weak ? `The writer on this computer makes mistakes in ${s.language}, so have a ${s.language} speaker read it first.` : ''].filter(Boolean).join(' ');
+}
+/** Saves what was typed into the script. It also runs by itself a moment after typing stops. */
+async function keepEdits() {
+  clearTimeout(saving);
+  const s = script, text = $('scriptText').value;
+  if (!s || !text.trim() || text === s.text) return;
+  try {
+    const kept = await api('/api/scripts/' + s.id, {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})});
+    Object.assign(s, kept); const known = lib.scripts.find(x => x.id === s.id); if (known) Object.assign(known, kept);
+    if (script === s) { $('scriptSaved').textContent = 'Changes saved'; $('scriptSpeak').hidden = !s.spoken; drawCheck(s); }
+  } catch (e) { if (script === s) $('scriptSaved').textContent = 'Not saved: ' + e.message; }
+}
+$('scriptText').oninput = () => { $('scriptSaved').textContent = ''; clearTimeout(saving); saving = setTimeout(keepEdits, 800); };
+$('scriptSpeak').onclick = async () => {
+  await keepEdits();
+  $('text').value = script.spoken.slice(0, lib.max_text); $('text').oninput(); location.hash = 'speech';
+};
+$('scriptCopy').onclick = async () => { try { await navigator.clipboard.writeText($('scriptText').value); $('scriptSaved').textContent = 'Copied'; } catch { $('scriptText').select(); } };
+$('scriptDownload').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(new Blob([$('scriptText').value], {type: 'text/plain;charset=utf-8'})), download: script.title.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.txt'});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('sopPick').onclick = () => $('sopFile').click();
+$('sopFile').onchange = async () => {
+  const file = $('sopFile').files[0]; if (!file) return;
+  $('sopPick').disabled = true; say('sopMsg', 'Reading the file');
+  try { await api('/api/sop', {method: 'POST', body: form({file})}); say('sopMsg', ''); await refresh(); guessScript(); }
+  catch (e) { say('sopMsg', e.message, true); }
+  $('sopPick').disabled = false; $('sopFile').value = '';
+};
+
+// ---- one project ----
+async function openProject(id) {
+  project = await api('/api/projects/' + id);
+  if (project.kind === 'video') return openVideo(project);
+  const p = project, base = '/api/projects/' + p.id, dub = p.kind === 'dub';
+  const stamp = '?t=' + Math.round(p.made || p.created);
+  const back = el('a', {className: 'go', href: '#' + HOME[p.kind], textContent: `All ${{dub: 'dubs', transcript: 'transcripts', clean: 'cleaned files'}[p.kind]}`});
+  const media = el(p.video ? 'video' : 'audio', {src: base + (p.output ? '/output' + stamp : '/source'), controls: true, preload: 'metadata', playsInline: true});
+  if (!p.video) media.style.width = '100%';
+  const left = el('div', {className: 'panel'}, media);
+  if (dub && p.output || p.kind === 'clean') {
+    const seg = el('div', {className: 'seg', style: 'margin-top:.875rem'}, ...[['output', dub ? 'Dubbed' : p.enhanced ? 'Enhanced' : 'Cleaned'], ['source', 'Original']].map(([k, t], i) => {
+      const b = el('button', {type: 'button', textContent: t, ariaPressed: String(!i)});
+      b.onclick = () => { const at = media.currentTime, on = !media.paused; media.src = base + '/' + k + stamp; media.currentTime = at; if (on) media.play(); for (const x of seg.children) x.ariaPressed = String(x === b); };
+      return b;
+    }));
+    left.append(seg);
+  }
+  const links = el('div', {className: 'row', style: 'margin-top:1rem;gap:.5rem'});
+  const link = (t, path) => links.append(el('a', {href: base + path, textContent: t}));
+  if (p.output) link(p.video ? 'Download video' : 'Download audio', '/output?download=true');
+  if (dub) { link('Subtitles, ' + cap(p.target), '/subtitles.srt?download=true&words=translation'); link('Subtitles, original', '/subtitles.srt?download=true'); }
+  if (p.kind === 'transcript') { link('Subtitles (SRT)', '/subtitles.srt?download=true'); link('Subtitles (VTT)', '/subtitles.vtt?download=true'); link('Text file', '/text.txt?download=true'); }
+  left.append(links);
+  if (p.kind === 'clean') left.append(...p.background ? [el('h2', {textContent: 'Background', style: 'margin:1.5rem 0 .625rem'}), el('audio', {src: base + '/background' + stamp, controls: true, preload: 'metadata', style: 'width:100%'}),
+    el('div', {className: 'row', style: 'margin-top:.875rem'}, el('a', {href: base + '/background?download=true', textContent: 'Download background'})),
+    el('p', {className: 'hint', textContent: 'Everything that was taken out, music and noise together. A trace of the voice can remain.'})] : [el('p', {className: 'hint', textContent: 'There was almost no background sound, so there is no background file.'})]);
+  if (p.cut) left.append(el('p', {className: 'hint', textContent: 'The speech was longer than the video, so its end is missing.'}));
+  const head = el('div', {className: 'head'}, el('h1', {textContent: p.name, style: 'overflow-wrap:anywhere'}), back);
+  if (p.kind === 'clean') return $('project').replaceChildren(head, el('div', {style: 'max-width:52rem'}, left));
+
+  // Lines save themselves shortly after typing stops.
+  let timer;
+  const save = async () => { clearTimeout(timer); timer = null; await api(base, {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({lines: p.segments.map(s => ({text: s.text, translation: s.translation}))})}); };
+  const edited = () => { clearTimeout(timer); timer = setTimeout(() => save().then(() => say('projectMsg', 'Saved.'), e => say('projectMsg', e.message, true)), 700); };
+  const field = (s, key, label) => { const t = el('textarea', {value: s[key] || '', rows: 2, ariaLabel: label}); t.oninput = () => { s[key] = t.value; edited(); }; return t; };
+  const rows = p.segments.map(s => {
+    const at = el('button', {type: 'button', className: 'link', textContent: clock(s.start), ariaLabel: 'Play from ' + clock(s.start)});
+    at.onclick = () => { media.currentTime = s.start; media.play(); };
+    const row = el('div', {className: 'line' + (dub ? '' : ' one')}, at, field(s, 'text', 'Original words'), ...(dub ? [field(s, 'translation', cap(p.target))] : []));
+    if (dub && s.speed > 1.25) row.append(el('p', {className: 'hint', textContent: `Spoken ${s.speed.toFixed(1)} times faster to fit. Shorten this line for a calmer read.`}));
+    return row;
+  });
+  const lines = el('div', {className: 'panel'}, el('h2', {textContent: dub ? 'Lines' : 'Transcript'}),
+    el('p', {className: 'hint', textContent: dub ? `${CODES[p.language] || 'Original'} on the left, ${cap(p.target)} on the right. Fix anything that sounds wrong before you make the dub.${p.target === 'kannada' ? ' Kannada translations often get a word wrong, so have a Kannada speaker read them first.' : ''}` : 'Fix any mistakes here. Downloads use your corrected words.'}), ...rows);
+  const msg = el('p', {className: 'msg', id: 'projectMsg', role: 'status'}), box = el('div', {className: 'working', hidden: true, id: 'projectWork'});
+  if (!dub) { left.append(msg); left.classList.add('sticky'); return $('project').replaceChildren(head, el('div', {className: 'cols', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))'}, left, lines)); }
+
+  let voice = p.voice && (p.voice === 'original' || voiceOf(p.voice)) ? p.voice : 'original';
+  const pick = el('button', {type: 'button', className: 'pick'}), original = el('button', {type: 'button', className: 'link', textContent: "Use the original speaker's voice"});
+  const showVoice = () => { const v = voiceOf(voice); fillPick(pick, v ? v.name : 'Original speaker', v ? v.about : 'Copied from this recording'); original.hidden = voice === 'original'; };
+  pick.onclick = () => choose(id => { voice = id; showVoice(); guessDub(); });
+  original.onclick = () => { voice = 'original'; showVoice(); guessDub(); };
+  showVoice();
+  const under = el('div', {className: 'field slide'}), even = el('div', {className: 'field slide'});
+  const background = slider(under, {label: 'Original sound under the new voice', min: 0, max: .5, step: .05, value: 0, low: 'Silent', high: 'Half', show: percent});
+  const steady = slider(even, STABILITY);
+  const consent = el('input', {type: 'checkbox'});
+  const target = el('select', {ariaLabel: 'Dub into'}, ...Object.values(CODES).map(n => new Option(n, n.toLowerCase()))); target.value = p.target;
+  const again = el('button', {type: 'button', id: 'retranslate', textContent: 'Translate again'});
+  again.onclick = () => { if (confirm('Translate every line again? Your changes to the translation will be replaced.')) withJob('projectMsg', box, async finish => { if (timer) await save(); await finish(await post(base + '/translate', {target: target.value})); await refresh(); await openProject(p.id); }); };
+  const go = el('button', {type: 'button', className: 'primary', textContent: p.output ? 'Make the dub again' : 'Make the dub'});
+  go.onclick = () => {
+    if (voice === 'original' && !consent.checked) return say('projectMsg', 'Confirm that the speaker is an adult who agreed to this.', true);
+    withJob('projectMsg', box, async finish => {
+      if (timer) await save();
+      const done = await finish(await post(base + '/dub', {voice, background: background.value, stability: steady.value, consent: consent.checked}));
+      await refresh(); await openProject(p.id);
+      say('projectMsg', done.rushed ? `Done. ${done.rushed} ${done.rushed === 1 ? 'line is' : 'lines are'} spoken fast to fit, marked below.` : 'Done.');
+    });
+  };
+  const options = el('div', {className: 'panel'}, el('div', {className: 'field'}, el('span', {className: 'label', textContent: 'Voice'}), pick, original,
+      el('p', {className: 'hint', textContent: 'One voice speaks every line, even if several people talk.'})), under, even,
+    el('label', {className: 'check'}, consent, el('span', {textContent: 'The speaker is an adult and has agreed to this. If it is me, I agree.'})),
+    go, box, msg, el('div', {className: 'row', style: 'margin-top:.5rem'}, target, again));
+  target.style.width = 'auto';
+  const guessDub = guess(go, () => ({kind: 'dub', project: p.id, voice}));
+  $('project').replaceChildren(head, el('div', {className: 'cols', style: 'margin-bottom:1.25rem'}, left, options), lines);
+}
+
+// ---- cloning ----
+// Any format the browser can play becomes WAV here, so no converter is needed.
+async function toWav(blob) {
+  const ctx = new AudioContext({sampleRate: 24000}); // keeps long recordings small
+  try {
+    const a = await ctx.decodeAudioData(await blob.arrayBuffer());
+    const n = a.length, out = new DataView(new ArrayBuffer(44 + n * 2));
+    const text = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+    text(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); text(8, 'WAVEfmt '); out.setUint32(16, 16, true);
+    out.setUint16(20, 1, true); out.setUint16(22, 1, true); out.setUint32(24, a.sampleRate, true);
+    out.setUint32(28, a.sampleRate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+    text(36, 'data'); out.setUint32(40, n * 2, true);
+    const chans = Array.from({length: a.numberOfChannels}, (_, i) => a.getChannelData(i));
+    for (let i = 0; i < n; i++) {
+      let s = 0; for (const c of chans) s += c[i];
+      out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s / chans.length)) * 32767, true);
+    }
+    return {blob: new Blob([out], {type: 'audio/wav'}), seconds: a.duration};
+  } finally { ctx.close(); }
+}
+
+function showPart(n) {
+  part = n;
+  const o = sample.options[n];
+  $('sample').src = `/api/samples/${sample.id}/${o.n}.wav`; $('sample').hidden = $('cloneRest').hidden = false;
+  $('transcript').value = o.transcript;
+  $('section').textContent = sample.total - o.seconds > 2 ? `${Math.round(o.seconds)} seconds from ${clock(o.start)}, out of ${span(sample.total)}` : '';
+  $('another').hidden = sample.options.length < 2;
+}
+$('another').onclick = () => showPart((part + 1) % sample.options.length);
+
+function clearSample() {
+  sample = null; $('sample').hidden = $('cloneRest').hidden = true; $('sample').removeAttribute('src');
+  $('transcript').value = $('section').textContent = ''; $('another').hidden = true;
+}
+
+const upload = blob => { const f = new FormData(); f.append('audio', blob, 'sample'); f.append('clean', $('cloneClean').checked); return api('/api/samples', {method: 'POST', body: f}); };
+
+let lastSample = null;
+function setSample(blob, recorded) {
+  lastSample = [blob, recorded];
+  withJob('cloneMsg', $('cloneWork'), async () => {
+    clearSample();
+    let result;
+    try { result = await upload(recorded ? (await toWav(blob)).blob : blob); }
+    catch (e) {
+      // The Mac cannot open some web formats, but the browser usually can.
+      if (recorded || !/could not be read/.test(e.message)) throw e.name === 'EncodingError' ? new Error('That recording could not be read. Try again.') : e;
+      let wav; try { wav = await toWav(blob); } catch { throw e; }
+      result = await upload(wav.blob);
+    }
+    sample = result; showPart(0);
+    say('cloneMsg', 'Sample ready. Listen to it and check the words.');
+  });
+}
+$('cloneClean').onchange = () => { if (sample && lastSample) setSample(...lastSample); }; // hear it with and without
+const cloneFile = dropBox('pick', 'Choose a recording', 'Drop it here or click to choose', 'audio/*');
+cloneFile.change = () => { if (cloneFile.file) setSample(cloneFile.file); };
+const mic = (title, hint) => $('record').replaceChildren(svg('M10 3a2.300 2.300 0 0 1 2.300 2.300v4a2.300 2.300 0 0 1-4.600 0v-4A2.300 2.300 0 0 1 10 3M5.500 9.500a4.500 4.500 0 0 0 9 0M10 14v3'), el('strong', {textContent: title}), el('span', {className: 'meta', textContent: hint}));
+const micReady = () => mic('Record now', 'Speak for 10 seconds or more');
+micReady();
+
+$('record').onclick = async () => {
+  if (working) return;
+  if (recorder) return recorder.stop();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); }
+  catch { return say('cloneMsg', 'The microphone is blocked. Allow it in your browser, or choose a file.', true); }
+  const parts = [], began = Date.now();
+  recorder = new MediaRecorder(stream);
+  mic('Stop recording', 'Listening'); cloneFile.clear(); $('pick').disabled = $('save').disabled = true;
+  const timer = setInterval(() => {
+    say('cloneMsg', `Recording, ${clock((Date.now() - began) / 1000)}`);
+  }, 250);
+  recorder.ondataavailable = e => parts.push(e.data);
+  recorder.onstop = () => {
+    clearInterval(timer); stream.getTracks().forEach(t => t.stop());
+    const type = recorder.mimeType; recorder = null;
+    micReady(); $('pick').disabled = $('save').disabled = false;
+    setSample(new Blob(parts, {type}), true);
+  };
+  recorder.start();
+};
+
+$('cloneForm').onsubmit = e => {
+  e.preventDefault();
+  if (!sample) return say('cloneMsg', 'Record or choose a voice sample first.', true);
+  if (!$('name').value.trim()) return say('cloneMsg', 'Give the voice a name.', true);
+  if (!$('consent').checked) return say('cloneMsg', 'Confirm that you have permission to clone this voice.', true);
+  withJob('cloneMsg', $('cloneWork'), async () => {
+    const v = await api('/api/voices', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({sample: sample.id, section: sample.options[part].n, name: $('name').value, transcript: $('transcript').value, consent: true})});
+    $('cloneForm').reset(); clearSample(); cloneFile.clear();
+    await refresh(); setVoice(v.id);
+    say('cloneMsg', `${v.name} is saved and chosen under Text to speech.`);
+  });
+};
+
+// ---- made-up voices ----
+const DESIGNS = ['Warm Indian woman in her thirties, calm and friendly, like a trusted advisor', 'Deep older man, slow and serious, like a film trailer',
+  'Young Indian man, fast and excited, like a cricket commentator', 'Soft-spoken grandmother telling a bedtime story'];
+let designs = null, picked = 0;
+enhancer($('designAbout'), 'design', 'designMsg');
+$('designIdeas').append(...DESIGNS.map(i => { const b = el('button', {type: 'button', textContent: i}); b.onclick = () => { $('designAbout').value = i; $('designAbout').focus(); }; return b; }));
+fewer($('designIdeas'), 2, 'More ideas');
+function showDesigns() {
+  $('designSave').hidden = !designs;
+  if (!designs) return;
+  $('designOptions').replaceChildren(...designs.options.map((o, i) => {
+    const input = el('input', {type: 'radio', name: 'design', checked: i === picked, ariaLabel: `Choose voice ${i + 1}`});
+    input.onchange = () => picked = i;
+    return el('div', {className: 'voice'}, orb(`/api/samples/${designs.id}/${o.n}.wav`, `Voice ${i + 1}`, o.designed),
+      el('div', {className: 'grow'}, el('strong', {textContent: `Voice ${i + 1}`}), el('span', {className: 'meta', textContent: plural(o.seconds)})), input);
+  }));
+}
+$('designText').oninput = guess($('designForm').querySelector('.primary'), () => ({kind: 'design', text: $('designText').value}));
+$('designForm').onsubmit = e => {
+  e.preventDefault();
+  withJob('designMsg', $('designWork'), async finish => {
+    $('player').pause(); designs = null; showDesigns();
+    designs = await finish(await post('/api/designs', {about: $('designAbout').value, text: $('designText').value, language: $('designLanguage').value}));
+    picked = 0; showDesigns();
+    say('designMsg', 'Listen to all three, pick one and save it.');
+  });
+};
+$('designSave').onsubmit = async e => {
+  e.preventDefault();
+  if (!$('designName').value.trim()) return say('designSaved', 'Give the voice a name.', true);
+  try {
+    const v = await post('/api/voices', {sample: designs.id, section: designs.options[picked].n, name: $('designName').value});
+    designs = null; showDesigns(); $('designName').value = ''; say('designSaved', '');
+    await refresh(); setVoice(v.id);
+    say('designMsg', `${v.name} is saved and chosen under Text to speech. It can speak Hindi too.`);
+  } catch (e) { say('designSaved', e.message, true); }
+};
+
+// ---- start ----
+chosen = remember('voice') || 'ryan';
+$('text').value = remember('text') || '';
+(async () => {
+  try { await refresh(); } catch (e) { $('recent').replaceChildren(el('p', {className: 'msg bad', textContent: e.message})); }
+  $('tags').append(...lib.tags.map(t => { const b = el('button', {type: 'button', textContent: t}); b.onclick = () => { const x = $('text'); x.setRangeText(`[${t}] `, x.selectionStart, x.selectionEnd, 'end'); x.focus(); x.oninput(); }; return b; }));
+  fewer($('tags'), 7, 'More feelings');
+  await route();
+  catchUp();
+})();
+</script>
+</body>
+</html>

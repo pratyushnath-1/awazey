@@ -1,0 +1,319 @@
+[
+ {
+  "key": "voices",
+  "name": "English voices and cloning",
+  "models": [
+   {
+    "folder": "Qwen3-TTS-12Hz-1.7B-Base-8bit",
+    "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+    "revision": "e7dd0585652209fa0d7783659aad4e8a324de11c",
+    "files": {
+     "model.safetensors": 2417320525,
+     "tokenizer_config.json": 7344,
+     "config.json": 5522,
+     "generation_config.json": 245,
+     "README.md": 1026,
+     "merges.txt": 1671839,
+     ".gitattributes": 1519,
+     "vocab.json": 2776833,
+     "model.safetensors.index.json": 78070,
+     "preprocessor_config.json": 127,
+     "speech_tokenizer/model.safetensors": 682293092,
+     "speech_tokenizer/config.json": 2336,
+     "speech_tokenizer/configuration.json": 76,
+     "speech_tokenizer/preprocessor_config.json": 234
+    }
+   },
+   {
+    "folder": "Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit",
+    "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit",
+    "revision": "41d3337e8b7f2843a75841595fc14e4b9a7a4b96",
+    "files": {
+     "model.safetensors": 2393308931,
+     "tokenizer_config.json": 7344,
+     "config.json": 6058,
+     "generation_config.json": 245,
+     "README.md": 1118,
+     "merges.txt": 1671839,
+     ".gitattributes": 1519,
+     "vocab.json": 2776833,
+     "model.safetensors.index.json": 71786,
+     "preprocessor_config.json": 127,
+     "speech_tokenizer/model.safetensors": 682293092,
+     "speech_tokenizer/config.json": 2336,
+     "speech_tokenizer/configuration.json": 76,
+     "speech_tokenizer/preprocessor_config.json": 234
+    }
+   }
+  ],
+  "bytes": 6184300326
+ },
+ {
+  "key": "hindi",
+  "name": "Hindi and other Indian voices and cloning",
+  "models": [
+   {
+    "folder": "maya2-native",
+    "repo": "maya-research/maya2-native",
+    "revision": "87a83efdd6551e038246b6b37836a6264713eec3",
+    "files": {
+     "llms.txt": 2816,
+     "AGENT_GUIDE.md": 9291,
+     "LICENSE": 10140,
+     "model-00001-of-00002.safetensors": 5000017272,
+     "maya3_config.json": 1333,
+     "config.json": 331,
+     "model-discovery.json": 10197,
+     "README.md": 40138,
+     ".gitattributes": 2448,
+     "model-00002-of-00002.safetensors": 4862496,
+     "model.safetensors.index.json": 56957,
+     "voices/voices.json": 6013,
+     "backbone/tokenizer_config.json": 159,
+     "backbone/config.json": 1418,
+     "backbone/tokenizer.json": 16103051,
+     "backbone/generation_config.json": 165
+    }
+   },
+   {
+    "folder": "maya2-codec",
+    "repo": "kyutai/moshiko-pytorch-bf16",
+    "revision": "2bfc9ae6e89079a5cc7ed2a68436010d91a3d289",
+    "files": {
+     "tokenizer-e351c8d8-checkpoint125.safetensors": 384644900
+    }
+   },
+   {
+    "folder": "maya2-speaker",
+    "repo": "aufklarer/SpeechBrain-ECAPA-VoxCeleb-20M-MLX",
+    "revision": "e749e6e08557f4a3ceb6ce3bf6f0b79efe592a77",
+    "files": {
+     "model.safetensors": 41637032,
+     "mlx_model.py": 8614,
+     "LICENSE": 11357,
+     "requirements.txt": 44,
+     "config.json": 3076,
+     "frontend.py": 3482,
+     "README.md": 2784,
+     "artifact_manifest.json": 301,
+     "validation.json": 1583,
+     ".gitattributes": 1519
+    }
+   }
+  ],
+  "bytes": 5447438917
+ },
+ {
+  "key": "video",
+  "name": "Subtitles, video studio and speech to text",
+  "models": [
+   {
+    "folder": "whisper-large-v3-turbo-asr-fp16",
+    "repo": "mlx-community/whisper-large-v3-turbo-asr-fp16",
+    "revision": "624c19c9af5603fa73b83bce14d4aeea96156d18",
+    "files": {
+     "model.safetensors": 1613977443,
+     "added_tokens.json": 34648,
+     "tokenizer_config.json": 282843,
+     "special_tokens_map.json": 2186,
+     "config.json": 1301,
+     "tokenizer.json": 2710337,
+     "generation_config.json": 3772,
+     "normalizer.json": 52666,
+     "README.md": 1057,
+     "merges.txt": 493869,
+     ".gitattributes": 1519,
+     "vocab.json": 1036558,
+     "model.safetensors.index.json": 37633,
+     "preprocessor_config.json": 340
+    }
+   },
+   {
+    "folder": "small",
+    "repo": "opencv/face_detection_yunet",
+    "revision": "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310",
+    "files": {
+     "face_detection_yunet_2023mar.onnx": 232589
+    }
+   },
+   {
+    "folder": "small",
+    "repo": "opencv/human_segmentation_pphumanseg",
+    "revision": "e876e63603f6c65c1a22576bfd5fc7c07ecf9eb9",
+    "files": {
+     "human_segmentation_pphumanseg_2023mar.onnx": 6163938
+    }
+   }
+  ],
+  "bytes": 1625032699
+ },
+ {
+  "key": "noise",
+  "name": "Remove noise",
+  "models": [
+   {
+    "folder": "MossFormer2_SE_48K_MLX",
+    "repo": "starkdmi/MossFormer2_SE_48K_MLX",
+    "revision": "ccd0ded00e26f38e9f5b0ba21608aa6a0bcd6434",
+    "files": {
+     "model_fp32.safetensors": 221178088,
+     "model_int8.safetensors": 90089394,
+     "model_int4.safetensors": 67282702,
+     "model_fp16.safetensors": 110652628,
+     "README.md": 279,
+     ".gitattributes": 1519,
+     "model_int6.safetensors": 78686048
+    }
+   }
+  ],
+  "bytes": 567890658
+ },
+ {
+  "key": "translate",
+  "name": "Dubbing and translated subtitles",
+  "models": [
+   {
+    "folder": "translategemma-4b-it-4bit",
+    "repo": "mlx-community/translategemma-4b-it-4bit",
+    "revision": "5788ec08c047f3f2e17808101b8d9566ac930d58",
+    "files": {
+     "model.safetensors": 2183295977,
+     "added_tokens.json": 35,
+     "tokenizer_config.json": 1155413,
+     "special_tokens_map.json": 662,
+     "config.json": 2815,
+     "tokenizer.json": 33384568,
+     "generation_config.json": 128,
+     "tokenizer.model": 4689074,
+     "README.md": 1209,
+     "chat_template.jinja": 16982,
+     ".gitattributes": 1570,
+     "model.safetensors.index.json": 79768
+    }
+   }
+  ],
+  "bytes": 2222628201
+ },
+ {
+  "key": "writer",
+  "name": "Script writer and prompt enhance",
+  "models": [
+   {
+    "folder": "gemma-4-12B-it-MLX-4bit",
+    "repo": "lmstudio-community/gemma-4-12B-it-MLX-4bit",
+    "revision": "f45bda5639cf187cd5f127a5484813f5f1e3a6ad",
+    "files": {
+     "tokenizer_config.json": 21881,
+     "model-00001-of-00002.safetensors": 5351756598,
+     "config.json": 5894,
+     "tokenizer.json": 32169626,
+     "processor_config.json": 868,
+     "generation_config.json": 260,
+     "README.md": 2267,
+     "chat_template.jinja": 17466,
+     "model-00002-of-00002.safetensors": 1389282881,
+     "model.safetensors.index.json": 135329
+    }
+   }
+  ],
+  "bytes": 6773393070
+ },
+ {
+  "key": "design",
+  "name": "Design a voice",
+  "models": [
+   {
+    "folder": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "revision": "f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee",
+    "files": {
+     "model.safetensors": 2393308931,
+     "tokenizer_config.json": 7344,
+     "config.json": 5437,
+     "generation_config.json": 245,
+     "README.md": 1068,
+     "merges.txt": 1671839,
+     ".gitattributes": 1519,
+     "vocab.json": 2776833,
+     "model.safetensors.index.json": 71786,
+     "preprocessor_config.json": 127,
+     "speech_tokenizer/model.safetensors": 682293092,
+     "speech_tokenizer/config.json": 2336,
+     "speech_tokenizer/configuration.json": 76,
+     "speech_tokenizer/preprocessor_config.json": 234
+    }
+   }
+  ],
+  "bytes": 3080140867
+ },
+ {
+  "key": "sounds",
+  "name": "Sound effects and music",
+  "models": [
+   {
+    "folder": "stable-audio-3-small-sfx",
+    "repo": "mlx-community/stable-audio-3-small-sfx",
+    "revision": "ca6c38718d27cd2b446a4661c8851f1f3d0a3870",
+    "files": {
+     "model.safetensors": 2270379240,
+     "config.json": 10446,
+     "README.md": 2106,
+     ".gitattributes": 1586,
+     "model.safetensors.index.json": 62251,
+     "model_config.json": 10454,
+     "t5gemma-b-b-ul2/model.safetensors": 1183022944,
+     "t5gemma-b-b-ul2/tokenizer_config.json": 46437,
+     "t5gemma-b-b-ul2/special_tokens_map.json": 636,
+     "t5gemma-b-b-ul2/config.json": 2540,
+     "t5gemma-b-b-ul2/tokenizer.json": 34362429,
+     "t5gemma-b-b-ul2/generation_config.json": 156,
+     "t5gemma-b-b-ul2/tokenizer.model": 4241003
+    }
+   },
+   {
+    "folder": "stable-audio-3-small-music",
+    "repo": "mlx-community/stable-audio-3-small-music",
+    "revision": "48bf34ca57d6f5a2e37282602066210dc6ff3eac",
+    "files": {
+     "model.safetensors": 2270379240,
+     "config.json": 10333,
+     "README.md": 2112,
+     ".gitattributes": 1586,
+     "model.safetensors.index.json": 62251,
+     "model_config.json": 10341
+    }
+   }
+  ],
+  "bytes": 5762608091
+ },
+ {
+  "key": "upscale",
+  "name": "Image upscaler",
+  "models": [
+   {
+    "folder": "seedvr2-3b-4bit",
+    "repo": "AbstractFramework/seedvr2-3b-4bit",
+    "revision": "9b2f6c3c1b1b4548c66f302ec5a4cd3cd9937eb5",
+    "files": {
+     "README.md": 2562,
+     "transformer/1.safetensors": 89397016,
+     "transformer/0.safetensors": 2144602223,
+     "transformer/model.safetensors.index.json": 73103,
+     "vae/0.safetensors": 498312006,
+     "vae/model.safetensors.index.json": 17767
+    }
+   },
+   {
+    "folder": "Real-ESRGAN-x4plus",
+    "repo": "mlx-community/Real-ESRGAN-x4plus",
+    "revision": "16c284e716eeec6a5634154c813b9148d35e8ea8",
+    "files": {
+     "model.safetensors": 33461689,
+     "config.json": 324,
+     "README.md": 1135
+    }
+   }
+  ],
+  "bytes": 2765867825
+ }
+]

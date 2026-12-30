@@ -1,0 +1,10 @@
+.venv/
+models/
+data/
+__pycache__/
+*.pyc
+.DS_Store
+tools/faces
+tools/person
+tools/enhance
+*.log
