@@ -7,7 +7,7 @@ function Picture($name) {
   [System.Drawing.Graphics]::FromImage($image).CopyFromScreen($all.Location, [System.Drawing.Point]::Empty, $all.Size)
   $image.Save((Join-Path (Get-Location) $name), [System.Drawing.Imaging.ImageFormat]::Png)
 }
-function Answers { try { Invoke-RestMethod http://localhost:7860/api/home -TimeoutSec 2 | Out-Null; $true } catch { $false } }
+function Answers { try { Invoke-RestMethod http://127.0.0.1:7860/api/home -TimeoutSec 2 | Out-Null; $true } catch { $false } }
 $icon = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Awazey.lnk'
 if (-not (Test-Path $icon)) { throw 'There is no icon on the Desktop.' }
 if (Answers) { throw 'Something is already running on port 7860.' }
@@ -30,7 +30,7 @@ Start-Process $icon; Start-Sleep 6  # a second click shows the same Awazey again
 $servers = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'server\.py' -and $_.Name -like 'python*' })
 "Servers after a second click: $($servers.Count)"
 if (-not (Answers)) { throw 'Awazey stopped after a second click.' }
-try { Invoke-WebRequest http://localhost:7861/ -TimeoutSec 2 | Out-Null; throw 'A second Awazey was started.' } catch { if ("$_" -like '*second Awazey*') { throw } }
+try { Invoke-WebRequest http://127.0.0.1:7861/ -TimeoutSec 2 | Out-Null; throw 'A second Awazey was started.' } catch { if ("$_" -like '*second Awazey*') { throw } }
 foreach ($n in 1..5) {
   $open = Get-Process msedge, chrome -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like '*Awazey*' } | Select-Object -First 1
   if (-not $open) { break }

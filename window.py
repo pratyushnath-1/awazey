@@ -66,7 +66,7 @@ def serve() -> int:
     except RuntimeError:
         print("failed", flush=True)
         return 1
-    print(f"http://localhost:{port}/?window", flush=True)
+    print(f"http://127.0.0.1:{port}/?window", flush=True)
     if server:
         threading.Thread(target=lambda: (server.wait(), os._exit(1)), daemon=True).start()
     sys.stdin.buffer.read()  # until the app that asked goes away
@@ -144,7 +144,7 @@ def main() -> int:
         hide()
         tell("Awazey did not start. Run the installer again. If that does not help, send the file data/app.log to the person who gave you Awazey.")
         return 1
-    address, program, profile = f"http://localhost:{port}/?window", browser(), DATA / "window"
+    address, program, profile = f"http://127.0.0.1:{port}/?window", browser(), DATA / "window"
     if program:
         subprocess.Popen([str(program), f"--app={address}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check", "--disable-background-mode", *room()])
     else:
@@ -160,7 +160,7 @@ def main() -> int:
     sign = profile / "lockfile"
     for _ in range(60):
         if sign.exists():
-            while sign.exists():
+            while sign.exists() or time.sleep(2) or sign.exists():  # looks twice, for the moment of such a swap
                 time.sleep(0.5)
             server.kill()
             break
