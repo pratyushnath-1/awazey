@@ -26,7 +26,16 @@ Start-Sleep 8; Picture 'look-window.png'
 if (-not (Answers)) { throw 'The window is open, but Awazey does not answer.' }
 $black = Get-Process python, pythonw, cmd, conhost -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like '*Awazey*' -or $_.MainWindowTitle -like '*python*' }
 if ($black) { throw "A second window is showing: $($black.MainWindowTitle)" }
-$window.CloseMainWindow() | Out-Null
+Start-Process $icon; Start-Sleep 6  # a second click shows the same Awazey again and starts nothing new
+$servers = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'server\.py' -and $_.Name -like 'python*' })
+"Servers after a second click: $($servers.Count)"
+if (-not (Answers)) { throw 'Awazey stopped after a second click.' }
+try { Invoke-WebRequest http://localhost:7861/ -TimeoutSec 2 | Out-Null; throw 'A second Awazey was started.' } catch { if ("$_" -like '*second Awazey*') { throw } }
+foreach ($n in 1..5) {
+  $open = Get-Process msedge, chrome -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like '*Awazey*' } | Select-Object -First 1
+  if (-not $open) { break }
+  $open.CloseMainWindow() | Out-Null; Start-Sleep 2
+}
 foreach ($i in 1..30) { Start-Sleep 1; if (-not (Answers)) { break } }
 if (Answers) { throw 'Awazey is still running 30 s after its window was closed.' }
 $left = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'server\.py|window\.py' }

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Puts the Awazey icon on the Desktop of a Mac. Run by the installer from the Awazey folder.
-# With Apple's compiler the app has a window of its own. Without it, it borrows one from Chrome, Edge or Brave, or opens the usual browser.
+# The app is tools/window.swift, already built as icon/awazey-mac, because most Macs have no compiler.
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; DESK="${AWAZEY_DESKTOP:-$HOME/Desktop}"; APP="$DESK/Awazey.app"; ID=in.pratyushnath.awazey
 info() { /usr/libexec/PlistBuddy -c "$2" "$1" 2>/dev/null; }
 if [ -e "$APP" ] && [ "$(info "$APP/Contents/Info.plist" "Print CFBundleIdentifier")" != "$ID" ]; then
@@ -28,14 +28,6 @@ cat > "$new/Contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 plutil -insert AwazeyFolder -string "$HERE" "$new/Contents/Info.plist"
-if xcrun --find swiftc >/dev/null 2>&1 && xcrun swiftc -O -target arm64-apple-macos13.0 "$HERE/tools/window.swift" -o "$new/Contents/MacOS/Awazey" 2>"$work/log"; then
-  kind=own
-else
-  kind=borrowed
-  plutil -insert LSUIElement -bool true "$new/Contents/Info.plist"
-  printf '#!/bin/bash\ncd %q && exec .venv/bin/python window.py\n' "$HERE" > "$new/Contents/MacOS/Awazey"
-  chmod +x "$new/Contents/MacOS/Awazey"
-fi
+cat "$HERE/icon/awazey-mac" > "$new/Contents/MacOS/Awazey" && chmod +x "$new/Contents/MacOS/Awazey" || { echo "The icon could not be made."; exit 1; }
 codesign --force --sign - "$new" 2>/dev/null
 rm -rf "$APP" && mv "$new" "$APP" && touch "$APP" || { echo "The icon could not be put on your Desktop."; exit 1; }
-echo "$kind"

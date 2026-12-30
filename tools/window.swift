@@ -1,5 +1,6 @@
 // Awazey in a window of its own on a Mac. It starts Awazey, shows it, and stops it when the window is closed.
-// Built into Awazey.app by tools/icon.sh, which also writes the folder of this copy of Awazey into the app.
+// tools/icon.sh puts it into Awazey.app and writes the folder of this copy of Awazey beside it. After a change here, build it again:
+// xcrun swiftc -O -target arm64-apple-macos13.0 tools/window.swift -o icon/awazey-mac && strip -x icon/awazey-mac && codesign -f -s - icon/awazey-mac
 import AVFoundation
 import Cocoa
 import WebKit

@@ -1,5 +1,5 @@
 """Opens Awazey in a window of its own, and stops it when that window is closed. The icons on the Desktop run this.
-Usage: python window.py          starts Awazey and shows it
+Usage: python window.py          starts Awazey and shows it. For Windows
        python window.py serve    starts it, prints its address and runs until standard input closes. For the Mac app"""
 import hashlib
 import json
@@ -49,7 +49,9 @@ def begin() -> tuple[int, subprocess.Popen | None]:
         server = subprocess.Popen([str(python if python.exists() else sys.executable), str(ROOT / "server.py")], cwd=ROOT, stdin=subprocess.PIPE, stdout=log, stderr=log,
                                   env={**os.environ, "PORT": str(port), "PYTHONUTF8": "1", "AWAZEY_WINDOW": "1"}, creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
     for _ in range(600):
-        if server.poll() is not None:
+        if server.poll() is not None:  # a second click may have started another one at the same moment
+            if any(time.sleep(0.5) or ours(port) for _ in range(20)):
+                return port, None
             break
         if taken(port) and ours(port):
             return port, server
@@ -75,13 +77,24 @@ def serve() -> int:
 
 def browser() -> Path | None:
     """A browser that can show one page as a window without tabs."""
-    if WINDOWS:
-        places = [os.environ.get(k) for k in ("ProgramFiles(x86)", "ProgramFiles", "LocalAppData")]
-        names = ("Microsoft/Edge/Application/msedge.exe", "Google/Chrome/Application/chrome.exe")
-    else:
-        places = ["/Applications", str(Path.home() / "Applications")]
-        names = tuple(f"{n}.app/Contents/MacOS/{n}" for n in ("Google Chrome", "Microsoft Edge", "Brave Browser"))
+    places = [os.environ.get(k) for k in ("ProgramFiles(x86)", "ProgramFiles", "LocalAppData")]
+    names = ("Microsoft/Edge/Application/msedge.exe", "Google/Chrome/Application/chrome.exe")
     return next((p for n in names for b in places if b and (p := Path(b) / n).exists()), None)
+
+
+def room() -> list[str]:
+    """Size and place of the window, so that it also fits a small laptop."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        free = wintypes.RECT()
+        ctypes.windll.user32.SystemParametersInfoW(0x30, 0, ctypes.byref(free), 0)  # the screen without the taskbar
+        across, down = free.right - free.left, free.bottom - free.top
+        wide, high = min(1320, across - 40), min(880, down - 30)
+        return [f"--window-size={wide},{high}", f"--window-position={free.left + (across - wide) // 2},{free.top + (down - high) // 2}"]
+    except (AttributeError, OSError):
+        return ["--window-size=1320,880"]
 
 
 def splash():
@@ -120,7 +133,7 @@ def tell(text: str):
 
         ctypes.windll.user32.MessageBoxW(None, text, "Awazey", 0x30)
     else:
-        subprocess.run(["osascript", "-e", "on run a", "-e", 'display alert "Awazey" message (item 1 of a)', "-e", "end run", text], capture_output=True)
+        print(text)
 
 
 def main() -> int:
@@ -131,21 +144,28 @@ def main() -> int:
         hide()
         tell("Awazey did not start. Run the installer again. If that does not help, send the file data/app.log to the person who gave you Awazey.")
         return 1
-    address, program = f"http://localhost:{port}/?window", browser()
+    address, program, profile = f"http://localhost:{port}/?window", browser(), DATA / "window"
     if program:
-        window = subprocess.Popen([str(program), f"--app={address}", f"--user-data-dir={DATA / 'window'}", "--no-first-run", "--no-default-browser-check", "--disable-background-mode", "--window-size=1320,880"])
+        subprocess.Popen([str(program), f"--app={address}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check", "--disable-background-mode", *room()])
     else:
         import webbrowser
 
-        window = webbrowser.open(address)
+        webbrowser.open(address)
     time.sleep(1.5)
     hide()
     if not server:
         return 0
-    if program and WINDOWS:
-        window.wait()  # ends with its last window
-        server.kill()
-    server.wait()  # elsewhere the page says when it is closed, and the server then ends by itself
+    # The browser may swap its own program for another one as it opens, so its program says nothing about the window.
+    # It keeps this file for as long as a window with this profile is open.
+    sign = profile / "lockfile"
+    for _ in range(60):
+        if sign.exists():
+            while sign.exists():
+                time.sleep(0.5)
+            server.kill()
+            break
+        time.sleep(0.5)
+    server.wait()  # in the usual browser the page says when it is closed, and the server then ends by itself
     return 0
 
 

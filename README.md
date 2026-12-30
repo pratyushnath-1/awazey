@@ -25,13 +25,14 @@ The installer asks what this computer should be able to do. Pick only what you n
 
 ## Open
 
-**Mac:** in Terminal, type `bash` and a space, drag in **Start on Mac.command** and press Enter.
-**Windows:** double-click **Start on Windows.bat**.
+Double-click the **Awazey** icon on your Desktop. Awazey opens in a window of its own. Close the window to stop it.
 
-Awazey opens in your browser. Keep the small window open while you use it, and close it to stop.
+If the icon is missing, run the installer again. On Windows you can also double-click **Start on Windows.bat**. On a Mac, type `bash` and a space in Terminal, drag in **Start on Mac.command** and press Enter; Awazey then opens in your browser.
 
 ## Good to know
 
+- The icon belongs to the folder you installed from. If you move or rename that folder, run the installer again.
+- If a Mac asks whether Awazey may open files in a folder, choose Allow. It asks for the microphone when you record a voice.
 - Your clips, videos and voices are in the `data` folder on your computer. Nobody else in the team sees them.
 - The team's voices come with the app. Use them only for work the speaker has agreed to, and do not share this page outside the team.
 - To update, download the ZIP again, copy your `data` and `models` folders, and `drawing` if you have it, into the new folder, and run the installer.
