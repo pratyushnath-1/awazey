@@ -43,9 +43,13 @@ if (-not (Works { uv pip install --python $python -r requirements.txt | Out-Host
 $kind = 'processor'
 if ($card -ge 7500) {
   uv pip uninstall --python $python mlx-cpu 2>$null | Out-Null
-  if (Works { uv pip install --python $python --reinstall-package mlx-cuda-12 'mlx-cuda-12==0.33.0' | Out-Host }) { $kind = (& $python check.py 2>$null | Select-Object -Last 1) }
+  if (Works { uv pip install --python $python --reinstall-package mlx-cuda-12 'mlx-cuda-12==0.33.0' 'nvidia-cuda-runtime-cu12==12.9.79' | Out-Host }) {
+    $said = @(& $python check.py 2>$null)
+    $kind = $said | Select-Object -Last 1
+  }
   if ($kind -ne 'graphics') {
     Write-Host 'The engine could not use the graphics card, so Awazey will use the processor. Updating the NVIDIA driver may help.' -ForegroundColor Yellow
+    if ($said) { Write-Host "  $($said[0])" }
     uv pip uninstall --python $python mlx-cuda-12 2>$null | Out-Null
     $kind = 'processor'
   }

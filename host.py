@@ -25,6 +25,10 @@ if sys.platform == "win32":  # NVIDIA's own files sit in folders where Windows d
     for folder in (Path(sys.prefix) / "Lib" / "site-packages" / "nvidia").glob("*/bin"):
         os.add_dll_directory(str(folder))
         os.environ["PATH"] = f"{folder}{os.pathsep}{os.environ.get('PATH', '')}"
+    # On an NVIDIA card the engine builds small programs as it goes, with these files. Without them it looks for NVIDIA's developer kit and stops.
+    kit = Path(sys.prefix) / "Lib" / "site-packages" / "nvidia" / "cuda_runtime"
+    if (kit / "include" / "cuda.h").exists():
+        os.environ["CUDA_HOME"] = str(kit)
     # mlx_lm raises the number of files it may open with a module that Windows does not have, or need.
     limits = types.ModuleType("resource")
     limits.RLIMIT_NOFILE, limits.setrlimit = 7, lambda *a: None

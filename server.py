@@ -10,6 +10,7 @@ import sys
 import tempfile
 import threading
 import time
+import traceback
 import uuid
 from pathlib import Path
 from typing import Annotated
@@ -84,8 +85,8 @@ def start(plan, job, *args) -> dict:
             jobs[key] = {"state": "done", "result": perform(plan, job, *args)}
         except UserError as e:
             jobs[key] = {"state": "failed", "error": str(e)}
-        except Exception as e:
-            print(f"{type(e).__name__}: {e}", flush=True)
+        except Exception:
+            traceback.print_exc()
             jobs[key] = {"state": "failed", "error": "Something went wrong on this one. Try again."}
 
     worker.submit(work)
