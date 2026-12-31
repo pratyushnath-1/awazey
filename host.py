@@ -269,16 +269,32 @@ class People:
 
 # ---- the team's voices ----
 def share_voices():
-    """Copies the voices that come with Awazey into this computer's own, once each. One that was deleted does not come back."""
-    note = DATA / "shared-voices.json"
+    """Copies the voices that come with Awazey into this computer's own, once each. One that was deleted does not come back.
+    Awazey and Nazarey may both do this at the same moment, so each copies to a place of its own and then moves the whole folder."""
+    note, own = DATA / "shared-voices.json", DATA / f"copying-{os.getpid()}"
     try:
         given = set(json.loads(note.read_text("utf-8")))
     except (OSError, ValueError):
         given = set()
+    before = set(given)
+    (DATA / "voices").mkdir(parents=True, exist_ok=True)
     for folder in sorted((ROOT / "voices").glob("*")):
         if folder.name in given or not (folder / "voice.json").exists():
             continue
-        if not (DATA / "voices" / folder.name).exists():
-            shutil.copytree(folder, DATA / "voices" / folder.name, dirs_exist_ok=True)  # the other app may be doing the same
-        given.add(folder.name)
-    note.write_text(json.dumps(sorted(given)), "utf-8")
+        target = DATA / "voices" / folder.name
+        try:
+            if not target.exists():
+                shutil.copytree(folder, own)
+                own.rename(target)
+        except OSError:
+            pass  # the other app was quicker, or the next start tries again
+        shutil.rmtree(own, ignore_errors=True)
+        if target.exists():
+            given.add(folder.name)
+    if given != before:
+        fresh = DATA / f"{note.name}-{os.getpid()}"
+        fresh.write_text(json.dumps(sorted(given)), "utf-8")
+        try:
+            fresh.replace(note)  # in one step, so that nobody reads half of it
+        except OSError:
+            fresh.unlink(missing_ok=True)

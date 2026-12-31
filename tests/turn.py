@@ -2,6 +2,7 @@
 Run: python tests/turn.py"""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,12 +37,37 @@ def ask(part, path, body=None, kind="application/json", method=None):
 
 
 def ready(part):
-    for _ in range(300):
+    began = time.time()
+    while time.time() - began < 90 and apps[part].poll() is None:
         try:
             return ask(part, "/api/library")[1]
         except OSError:
             time.sleep(0.2)
     raise SystemExit(f"{part} did not start")
+
+
+def first_start_together():
+    """The first time, each app copies the team's voices. Several at once must not get in each other's way."""
+    team = {p.parent.name: p.parent for p in (ROOT / "voices").glob("*/voice.json")}
+    wait = "import sys, time, host; time.sleep(max(0, float(sys.argv[1]) - time.time())); host.share_voices()"
+    for turn in range(12):
+        data = Path(tempfile.mkdtemp())
+        at = str(time.time() + 1.5)
+        several = [subprocess.Popen([sys.executable, "-c", wait, at], cwd=ROOT, stderr=subprocess.PIPE, text=True, env={**os.environ, "AWAZEY_DATA": str(data)}) for _ in range(3)]
+        for one in several:
+            said = one.communicate(timeout=60)[1]
+            assert one.returncode == 0, said[-1500:]
+        for name, folder in team.items():
+            for file in folder.iterdir():
+                assert (data / "voices" / name / file.name).read_bytes() == file.read_bytes(), (turn, name, file.name)
+        assert set(json.loads((data / "shared-voices.json").read_text("utf-8"))) == set(team)
+        assert sorted(p.name for p in data.iterdir()) == ["shared-voices.json", "voices"] and len(list((data / "voices").iterdir())) == len(team), list(data.iterdir())
+        gone = next(iter(team))  # a voice that was deleted stays away
+        shutil.rmtree(data / "voices" / gone)
+        subprocess.run([sys.executable, "-c", wait, "0"], cwd=ROOT, check=True, env={**os.environ, "AWAZEY_DATA": str(data)})
+        assert not (data / "voices" / gone).exists(), "a deleted voice came back"
+        shutil.rmtree(data, ignore_errors=True)
+    print("ok     three at once copy the team's voices, 12 times")
 
 
 def transcribe(part):
@@ -57,6 +83,7 @@ def finish(part, job):
     assert now["state"] == "done", now
 
 
+first_start_together()
 apps = {part: begin(part) for part in PORTS}  # at the same moment, as when someone clicks both icons
 try:
     voices = {part: len(ready(part)["voices"]) for part in PORTS}
