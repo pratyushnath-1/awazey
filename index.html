@@ -886,6 +886,13 @@ async function refresh() {
   }
   setVoice(chosen); counted(); drawLibrary(); drawLists();
 }
+// A voice made or deleted in the other app shows up as soon as someone comes back to this window
+if (APP) addEventListener('focus', async () => {
+  if (working || !lib.voices) return;
+  const {voices} = await api('/api/library').catch(() => lib);
+  if (working || JSON.stringify(voices) === JSON.stringify(lib.voices)) return;
+  lib.voices = voices; setVoice(chosen); counted(); drawLibrary();
+});
 
 // ---- how long it will take ----
 const about = s => s < 55 ? `${Math.ceil(s / 5) * 5} seconds` : s < 100 ? '1 minute' : s < 3600 ? `${Math.round(s / 60)} minutes` : `${(s / 3600).toFixed(1)} hours`;
