@@ -146,7 +146,8 @@ def main() -> int:
         return 1
     address, program, profile = f"http://127.0.0.1:{port}/?window", browser(), DATA / "window"
     if program:
-        subprocess.Popen([str(program), f"--app={address}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check", "--disable-background-mode", *room()])
+        subprocess.Popen([str(program), f"--app={address}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check", "--disable-background-mode",
+                          "--autoplay-policy=no-user-gesture-required", *room()])
     else:
         import webbrowser
 

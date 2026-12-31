@@ -22,7 +22,8 @@ foreach ($i in 1..120) {
 }
 if (-not $window) { if (Test-Path data\app.log) { Get-Content data\app.log -Tail 20 }; Picture 'look-window.png'; throw 'The window did not open.' }
 "Window '$($window.MainWindowTitle)' of $($window.ProcessName) after $([int]((Get-Date) - $start).TotalSeconds) s"
-Start-Sleep 8; Picture 'look-window.png'
+foreach ($n in 1..4) { Picture "look-opening-$n.png"; Start-Sleep -Milliseconds 900 }
+Start-Sleep 6; Picture 'look-window.png'
 if (-not (Answers)) { throw 'The window is open, but Awazey does not answer.' }
 $black = Get-Process python, pythonw, cmd, conhost -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like '*Awazey*' -or $_.MainWindowTitle -like '*python*' }
 if ($black) { throw "A second window is showing: $($black.MainWindowTitle)" }
