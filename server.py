@@ -1,6 +1,5 @@
 """Awazey: speech, voices, dubbing and transcripts. Runs only on this computer."""
 import asyncio
-import hashlib
 import json
 import os
 import re
@@ -16,6 +15,7 @@ from pathlib import Path
 from typing import Annotated
 
 import engine  # first: it keeps the model libraries offline
+import apps
 import expression
 import pictures
 import projects
@@ -44,7 +44,7 @@ def check_id(value: str) -> str:
 
 def claim():
     if not busy.acquire(blocking=False):
-        raise HTTPException(409, "Another job is still running. Wait for it or stop it.")
+        raise HTTPException(409, "Another job is still running. Wait for it or stop it." if busy.locked() else f"{apps.OTHER} is working on something. One job runs at a time, so wait for it or stop it there.")
     cancel.clear()
 
 
@@ -122,13 +122,13 @@ class Speak(BaseModel):
 
 @app.get("/")
 def index():
-    return FileResponse(ROOT / "index.html", headers={"Cache-Control": "no-store"})
+    return Response(apps.page(ROOT / "index.html"), media_type="text/html", headers={"Cache-Control": "no-store"})
 
 
 @app.get("/api/home")
 def home():
-    """Lets window.py tell this copy of Awazey from another one."""
-    return {"home": hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]}
+    """Lets window.py tell this app from another one."""
+    return {"home": apps.COPY}
 
 
 @app.post("/api/closed")
@@ -668,7 +668,7 @@ def delete_brand(bid: str):
 @app.get("/api/projects/{pid}/{which}")
 def project_file(pid: str, which: str, download: bool = False, words: str = "text"):
     project = open_project(pid)
-    title = re.sub(r"[^\w -]+", "", project["name"]).strip() or "awazey"
+    title = re.sub(r"[^\w -]+", "", project["name"]).strip() or apps.NAME.lower()
     key = "translation" if words == "translation" else "text"
     if words in studio.INTO:
         key = "words"
@@ -691,7 +691,7 @@ def project_file(pid: str, which: str, download: bool = False, words: str = "tex
         raise HTTPException(404, "Not found")
     if not path.exists():
         raise HTTPException(404, "Not found")
-    return FileResponse(path, media_type=kind, filename=f"{title} - Awazey{path.suffix}" if download else None)
+    return FileResponse(path, media_type=kind, filename=f"{title} - {apps.NAME}{path.suffix}" if download else None)
 
 
 @app.delete("/api/projects/{pid}")
@@ -748,7 +748,7 @@ async def enhance(body: Enhance):
     text = body.text.strip()
     if not re.search(r"\w", text):
         raise HTTPException(400, "Type a word or two first.")
-    if engine.host.tool("enhance") and not busy.locked() and not await asyncio.to_thread(engine.plain_english, text):
+    if engine.host.tool("enhance") and not busy.anywhere() and not await asyncio.to_thread(engine.plain_english, text):
         text = await run(timing.plan("enhance", None), engine.translate, text, "hi", "en")
     if not engine.host.tool("enhance"):
         return {"text": await run(timing.plan("enhance", None), engine.enhance, body.kind, text)}
@@ -808,7 +808,7 @@ def voice_sample(vid: str):
 
 @app.delete("/api/voices/{vid}")
 def delete_voice(vid: str):
-    if busy.locked():
+    if busy.anywhere():
         raise HTTPException(409, "Wait for the current job to finish first.")
     shutil.rmtree(VOICES / check_id(vid), ignore_errors=True)
     shutil.rmtree(engine.DATA / "acted" / vid, ignore_errors=True)
@@ -853,5 +853,5 @@ if __name__ == "__main__":
         for watch in (watch_window, watch_parent):
             threading.Thread(target=watch, daemon=True).start()
 
-    print(f"Awazey is running at http://localhost:{PORT}")
+    print(f"{apps.NAME} is running at http://localhost:{PORT}")
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")

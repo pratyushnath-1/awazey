@@ -1,7 +1,7 @@
-"""Opens Awazey in a window of its own, and stops it when that window is closed. The icons on the Desktop run this.
+"""Opens Awazey or Nazarey in a window of its own, and stops it when that window is closed. The icons on the Desktop run this.
 Usage: python window.py          starts Awazey and shows it. For Windows
-       python window.py serve    starts it, prints its address and runs until standard input closes. For the Mac app"""
-import hashlib
+       python window.py serve    starts it, prints its address and runs until standard input closes. For the Mac app
+With the word pictures behind it, each starts Nazarey."""
 import json
 import os
 import socket
@@ -12,11 +12,16 @@ import time
 import urllib.request
 from pathlib import Path
 
+if "pictures" in sys.argv[1:]:
+    os.environ["AWAZEY_APP"] = "pictures"
+import apps
+
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("AWAZEY_DATA", ROOT / "data"))
-HOME = hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]  # the server says the same, so another copy is never taken for this one
 WINDOWS = sys.platform == "win32"
-FIRST = int(os.environ.get("PORT", "7860"))
+FIRST = int(os.environ.get("PORT", apps.PORT))
+LOG = {"voice": "app.log", "pictures": "app-nazarey.log", "": "app-all.log"}[apps.APP]
+PROFILE = {"voice": "window", "pictures": "window-nazarey", "": "window-all"}[apps.APP]  # each has its own, or closing one window would not be noticed while the other is open
 
 
 def taken(port: int) -> bool:
@@ -28,13 +33,13 @@ def taken(port: int) -> bool:
 def ours(port: int) -> bool:
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/home", timeout=2) as r:
-            return json.load(r).get("home") == HOME
+            return json.load(r).get("home") == apps.COPY
     except (OSError, ValueError, AttributeError):
         return False
 
 
 def begin() -> tuple[int, subprocess.Popen | None]:
-    """The port Awazey answers on, and its program if it was started here."""
+    """The port the app answers on, and its program if it was started here."""
     port = FIRST
     while taken(port):
         if ours(port):
@@ -45,7 +50,7 @@ def begin() -> tuple[int, subprocess.Popen | None]:
     DATA.mkdir(parents=True, exist_ok=True)
     python = ROOT / ".venv" / ("Scripts/python.exe" if WINDOWS else "bin/python")
     # The server ends when its standard input closes, so nothing is left running even if this program is killed.
-    with open(DATA / "app.log", "wb") as log:
+    with open(DATA / LOG, "wb") as log:
         server = subprocess.Popen([str(python if python.exists() else sys.executable), str(ROOT / "server.py")], cwd=ROOT, stdin=subprocess.PIPE, stdout=log, stderr=log,
                                   env={**os.environ, "PORT": str(port), "PYTHONUTF8": "1", "AWAZEY_WINDOW": "1"}, creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
     for _ in range(600):
@@ -60,6 +65,17 @@ def begin() -> tuple[int, subprocess.Popen | None]:
     raise RuntimeError("the server did not start")
 
 
+def other_icon():
+    """Awazey used to do everything. Whoever put the new files over an old copy gets the icon of Nazarey here, once. The installer makes both."""
+    if apps.APP != "voice" or (DATA / "two-icons").exists():
+        return
+    run = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "tools" / "icon.ps1"), "Nazarey"] if WINDOWS else ["bash", str(ROOT / "tools" / "icon.sh"), "Nazarey"]
+    try:
+        subprocess.run(run, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120, creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
+    except (OSError, subprocess.SubprocessError):
+        pass  # the installer can still do it
+
+
 def serve() -> int:
     try:
         port, server = begin()
@@ -67,6 +83,7 @@ def serve() -> int:
         print("failed", flush=True)
         return 1
     print(f"http://127.0.0.1:{port}/?window", flush=True)
+    threading.Thread(target=other_icon, daemon=True).start()
     if server:
         threading.Thread(target=lambda: (server.wait(), os._exit(1)), daemon=True).start()
     sys.stdin.buffer.read()  # until the app that asked goes away
@@ -98,7 +115,7 @@ def room() -> list[str]:
 
 
 def splash():
-    """A small sign while Awazey starts, so that nobody wonders whether the click worked. Gives a function that takes it away."""
+    """A small sign while the app starts, so that nobody wonders whether the click worked. Gives a function that takes it away."""
     gone = threading.Event()
 
     def show():
@@ -111,7 +128,7 @@ def splash():
             sign.configure(bg="#14161c")
             wide, high = sign.winfo_fpixels("1i") * 3.2, sign.winfo_fpixels("1i") * 1.1
             sign.geometry(f"{wide:.0f}x{high:.0f}+{(sign.winfo_screenwidth() - wide) / 2:.0f}+{(sign.winfo_screenheight() - high) / 2:.0f}")
-            tkinter.Label(sign, text="Awazey", font=("Segoe UI Semibold", 20), fg="#c1f25d", bg="#14161c").pack(expand=True, side="top", anchor="s")
+            tkinter.Label(sign, text=apps.NAME, font=("Segoe UI Semibold", 20), fg="#c1f25d", bg="#14161c").pack(expand=True, side="top", anchor="s")
             tkinter.Label(sign, text="Opening", font=("Segoe UI", 11), fg="#c9ccd4", bg="#14161c").pack(expand=True, side="top", anchor="n")
 
             def look():
@@ -119,7 +136,7 @@ def splash():
 
             look()
             sign.mainloop()
-        except Exception:  # only a sign: Awazey opens without it too
+        except Exception:  # only a sign: the app opens without it too
             pass
 
     if WINDOWS:
@@ -131,7 +148,7 @@ def tell(text: str):
     if WINDOWS:
         import ctypes
 
-        ctypes.windll.user32.MessageBoxW(None, text, "Awazey", 0x30)
+        ctypes.windll.user32.MessageBoxW(None, text, apps.NAME, 0x30)
     else:
         print(text)
 
@@ -142,9 +159,9 @@ def main() -> int:
         port, server = begin()
     except RuntimeError:
         hide()
-        tell("Awazey did not start. Run the installer again. If that does not help, send the file data/app.log to the person who gave you Awazey.")
+        tell(f"{apps.NAME} did not start. Run the installer again. If that does not help, send the file data/{LOG} to the person who gave you {apps.NAME}.")
         return 1
-    address, program, profile = f"http://127.0.0.1:{port}/?window", browser(), DATA / "window"
+    address, program, profile = f"http://127.0.0.1:{port}/?window", browser(), DATA / PROFILE
     if program:
         subprocess.Popen([str(program), f"--app={address}", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check", "--disable-background-mode",
                           "--autoplay-policy=no-user-gesture-required", *room()])
@@ -154,6 +171,7 @@ def main() -> int:
         webbrowser.open(address)
     time.sleep(1.5)
     hide()
+    other_icon()
     if not server:
         return 0
     # The browser may swap its own program for another one as it opens, so its program says nothing about the window.
@@ -171,4 +189,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(serve() if sys.argv[1:] == ["serve"] else main())
+    sys.exit(serve() if "serve" in sys.argv[1:] else main())

@@ -62,6 +62,6 @@ if ($kind -ne 'graphics') { $env:AWAZEY_NO_GRAPHICS = '1' }
 & $python get_models.py @args
 if ($LASTEXITCODE -ne 0) { Stop-Here 'Not everything was downloaded.' }
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\icon.ps1
-if ($LASTEXITCODE -eq 0) { Write-Host "`nDone. To open Awazey, double-click its icon on your Desktop." -ForegroundColor Green }
-else { Write-Host "`nDone. The icon could not be put on your Desktop. To open Awazey, double-click: Start on Windows.bat" -ForegroundColor Green }
+if ($LASTEXITCODE -eq 0) { Write-Host "`nDone. Two icons are on your Desktop: Awazey for voices, sound and scripts, Nazarey for video, dubbing and pictures." -ForegroundColor Green }
+else { Write-Host "`nDone. The icons could not be put on your Desktop. To open everything in one window, double-click: Start on Windows.bat" -ForegroundColor Green }
 exit 0

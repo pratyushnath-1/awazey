@@ -6,13 +6,13 @@ on:
         description: Also make a picture. Downloads 7 GB and takes long, because GitHub's computer has no graphics card
         type: boolean
   push:
-    paths: ["**.py", "requirements.txt", "models.json", "tools/*.ps1", "tests/*.ps1", "icon/**", "*.bat", ".github/workflows/check.yml"]
+    paths: ["**.py", "requirements.txt", "models.json", "tools/*.ps1", "tests/*.ps1", "icon/**", "opening/**", "index.html", "tools/*.sh", "tools/*.swift", "*.bat", "*.command", ".github/workflows/check.yml"]
 permissions:
   contents: read
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     env:
       PYTHONUTF8: "1"
       AWAZEY_SHEET: ${{ github.workspace }}\styles-windows.jpg
@@ -35,7 +35,10 @@ jobs:
           .venv\Scripts\python.exe tests\film.py
           if ($LASTEXITCODE) { throw 'The videos did not come out.' }
           Stop-Process $app.Id
-      - name: Open it from the Desktop icon, look at it and close it
+      - name: Run both apps side by side, only one may work at a time
+        if: ${{ !cancelled() }}
+        run: .venv\Scripts\python.exe tests\turn.py
+      - name: Open both from their Desktop icons, look at them and close them
         if: ${{ !cancelled() }}
         run: .\tests\window.ps1
       - uses: actions/upload-artifact@v4
@@ -45,6 +48,35 @@ jobs:
           path: |
             *-windows.jpg
             look-*.png
+          retention-days: 3
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Install like a team member, with the subtitles feature
+        run: bash "Install on Mac.command" video < /dev/null
+      - name: Look at both icons
+        run: |
+          for name in Awazey Nazarey; do
+            test -x ~/Desktop/$name.app/Contents/MacOS/$name && codesign --verify ~/Desktop/$name.app
+            plutil -p ~/Desktop/$name.app/Contents/Info.plist | grep -E 'Part|Folder|Identifier'
+          done
+      - name: Check the parts
+        run: .venv/bin/python tests/smoke.py
+      - name: Open both from their icons, look at them and close them
+        if: ${{ !cancelled() }}
+        run: bash tests/window.sh
+      - name: Run both apps side by side, only one may work at a time
+        if: ${{ !cancelled() }}
+        run: .venv/bin/python tests/turn.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac
+          path: look-*.png
           retention-days: 3
   picture:
     if: ${{ inputs.picture }}

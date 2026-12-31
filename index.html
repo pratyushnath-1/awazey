@@ -131,6 +131,7 @@ button.bin:hover{color:var(--bad);background:var(--track)}.bin svg{width:1.125re
 .none{display:grid;justify-items:center;gap:.75rem;padding:1.5rem 1rem;text-align:center;color:var(--soft)}.none p{margin:0;max-width:24rem}.none .ico{width:2rem;height:2rem}
 .tools h2{margin:2.25rem 0 .875rem;font-size:1.0625rem}
 .tools>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(13.5rem,(100% - 1.5rem)/3),1fr));gap:.75rem}
+@media(min-width:1100px){[data-app] .tools>div{grid-template-columns:repeat(4,minmax(0,1fr))}[data-app] .tools a{gap:.75rem;padding:.75rem}}
 .tools a{display:flex;align-items:center;gap:.875rem;padding:.875rem;border-radius:1.25rem;border:1px solid var(--rim);background:var(--glass);color:var(--ink);font-size:.9375rem;font-weight:600;line-height:1.3;transition:transform .3s var(--spring),background .15s}
 .tools a:hover{text-decoration:none;background:var(--btn)}
 .tools a:active{transform:scale(.98);transition-duration:.08s}
@@ -275,6 +276,7 @@ setTimeout(() => window.introBegan || document.hidden || document.getElementById
   <nav class="tools" id="tools" aria-label="Make something"></nav>
   <div class="stack" style="margin-top:2.5rem">
     <div class="panel"><h2>Recent</h2><div id="recent"></div></div>
+    <p class="hint" id="otherApp" hidden></p>
   </div>
 </main>
 
@@ -577,20 +579,21 @@ async function api(path, options) {
 }
 
 // ---- pages ----
-const PAGES = [
+const APP = document.documentElement.dataset.app || ''; // this page serves Awazey, Nazarey, or both in one. See apps.py
+const EVERY = [
   ['home', 'Home', 'M3 9.5 10 4l7 5.5M5 8.5V16h10V8.5'],
   ['voices', 'Voices', 'M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M4 16.5c.6-2.9 3-4.5 6-4.5s5.400 1.600 6 4.500'],
   ['history', 'History', 'M10 6v4l2.500 1.500M4 10a6 6 0 1 0 2-4.500L4 7M4 4v3h3'],
   ['', 'Voice'],
   ['speech', 'Text to speech', 'M4 5.500V4h12v1.500M10 4v12M7.500 16h5', 'Any words, in any voice'],
-  ['clone', 'Clone a voice', 'M7 4v12M3.500 8v4M10.500 6.500v7M14 3.500v13M17 8.500v3', 'Copy a voice from a recording'],
+  ['clone', 'Clone a voice', 'M7 4v12M3.500 8v4M10.500 6.500v7M14 3.500v13M17 8.500v3', 'Copy from a recording'],
   ['design', 'Design a voice', 'M4 16l1-3.500L13.500 4 16 6.500 7.500 15zM12 5.500 14.500 8M4.500 5v3M3 6.500h3', 'Describe a new voice'],
   ['script', 'Script writer', 'M5 3.500h7l3 3v10H5zM12 3.500v3h3M7.500 10h5M7.500 13h5', 'Ads, reels and videos'],
   ['', 'Video and pictures'],
-  ['studio', 'Video studio', 'M3 5.500h14v9H3zM6 5.500v9M14 5.500v9M3 10h3M14 10h3', 'Subtitles in 37 styles, and more'],
+  ['studio', 'Video studio', 'M3 5.500h14v9H3zM6 5.500v9M14 5.500v9M3 10h3M14 10h3', 'Subtitles in 37 styles'],
   ['resize', 'Resize video', 'M3 6h8.500v8H3zM14 3.500h3.500v13H14z', 'Reels, square or YouTube'],
   ['pauses', 'Remove pauses', 'M7.500 5v10M12.500 5v10M3 10h1.500M15.500 10H17', 'Cut long silences out'],
-  ['dub', 'Dubbing', 'M3 5h9v7H7l-3 2.500V12H3zM12 8h5v6h-1v2l-2.500-2H9.500v-2', 'Same voice, new language'],
+  ['dub', 'Dubbing', 'M3 5h9v7H7l-3 2.500V12H3zM12 8h5v6h-1v2l-2.500-2H9.500v-2', 'Speak a new language'],
   ['draw', 'Make an image', 'M4 4.500h12v11H4zM4 13l3.500-3.500 3 3 2-2L16 14M12.800 7.500a.8.8 0 1 1-1.600 0 .8.8 0 0 1 1.600 0', 'Describe it, get a photo'],
   ['brand', 'Brand kit', 'M10 3l6 2v5c0 3.500-2.500 5.700-6 7-3.500-1.300-6-3.500-6-7V5z', 'Logo, colours and font'],
   ['', 'Fix a file'],
@@ -598,14 +601,26 @@ const PAGES = [
   ['clean', 'Remove noise', 'M3 10h1.500M7 7v6M10 4.500v11M13 8v4M15.500 10H17', 'Clear speech only'],
   ['image', 'Image upscaler', 'M4 8V4h4M16 12v4h-4M4 4l5 5M16 16l-5-5M12 4h4v4M8 16H4v-4', 'Sharper, up to 8K'],
 ];
+const LAYOUT = {
+  voice: ['home', 'voices', 'history', '/Voice', 'speech', 'clone', 'design', 'script', '/Sound', 'clean', 'transcript-tool'],
+  pictures: ['home', '/Video', 'studio', 'resize', 'pauses', 'dub', '/Pictures', 'draw', 'image', 'brand'],
+};
+const PAGES = APP ? LAYOUT[APP].map(p => p[0] === '/' ? ['', p.slice(1)] : EVERY.find(e => e[0] === p)) : EVERY;
+if (APP) { $('otherApp').textContent = `${APP === 'voice' ? 'Video, dubbing and pictures are' : 'Voices, sound and scripts are'} in ${document.documentElement.dataset.other}, on your Desktop.`; $('otherApp').hidden = false; }
+const has = id => PAGES.some(p => p[0] && p[0] === id), iconOf = id => EVERY.find(p => p[0] === id)[2];
 $('nav').append(...PAGES.map(([id, name, d]) => id ? el('a', {href: '#' + id, id: 'nav-' + id}, svg(d), name) : el('p', {textContent: name})));
 for (const [id, name, d, hint] of PAGES) {
   if (!id) $('tools').append(el('h2', {textContent: name}), el('div'));
   else if (hint) $('tools').lastElementChild.append(el('a', {href: '#' + id, id: 'tile-' + id}, el('span', {className: 'tile'}, svg(d)), el('span', {}, name, el('span', {className: 'meta', textContent: hint}))));
 }
 $('quick').lastElementChild.append(svg('M10 16V4M5 9l5-5 5 5'));
+if (APP === 'pictures') { $('quickText').placeholder = $('quickText').ariaLabel = 'Describe a picture to make'; $('quick').lastElementChild.ariaLabel = 'Continue in Make an image'; }
 $('quick').onsubmit = e => {
   e.preventDefault();
+  if (APP === 'pictures') {
+    if ($('quickText').value.trim()) { $('drawText').value = $('quickText').value; $('quickText').value = ''; }
+    location.hash = 'draw'; return;
+  }
   if ($('quickText').value.trim()) { $('text').value = $('quickText').value; $('text').oninput(); $('quickText').value = ''; }
   location.hash = 'speech';
 };
@@ -616,6 +631,7 @@ async function route() {
   if (!PAGES.some(p => p[0] && p[0] === name) && name !== 'project') name = 'home';
   if (name === 'project') {
     try { await openProject(id); } catch { return location.replace('#home'); }
+    if (!has(HOME[project.kind])) return location.replace('#home');
   }
   if (TOOLS[name]) drawTool(name);
   document.querySelectorAll('main').forEach(m => m.hidden = m.id !== (TOOLS[name] ? 'studio' : name));
@@ -753,7 +769,7 @@ $('closeChooser').onclick = () => $('chooser').close();
 $('chooser').onclick = e => { if (e.target === $('chooser')) $('chooser').close(); };
 const choose = done => { onChoose = done; drawChooser(); $('chooser').showModal(); };
 function fillPick(button, name, about) {
-  const o = el('span', {className: 'orb'}, svg(PAGES[1][2]));
+  const o = el('span', {className: 'orb'}, svg(iconOf('voices')));
   button.replaceChildren(o, el('span', {className: 'grow'}, el('strong', {textContent: name}), el('br'), el('span', {className: 'meta', textContent: about})), svg('M7 4.500 12.500 10 7 15.500'));
 }
 
@@ -763,7 +779,7 @@ const MODELS = {auto: ['Automatic', 'Picks Maya 2 for Indian languages and Qwen3
 function setVoice(id) {
   const v = voiceOf(id) || voiceOf('ryan'); if (!v) return;
   chosen = v.id; remember('voice', chosen);
-  $('voicePill').replaceChildren(svg(PAGES[1][2]), v.name, svg('M5 7.500l5 5 5-5')); $('voicePill').title = v.about; $('voicePill').ariaLabel = `Voice: ${v.name}. Change`;
+  $('voicePill').replaceChildren(svg(iconOf('voices')), v.name, svg('M5 7.500l5 5 5-5')); $('voicePill').title = v.about; $('voicePill').ariaLabel = `Voice: ${v.name}. Change`;
   const models = v.kind === 'mine' || v.kind === 'best' ? ['auto', 'qwen', 'maya'] : v.kind === 'hindi' ? ['maya'] : ['qwen'];
   const keep = $('model').value;
   $('model').replaceChildren(...models.map(m => new Option(MODELS[m][0], m)));
@@ -824,7 +840,7 @@ function projectRow(p) {
     try { await api('/api/projects/' + p.id, {method: 'DELETE'}); await refresh(); } catch (e) { alert(e.message); }
   };
   const state = p.kind === 'video' ? (p.output ? `finished in ${pixels(p.result.size)}` : 'not made yet') : p.kind === 'dub' ? (p.output ? `dubbed into ${cap(p.target)}` : `translated into ${cap(p.target)}, not spoken yet`) : p.kind === 'transcript' ? (p.language === 'hi' ? 'Hindi' : '') : '';
-  const mark = el('span', {className: 'orb'}, svg(PAGES.find(x => x[0] === HOME[p.kind])[2]));
+  const mark = el('span', {className: 'orb'}, svg(iconOf(HOME[p.kind])));
   return el('div', {className: 'clip'}, mark, el('div', {className: 'grow'}, el('p', {textContent: p.name}),
     el('span', {className: 'meta', textContent: [NAMES[p.kind], span(p.seconds), state].filter(Boolean).join(', ')})),
     el('a', {className: 'go', href: '#project/' + p.id, textContent: 'Open'}), del);
@@ -851,7 +867,8 @@ function drawLists() {
   document.querySelectorAll('[data-projects]').forEach(b => { const k = b.dataset.projects; b.replaceChildren(...orEmpty(lib.projects.filter(p => p.kind === k).map(projectRow), EMPTY[k])); fewer(b, 5, 'Show more'); });
   const recent = [...lib.clips.map(c => [c.created, clipRow, c]), ...lib.projects.map(p => [p.created, projectRow, p]), ...lib.images.map(i => [i.created, imageRow, i]), ...lib.scripts.map(s => [s.created, scriptRow, s])].sort((a, b) => b[0] - a[0]).slice(0, 5);
   $('recent').replaceChildren(...orEmpty(recent.map(([, row, x]) => row(x)), 'What you make will show up here.'));
-  for (const id of ['nav-draw', 'tile-draw']) $(id).hidden = !lib.can_draw;
+  if (has('draw')) for (const id of ['nav-draw', 'tile-draw']) $(id).hidden = !lib.can_draw;
+  $('quick').hidden = APP === 'pictures' && !lib.can_draw;
   $('drawList').replaceChildren(...orEmpty(lib.images.filter(i => i.kind === 'drawn').map(imageRow), 'Pictures you make are saved here.')); fewer($('drawList'), 5, 'Show more');
   $('imageList').replaceChildren(...orEmpty(lib.images.filter(i => i.kind !== 'drawn').map(imageRow), 'Images you upscale are saved here.')); fewer($('imageList'), 5, 'Show more');
   drawScripts(); drawBrands();
@@ -863,6 +880,10 @@ $('historyFind').oninput = drawLists;
 
 async function refresh() {
   lib = await api('/api/library');
+  if (APP) { // both apps keep their things in one place, and each shows its own
+    lib.projects = lib.projects.filter(p => has(HOME[p.kind]));
+    if (APP === 'voice') lib.images = []; else { lib.clips = []; lib.scripts = []; }
+  }
   setVoice(chosen); counted(); drawLibrary(); drawLists();
 }
 

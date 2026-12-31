@@ -12,6 +12,7 @@ from pathlib import Path
 
 import cv2
 
+import apps
 import engine
 import timing
 import upscale
@@ -98,7 +99,7 @@ def upscale_job(folder: Path, name: str, size: int, mode: str) -> dict:
         engine.step("Opening the image")
         image = upscale.open_image(folder / "upload", folder / "source.png")
         if image is None:
-            raise UserError("That file is not an image Awazey can open. Use JPG, PNG, WebP, HEIC or TIFF.")
+            raise UserError(f"That file is not an image {apps.NAME} can open. Use JPG, PNG, WebP, HEIC or TIFF.")
         height, width = image.shape[:2]
         longest = max(width, height)
         if min(width, height) < 16:

@@ -279,6 +279,6 @@ def share_voices():
         if folder.name in given or not (folder / "voice.json").exists():
             continue
         if not (DATA / "voices" / folder.name).exists():
-            shutil.copytree(folder, DATA / "voices" / folder.name)
+            shutil.copytree(folder, DATA / "voices" / folder.name, dirs_exist_ok=True)  # the other app may be doing the same
         given.add(folder.name)
     note.write_text(json.dumps(sorted(given)), "utf-8")

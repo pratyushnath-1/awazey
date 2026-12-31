@@ -26,6 +26,12 @@ import hinglish
 import media
 import samples
 
+try:
+    import fcntl
+except ImportError:  # Windows
+    import msvcrt
+    fcntl = None
+
 ROOT = Path(__file__).resolve().parent
 MODELS = Path(os.environ.get("AWAZEY_MODELS", ROOT / "models"))
 DATA = Path(os.environ.get("AWAZEY_DATA", ROOT / "data"))
@@ -96,7 +102,85 @@ LANGUAGES = ["auto", "english", *INDIC, "chinese", "japanese", "korean", "german
 # MLX work stays on one thread, so jobs queue and only one model is in memory.
 worker = ThreadPoolExecutor(max_workers=1)
 cancel = threading.Event()
-busy = threading.Lock()
+
+
+def hold(file: int) -> bool:
+    """Takes the lock on an open file, if nobody has it. It ends with the program, also when that crashes."""
+    try:
+        if fcntl:
+            fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:  # Windows locks a stretch of the file, and others cannot read that. So it is one far behind the text
+            os.lseek(file, 1 << 30, os.SEEK_SET)
+            msvcrt.locking(file, msvcrt.LK_NBLCK, 1)
+        return True
+    except OSError:
+        return False
+
+
+def let_go(file: int):
+    if fcntl:
+        fcntl.flock(file, fcntl.LOCK_UN)
+    else:
+        os.lseek(file, 1 << 30, os.SEEK_SET)
+        msvcrt.locking(file, msvcrt.LK_UNLCK, 1)
+
+
+class Turn:
+    """One job at a time on this computer, also when Awazey and Nazarey are both open: two large models would not fit in memory together."""
+
+    def __init__(self):
+        self.mine = threading.Lock()
+        self.path = DATA / "turn"
+        self.file = self.open()
+        self.seen = ""
+
+    def open(self) -> int:
+        return os.open(self.path, os.O_RDWR | os.O_CREAT | getattr(os, "O_BINARY", 0), 0o644)
+
+    def acquire(self, blocking: bool = False) -> bool:
+        if not self.mine.acquire(blocking=False):
+            return False
+        if not any(hold(self.file) or time.sleep(0.02) for _ in range(3)):  # more than once, because the other app may only be looking: see anywhere
+            self.mine.release()
+            return False
+        os.ftruncate(self.file, 0)
+        os.lseek(self.file, 0, os.SEEK_SET)
+        os.write(self.file, f"{os.getpid()} {time.time_ns()}".encode())  # the other app sees this and gives its model's memory back
+        return True
+
+    def release(self):
+        let_go(self.file)
+        self.mine.release()
+
+    def locked(self) -> bool:
+        return self.mine.locked()
+
+    def anywhere(self) -> bool:
+        """Whether this app or the other one is working right now."""
+        if self.locked():
+            return True
+        file = self.open()
+        try:
+            free = hold(file)
+            if free:
+                let_go(file)
+            return not free
+        finally:
+            os.close(file)
+
+    def taken(self) -> bool:
+        """Whether the other app has had a turn since the last look."""
+        try:
+            said = self.path.read_text()
+        except OSError:
+            return False
+        if not said or said == self.seen:
+            return False
+        self.seen = said
+        return not said.startswith(f"{os.getpid()} ")
+
+
+busy = Turn()
 status = {"message": "", "progress": None}
 loaded = {"name": None, "model": None}
 loads: dict[str, float] = {}  # seconds each model took to load during this job
@@ -151,8 +235,9 @@ def unload():
 
 def watch_idle():
     while True:
-        time.sleep(30)
-        if loaded["model"] is not None and not busy.locked() and time.time() - last_used > IDLE:
+        time.sleep(0.5)
+        other = busy.taken()
+        if loaded["model"] is not None and not busy.locked() and (other or time.time() - last_used > IDLE):
             worker.submit(lambda: None if busy.locked() else unload())
 
 

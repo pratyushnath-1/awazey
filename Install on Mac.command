@@ -32,9 +32,9 @@ if [ -f drawing/model/transformer/0.safetensors ]; then
     && drawing/.venv/bin/python -c "import mflux.models.z_image.variants.z_image" 2>/dev/null \
     || { rm -rf drawing/.venv; stop "Make an image could not be set up. Everything else is ready. Check the internet and run the installer again."; }
 fi
-echo; echo "Putting the Awazey icon on your Desktop."
+echo; echo "Putting the icons of Awazey and Nazarey on your Desktop."
 if note="$(bash tools/icon.sh)"; then
-  echo; echo "Done. To open Awazey, double-click its icon on your Desktop."; echo
+  echo; echo "Done. Two icons are on your Desktop: Awazey for voices, sound and scripts, Nazarey for video, dubbing and pictures."; echo
 else
-  echo "$note"; echo; echo "Done. To open Awazey, type bash and a space in Terminal, drag in Start on Mac.command and press Enter."; echo
+  echo "$note"; echo; echo "Done. To open everything in your browser, type bash and a space in Terminal, drag in Start on Mac.command and press Enter."; echo
 fi

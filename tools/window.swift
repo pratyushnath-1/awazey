@@ -1,5 +1,5 @@
-// Awazey in a window of its own on a Mac. It starts Awazey, shows it, and stops it when the window is closed.
-// tools/icon.sh puts it into Awazey.app and writes the folder of this copy of Awazey beside it. After a change here, build it again:
+// Awazey or Nazarey in a window of its own on a Mac. It starts the app, shows it, and stops it when the window is closed.
+// tools/icon.sh puts it into Awazey.app and Nazarey.app, and writes beside it which one it is and the folder of this copy. After a change here, build it again:
 // xcrun swiftc -O -target arm64-apple-macos13.0 tools/window.swift -o icon/awazey-mac && strip -x icon/awazey-mac && codesign -f -s - icon/awazey-mac
 import AVFoundation
 import Cocoa
@@ -7,6 +7,7 @@ import WebKit
 
 final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
     let folder = URL(fileURLWithPath: Bundle.main.object(forInfoDictionaryKey: "AwazeyFolder") as? String ?? "/")
+    let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Awazey", part = Bundle.main.object(forInfoDictionaryKey: "AwazeyPart") as? String ?? "voice"
     let server = Process(), holds = Pipe(), says = Pipe()
     var window: NSWindow!, page: WKWebView!, sign: NSStackView!
     var home: URL?, leaving = false
@@ -26,17 +27,17 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
         let screen = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1320, height: 880)
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: min(1320, screen.width - 40), height: min(880, screen.height - 40)),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "Awazey"
+        window.title = name
         window.titlebarAppearsTransparent = true
         window.backgroundColor = ground
         window.minSize = NSSize(width: 380, height: 520)
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()
-        window.setFrameAutosaveName("Awazey")
+        window.setFrameAutosaveName(name)
 
         let picture = NSImageView(image: NSApp.applicationIconImage)
-        let words = NSTextField(labelWithString: "Opening Awazey")
+        let words = NSTextField(labelWithString: "Opening " + name)
         words.textColor = .secondaryLabelColor
         words.font = .systemFont(ofSize: 15)
         sign = NSStackView(views: [picture, words])
@@ -61,12 +62,12 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
 
     let ground = NSColor(name: nil) { $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(red: 0.055, green: 0.06, blue: 0.075, alpha: 1) : NSColor(white: 0.96, alpha: 1) }
 
-    // ---- Awazey itself ----
+    // ---- the app itself ----
     func start() {
         server.executableURL = folder.appendingPathComponent(".venv/bin/python")
-        server.arguments = [folder.appendingPathComponent("window.py").path, "serve"]
+        server.arguments = [folder.appendingPathComponent("window.py").path, "serve", part]
         server.currentDirectoryURL = folder
-        server.standardInput = holds // closes when this app ends in any way, and Awazey then stops
+        server.standardInput = holds // closes when this app ends in any way, and the server then stops
         server.standardOutput = says
         server.terminationHandler = { _ in DispatchQueue.main.async { self.stopped() } }
         says.fileHandleForReading.readabilityHandler = { pipe in
@@ -83,7 +84,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
         if leaving { return }
         leaving = true
         let note = NSAlert()
-        note.messageText = home == nil ? "Awazey did not start" : "Awazey stopped"
+        note.messageText = home == nil ? "\(name) did not start" : "\(name) stopped"
         note.informativeText = home == nil
             ? "It looks for its files in \(folder.path). If you moved that folder, or macOS asked and you chose Don't Allow, run the installer again and choose Allow."
             : "Open it again. Everything you had finished is saved."
@@ -107,7 +108,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
                 var go = true
                 if said?["busy"] as? Bool == true {
                     let note = NSAlert()
-                    note.messageText = "Awazey is still working"
+                    note.messageText = "\(self.name) is still working"
                     note.informativeText = "If you close it now, the job is stopped and has to be started again."
                     note.addButton(withTitle: "Keep Working")
                     note.addButton(withTitle: "Close Anyway")
@@ -220,9 +221,9 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
             top.submenu = menu
             bar.addItem(top)
         }
-        add("Awazey", [("About Awazey", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "", []), ("", nil, "", []),
-                       ("Hide Awazey", #selector(NSApplication.hide(_:)), "h", .command), ("Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]), ("", nil, "", []),
-                       ("Quit Awazey", #selector(NSApplication.terminate(_:)), "q", .command)])
+        add(name, [("About " + name, #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "", []), ("", nil, "", []),
+                       ("Hide " + name, #selector(NSApplication.hide(_:)), "h", .command), ("Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]), ("", nil, "", []),
+                       ("Quit " + name, #selector(NSApplication.terminate(_:)), "q", .command)])
         add("Edit", [("Undo", Selector(("undo:")), "z", .command), ("Redo", Selector(("redo:")), "z", [.command, .shift]), ("", nil, "", []),
                      ("Cut", #selector(NSText.cut(_:)), "x", .command), ("Copy", #selector(NSText.copy(_:)), "c", .command),
                      ("Paste", #selector(NSText.paste(_:)), "v", .command), ("Select All", #selector(NSText.selectAll(_:)), "a", .command)])

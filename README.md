@@ -1,7 +1,12 @@
-# Awazey
+# Awazey and Nazarey
 by Pratyush Nath
 
-Voices, dubbing, subtitles, scripts and more, made on your own computer. After it is installed, nothing you make leaves the computer.
+Two apps that work on your own computer. After they are installed, nothing you make leaves the computer.
+
+- **Awazey**: text to speech, voice cloning, designing a voice, scripts, removing noise, speech to text
+- **Nazarey**: subtitles, video studio, dubbing, resizing, cutting pauses, making and upscaling images
+
+One download and one install gives you both.
 
 ## What your computer needs
 
@@ -26,14 +31,15 @@ The installer asks what this computer should be able to do. Pick only what you n
 
 ## Open
 
-Double-click the **Awazey** icon on your Desktop. Awazey opens in a window of its own. Close the window to stop it.
+Double-click **Awazey** or **Nazarey** on your Desktop. Each opens in a window of its own. Close the window to stop it.
 
-If the icon is missing, run the installer again. On Windows you can also double-click **Start on Windows.bat**. On a Mac, type `bash` and a space in Terminal, drag in **Start on Mac.command** and press Enter; Awazey then opens in your browser.
+If an icon is missing, run the installer again. **Start on Windows.bat** opens both apps together in one window. On a Mac, type `bash` and a space in Terminal, drag in **Start on Mac.command** and press Enter; both then open together in your browser.
 
 ## Good to know
 
-- The icon belongs to the folder you installed from. If you move or rename that folder, run the installer again.
-- If a Mac asks whether Awazey may open files in a folder, choose Allow. It asks for the microphone when you record a voice.
+- Both apps can be open together, but only one works at a time, because two large models do not fit in a computer's memory. The other one tells you to wait.
+- The icons belong to the folder you installed from. If you move or rename that folder, run the installer again.
+- If a Mac asks whether an app may open files in a folder, choose Allow. It asks for the microphone when you record a voice.
 - Your clips, videos and voices are in the `data` folder on your computer. Nobody else in the team sees them.
 - The team's voices come with the app. Use them only for work the speaker has agreed to, and do not share this page outside the team.
 - To update, download the ZIP again, copy your `data` and `models` folders, and `drawing` if you have it, into the new folder, and run the installer.
