@@ -50,6 +50,7 @@ jobs:
             look-*.png
           retention-days: 3
   mac:
+    if: ${{ github.event_name == 'workflow_dispatch' }}  # by hand only: GitHub often has no free Mac, and the check then counts as failed
     runs-on: macos-15
     timeout-minutes: 15
     steps:
